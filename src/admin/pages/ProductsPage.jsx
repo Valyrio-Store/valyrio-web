@@ -6,27 +6,11 @@ import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { toast } from "react-toastify";
 import { deleteProduct, getAllProuducs } from "../../Api/user/productsApi";
 import { CATEGORY_LABELS } from "../../store/lib/format";
-import ModalAgregarProducto from "../../Components/shared/ModalAgregarProducto";
-import ModalEditarProduct from "../../Components/admin/ModalEditarProduct";
+import ProductDialog from "../components/ProductDialog";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
 import DataTable, { FilterSelect } from "../components/DataTable";
 import { LOW_STOCK, money, stockRows, stockState, totalStock } from "../lib";
 import { CountMoney, CountUp } from "../components/CountUp";
-
-const modalStyle = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  bgcolor: "background.paper",
-  border: "1px solid var(--a-border)",
-  boxShadow: "0 20px 50px -12px rgb(0 0 0 / 0.25)",
-  p: 4,
-  width: { xs: "92%", sm: 600, md: 760, lg: 860 },
-  borderRadius: "8px",
-  maxHeight: "88vh",
-  overflowY: "auto",
-};
 
 const ESTADOS = [
   ["todos", "Todos"],
@@ -174,11 +158,6 @@ export default function ProductsPage() {
       <PageHeader
         title="Productos"
         subtitle="Inventario, precios y márgenes del catálogo."
-        actions={
-          <button type="button" className="adm-btn adm-btn--primary" onClick={() => setAdding(true)}>
-            <AddRoundedIcon /> Añadir producto
-          </button>
-        }
       />
 
       <Stats label="Resumen de inventario">
@@ -211,24 +190,21 @@ export default function ProductsPage() {
             <FilterSelect label="Estado" value={estado} onChange={setEstado} options={ESTADOS} />
           </>
         }
+        toolbarEnd={
+          <button type="button" className="adm-btn adm-btn--primary" onClick={() => setAdding(true)}>
+            <AddRoundedIcon /> Añadir producto
+          </button>
+        }
       />
 
-      <ModalAgregarProducto
-        style={modalStyle}
-        open={adding}
-        handleClose={() => setAdding(false)}
-        onProductAdded={() => {
-          setAdding(false);
-          toast.success("Producto agregado");
-          load();
-        }}
-      />
-      <ModalEditarProduct
-        open={Boolean(editing)}
+      <ProductDialog
+        open={adding || Boolean(editing)}
         product={editing}
-        handleClose={() => setEditing(null)}
-        onProductAdded={load}
-        showMessage={(msg, type = "success") => toast[type === "error" ? "error" : "success"](msg)}
+        onClose={() => {
+          setAdding(false);
+          setEditing(null);
+        }}
+        onSaved={load}
       />
       <ConfirmDialog
         open={Boolean(deleting)}

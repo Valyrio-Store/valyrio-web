@@ -48,7 +48,8 @@ export const createProduct = async (
   precioVenta,
   estado,
   tallas,
-  images
+  images,
+  extra = {}
 ) => {
   try {
     const formData = new FormData();
@@ -59,6 +60,9 @@ export const createProduct = async (
     formData.append("estado", estado);
 
     formData.append("tallas", JSON.stringify(tallas));
+    // Datos extra del formulario del admin (el backend puede ignorarlos si aún no los guarda)
+    if (extra.categoria) formData.append("categoria", extra.categoria);
+    if (extra.precioFabricacion != null) formData.append("precioFabricacion", String(extra.precioFabricacion));
 
     images.forEach((image) => {
       if (image instanceof File) {
@@ -131,6 +135,7 @@ export const updateProduct = async (id, updatedData) => {
     formData.append("estado", estado);
     formData.append("precioVenta", price.toString());
     formData.append("precioFabricacion", precioFabricacion.toString());
+    if (updatedData.categoria) formData.append("categoria", updatedData.categoria);
     formData.append("tallas", JSON.stringify(tallas));
 
     const images = [];

@@ -7,15 +7,16 @@ import { CartDrawer } from "./CartDrawer";
 import { PageLoader } from "./PageLoader";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { applyTheme } from "../../lib/theme";
+import { ScrollManager } from "../../../lib/useScrollManager";
 import "../../styles/base.css";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
-  return null;
-}
+/**
+ * Sección de la página: /tienda y /tienda/:categoria son la misma página (solo cambia la grilla),
+ * así que comparten clave y no se vuelven a montar al cambiar de categoría.
+ * El scroll lo maneja <ScrollManager>: cualquier navegación vuelve arriba (también desde el footer),
+ * salvo los chips de categoría, que piden quedarse con state.keepScroll.
+ */
+const sectionOf = (pathname) => (pathname === "/tienda" || pathname.startsWith("/tienda/") ? "/tienda" : pathname);
 
 /**
  * Tema por ruta: la sección de camisetas usa el negro y gris de Valyrio Store.
@@ -43,12 +44,12 @@ export default function StoreLayout() {
     <CartProvider>
       <div className="store">
         <a href="#main" className="skip-link">Saltar al contenido</a>
-        <ScrollToTop />
+        <ScrollManager />
         <RouteTheme />
         <Header />
         <main id="main" tabIndex={-1}>
           <Suspense fallback={<PageLoader />}>
-            <div key={pathname} className="page-enter">
+            <div key={sectionOf(pathname)} className="page-enter">
               <Outlet />
             </div>
           </Suspense>

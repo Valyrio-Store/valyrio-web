@@ -1,5 +1,5 @@
 import { CountUp } from "../count-up";
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 
 // Cifras que cuentan desde 0. Si la bienvenida está en pantalla (paused), esperan a que se cierre.
 export const Money = ({ v, paused }) => <CountUp value={v} format={money} paused={paused} />;

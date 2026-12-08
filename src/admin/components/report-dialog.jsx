@@ -7,7 +7,8 @@ import { BRAND } from "../../config/app";
 import { LogoMark } from "../../store/components/layout/logo";
 import SalesChart from "./sales-chart";
 import { Stat } from "./ui";
-import { fmtDate, money, printElement } from "../lib";
+import { fmtDate, money } from "../lib/format";
+import { printElement } from "../lib/export";
 import { CountMoney } from "./count-up";
 
 /** Reporte de los últimos 15 días: resumen, ventas por día y productos vendidos. */

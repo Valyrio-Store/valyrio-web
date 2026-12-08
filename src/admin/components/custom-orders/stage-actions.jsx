@@ -1,6 +1,6 @@
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import UndoRoundedIcon from "@mui/icons-material/UndoRounded";
-import { ETAPAS, etapaIndex } from "../../lib";
+import { ETAPAS, etapaIndex } from "../../lib/orders";
 import { ACCION, conSaldo } from "./custom-order-utils";
 
 /** Botones para regresar a la etapa anterior o avanzar a la siguiente. */

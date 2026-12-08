@@ -5,7 +5,8 @@ import { getInvoiceById } from "../../api/invoice";
 import { BRAND } from "../../config/app";
 import { LogoMark } from "../../store/components/layout/logo";
 import { OrderStatus } from "./ui";
-import { fmtDate, money, printElement } from "../lib";
+import { fmtDate, money } from "../lib/format";
+import { printElement } from "../lib/export";
 
 /** Factura de una orden. "Imprimir / PDF" abre el diálogo del navegador (permite guardar como PDF). */
 export default function InvoiceDialog({ facturaId, open, onClose }) {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import { getCustomOrders, updateCustomOrder } from "../../../api/orders";
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 import { conSaldo, customOrderKpis } from "./custom-order-utils";
 
 /** Carga los encargos y los mueve de etapa (entregar pide confirmación y cobra el saldo). */

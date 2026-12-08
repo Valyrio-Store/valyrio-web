@@ -1,11 +1,11 @@
 import { BRAND } from "../../config/app";
+import { formatAmount } from "../../lib/format-number";
 
 // Precios en córdobas, como los publica la tienda en Instagram ("950 C$").
-const money = new Intl.NumberFormat("es-NI", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const CURRENCY_SYMBOL = { NIO: "C$", USD: "US$" };
 const date = new Intl.DateTimeFormat("es-NI", { day: "2-digit", month: "short", year: "numeric" });
 
-export const formatPrice = (value) => `${CURRENCY_SYMBOL[BRAND.currency] ?? BRAND.currency} ${money.format(Number(value) || 0)}`;
+export const formatPrice = (value) => `${CURRENCY_SYMBOL[BRAND.currency] ?? BRAND.currency} ${formatAmount(value)}`;
 export const formatDate = (value) => (value ? date.format(new Date(value)) : "");
 
 /**

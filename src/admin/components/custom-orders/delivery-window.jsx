@@ -1,5 +1,5 @@
 import { Status } from "../ui";
-import { fmtDate } from "../../lib";
+import { fmtDate } from "../../lib/format";
 import { atrasado } from "./custom-order-utils";
 
 /** Rango de entrega prometido, o "Atrasado" si ya pasó. */

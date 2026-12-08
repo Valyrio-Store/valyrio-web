@@ -1,4 +1,4 @@
-import { LOW_STOCK } from "../../lib";
+import { LOW_STOCK } from "../../lib/stock";
 
 /** Reglas y datos del formulario de producto (sin React). */
 

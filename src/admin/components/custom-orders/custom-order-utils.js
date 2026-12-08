@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { ETAPAS, etapaIndex } from "../../lib";
+import { ETAPAS, etapaIndex } from "../../lib/orders";
 
 /** Texto del botón para avanzar a cada etapa (entregar tiene su propio texto). */
 export const ACCION = { produccion: "A producción", listo: "Marcar listo" };

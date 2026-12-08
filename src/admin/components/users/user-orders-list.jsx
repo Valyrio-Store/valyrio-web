@@ -1,5 +1,5 @@
 import { OrderStatus } from "../ui";
-import { amountOf, fmtDate, money } from "../../lib";
+import { amountOf, fmtDate, money } from "../../lib/format";
 
 /** Últimas 10 órdenes de un cliente. */
 export default function UserOrdersList({ orders }) {

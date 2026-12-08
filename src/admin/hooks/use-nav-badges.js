@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getCustomOrders } from "../../api/orders";
 import { getProducts } from "../../api/products";
-import { stockState } from "../lib";
+import { stockState } from "../lib/stock";
 
 /** Contadores del menú: encargos listos para entregar y productos con stock bajo o agotados. */
 export function useNavBadges(pathname) {

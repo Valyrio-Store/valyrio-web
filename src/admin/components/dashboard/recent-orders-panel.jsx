@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { OrderStatus, Panel } from "../ui";
-import { amountOf, fmtDate, money } from "../../lib";
+import { amountOf, fmtDate, money } from "../../lib/format";
 
 /** Las 6 órdenes más recientes. */
 export default function RecentOrdersPanel({ orders }) {

@@ -1,6 +1,7 @@
 import { NavLink } from "react-router-dom";
 import { useDialog } from "../../hooks/useDialog";
 import { Icon } from "../ui/Icon";
+import { ColorModeSelector } from "../ui/ColorModeToggle";
 import { COLLECTION_LINKS, NAV_LINKS } from "./nav";
 import { BRAND, whatsappLink } from "../../../config/app";
 import drawer from "./Drawer.module.css";
@@ -37,6 +38,8 @@ export function MobileMenu({ open, onClose }) {
             </li>
           ))}
         </ul>
+        <h3 className={styles.groupTitle}>Apariencia</h3>
+        <ColorModeSelector className={styles.mode} />
         <ul role="list" className={styles.secondary}>
           <li><NavLink to="/cuenta" onClick={onClose}>Mi cuenta</NavLink></li>
           <li><NavLink to="/login" onClick={onClose}>Iniciar sesión</NavLink></li>

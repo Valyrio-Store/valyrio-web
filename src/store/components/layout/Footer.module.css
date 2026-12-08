@@ -1,4 +1,5 @@
 .footer {
+  composes: surface-dark from global;
   --logo-accent: var(--c-accent);
   background: var(--c-ink);
   border-top: 1px solid rgb(212 173 87 / 0.3);

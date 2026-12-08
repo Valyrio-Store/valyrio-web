@@ -20,6 +20,7 @@
   max-width: 58ch;
 }
 .band {
+  composes: surface-dark from global;
   background: var(--c-ink);
   padding-block: var(--space-6);
 }
@@ -75,6 +76,7 @@
   }
 }
 .visit {
+  composes: surface-dark from global;
   display: grid;
   gap: var(--space-4);
   padding: var(--space-6);

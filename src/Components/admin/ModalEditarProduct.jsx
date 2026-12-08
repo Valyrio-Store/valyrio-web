@@ -243,10 +243,10 @@ export const ModalEditarProduct = ({
               overflowY: "auto",
             }}
           >
-            <Typography variant={"h5"} fontWeight="bold" color="#111827">
+            <Typography variant={"h5"} fontWeight="bold" color="var(--a-text)">
               Editar Producto
             </Typography>
-            <Typography sx={{ fontSize: 15, mt: 0.5 }} color="#6B7280">
+            <Typography sx={{ fontSize: 15, mt: 0.5 }} color="var(--a-text-2)">
               Completa la información del producto
             </Typography>
             <Divider sx={{ mt: 2 }} />
@@ -269,7 +269,7 @@ export const ModalEditarProduct = ({
                   }}
                 >
                   <Typography
-                    color="#374151"
+                    color="var(--a-text)"
                     sx={{
                       fontSize: "14px",
                       fontWeight: 500,
@@ -284,10 +284,10 @@ export const ModalEditarProduct = ({
                     sx={{
                       width: "100%",
                       height: { xs: 200, sm: 300, md: 500 },
-                      backgroundColor: "white",
+                      backgroundColor: "var(--a-surface)",
                       fontSize: "80px",
-                      color: "black",
-                      border: "2px dashed #9CA3AF",
+                      color: "var(--a-text)",
+                      border: "2px dashed var(--a-border-strong)",
                       padding: 0,
                       display: "flex",
                       flexDirection: "column",
@@ -308,9 +308,9 @@ export const ModalEditarProduct = ({
                     ) : (
                       <>
                         <ImageOutlinedIcon
-                          sx={{ fontSize: 40, color: "#6B7280" }}
+                          sx={{ fontSize: 40, color: "var(--a-text-2)" }}
                         />
-                        <Typography variant="body2" sx={{ color: "#6B7280" }}>
+                        <Typography variant="body2" sx={{ color: "var(--a-text-2)" }}>
                           Subir imagen
                         </Typography>
                       </>
@@ -331,10 +331,10 @@ export const ModalEditarProduct = ({
                     sx={{
                       width: { xs: "100%", sm: "60%", md: "40%" },
                       height: { xs: 80, sm: 120, md: "30%" },
-                      backgroundColor: "white",
+                      backgroundColor: "var(--a-surface)",
                       fontSize: "80px",
-                      color: "black",
-                      border: "2px dashed #9CA3AF",
+                      color: "var(--a-text)",
+                      border: "2px dashed var(--a-border-strong)",
                       padding: 0,
                     }}
                   >
@@ -348,7 +348,7 @@ export const ModalEditarProduct = ({
                         }}
                       />
                     ) : (
-                      <AddIcon sx={{ color: "#9CA3AF" }} />
+                      <AddIcon sx={{ color: "var(--a-text-3)" }} />
                     )}
                     <input
                       type="file"
@@ -367,10 +367,10 @@ export const ModalEditarProduct = ({
                     ml: { xs: 0, md: 7 },
                   }}
                 >
-                  <Typography fontWeight="bold" color="#111827" fontSize={18}>
+                  <Typography fontWeight="bold" color="var(--a-text)" fontSize={18}>
                     Información Básica
                   </Typography>
-                  <Typography mt={2} color="#374151" fontSize={15}>
+                  <Typography mt={2} color="var(--a-text)" fontSize={15}>
                     Nombre del producto
                   </Typography>
                   <TextField
@@ -382,7 +382,7 @@ export const ModalEditarProduct = ({
                     size="small"
                     sx={{ mt: 1, width: { xs: "100%", sm: 400 } }}
                   />
-                  <Typography mt={2} color="#374151" fontSize={15}>
+                  <Typography mt={2} color="var(--a-text)" fontSize={15}>
                     Descripción
                   </Typography>
                   <TextField
@@ -397,7 +397,7 @@ export const ModalEditarProduct = ({
                   />
                   <Typography
                     fontWeight="bold"
-                    color="#111827"
+                    color="var(--a-text)"
                     fontSize={18}
                     mt={2}
                   >
@@ -443,7 +443,7 @@ export const ModalEditarProduct = ({
                     <Button
                       variant="outlined"
                       sx={{
-                        color: "black",
+                        color: "var(--a-text)",
                         border: "1px solid black",
                         height: 32,
                       }}
@@ -459,8 +459,8 @@ export const ModalEditarProduct = ({
                             display: "flex",
                             alignItems: "center",
                             gap: 1,
-                            backgroundColor: "black",
-                            color: "white",
+                            backgroundColor: "var(--a-primary)",
+                            color: "var(--a-on-primary)",
                             borderRadius: 1,
                             px: 1.5,
                           }}
@@ -501,7 +501,7 @@ export const ModalEditarProduct = ({
                 <Button
                   type="submit"
                   variant="contained"
-                  sx={{ ml: 2, backgroundColor: "black", color: "white" }}
+                  sx={{ ml: 2, backgroundColor: "var(--a-primary)", color: "var(--a-on-primary)" }}
                 >
                   Actualizar
                 </Button>

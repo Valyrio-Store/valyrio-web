@@ -94,7 +94,8 @@ export function printElement(el, title = "Valyrio Plus") {
   doc.open();
   doc.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><base href="${location.origin}/">
 <title>${title}</title><style>${css}</style>
-<style>@page{margin:14mm} html,body{background:#fff!important;margin:0} *{-webkit-print-color-adjust:exact;print-color-adjust:exact} .no-print{display:none!important}</style>
+<style>@page{margin:14mm} html,body{background:#fff!important;margin:0} *{-webkit-print-color-adjust:exact;print-color-adjust:exact} .no-print{display:none!important}
+.MuiBarElement-root{fill:#3f3f3a!important} .MuiChartsGrid-line,.MuiChartsAxis-line,.MuiChartsAxis-tick{stroke:#e4e3df!important} .MuiChartsAxis-tickLabel{fill:#85847d!important}</style>
 </head><body class="adm-portal">${el.outerHTML}</body></html>`);
   doc.close();
   setTimeout(() => {

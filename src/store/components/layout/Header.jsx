@@ -4,6 +4,7 @@ import { useCart } from "../../context/CartContext";
 import { useProducts } from "../../hooks/useCatalog";
 import { Icon } from "../ui/Icon";
 import { Logo } from "./Logo";
+import { ColorModeToggle } from "../ui/ColorModeToggle";
 import { MobileMenu } from "./MobileMenu";
 import { SearchDialog } from "./SearchDialog";
 import { COLLECTION_LINKS, NAV_LINKS } from "./nav";
@@ -108,6 +109,7 @@ export function Header() {
           </nav>
 
           <div className={styles.actions}>
+            <ColorModeToggle className={`${styles.iconBtn} ${styles.hideSm}`} />
             <button className={styles.iconBtn} onClick={() => setSearchOpen(true)} aria-label="Buscar productos">
               <Icon name="search" />
             </button>

@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./styles.css";
+import "./lib/colorMode";
 import AuthProvider from "./Auth/user/context/AuthProvider.jsx";
 import App from "./App.jsx";
 

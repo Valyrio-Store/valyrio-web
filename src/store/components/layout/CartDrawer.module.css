@@ -1,4 +1,5 @@
 .count {
+  composes: surface-dark from global;
   display: inline-grid;
   place-items: center;
   min-width: 24px;

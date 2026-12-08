@@ -60,3 +60,6 @@ dialog[open] .list li {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.mode {
+  margin: 0 0 var(--space-6);
+}

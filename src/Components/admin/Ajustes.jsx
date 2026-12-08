@@ -184,9 +184,9 @@ export const Ajustes = () => {
         <Box width="100%">
           <Box
             sx={{
-              border: "1px solid #e4e3df", borderRadius: "8px",
+              border: "1px solid var(--a-border)", borderRadius: "8px",
               p: { xs: 1, sm: 3 },
-              backgroundColor: "white",
+              backgroundColor: "var(--a-surface)",
             }}
           >
             <Box
@@ -205,7 +205,7 @@ export const Ajustes = () => {
                   gap: 1,
                 }}
               >
-                <PersonOutlineOutlinedIcon sx={{ color: "black" }} />
+                <PersonOutlineOutlinedIcon sx={{ color: "var(--a-text)" }} />
                 Información Personal
               </Typography>
               <Box
@@ -214,12 +214,12 @@ export const Ajustes = () => {
                 sx={{
                   borderRadius: 2,
                   p: 0.7,
-                  color: "#222",
-                  border: "1px solid #e5e7eb",
+                  color: "var(--a-text)",
+                  border: "1px solid var(--a-border)",
                   cursor: "pointer",
                   display: "flex",
                   transition: "background 0.2s, color 0.2s",
-                  "&:hover": { background: "#f3f4f6" },
+                  "&:hover": { background: "var(--a-hover)" },
                   width: { xs: "100%", sm: "auto" },
                   justifyContent: { xs: "center", sm: "flex-start" },
                 }}
@@ -240,11 +240,11 @@ export const Ajustes = () => {
                   borderRadius: 2,
                   p: 0.7,
                   cursor: "pointer",
-                  color: "white",
-                  backgroundColor: "#0b0a09",
+                  color: "var(--a-on-primary)",
+                  backgroundColor: "var(--a-primary)",
                   display: "flex",
                   transition: "background 0.2s, color 0.2s",
-                  "&:hover": { backgroundColor: "#1c1a17" },
+                  "&:hover": { backgroundColor: "var(--a-primary-hover)" },
                   width: { xs: "100%", sm: "auto" },
                   justifyContent: { xs: "center", sm: "flex-start" },
                 }}
@@ -269,7 +269,7 @@ export const Ajustes = () => {
                 alignItems="center"
                 py={4}
               >
-                <PulseLoader color="black" />
+                <PulseLoader color="var(--a-text)" />
                 <Typography variant="body2" mt={2}>
                   Cargando usuario...
                 </Typography>
@@ -315,10 +315,10 @@ export const Ajustes = () => {
                     position: "absolute",
                     bottom: 0,
                     right: 0,
-                    backgroundColor: "black",
-                    color: "white",
+                    backgroundColor: "var(--a-primary)",
+                    color: "var(--a-on-primary)",
                     border: "2px solid white",
-                    "&:hover": { backgroundColor: "#333" },
+                    "&:hover": { backgroundColor: "var(--a-primary-hover)" },
                   }}
                   size="small"
                       >
@@ -338,12 +338,12 @@ export const Ajustes = () => {
                         <Button
                           onClick={handleUploadImage}
                           sx={{
-                            backgroundColor: "black",
-                            color: "white",
+                            backgroundColor: "var(--a-primary)",
+                            color: "var(--a-on-primary)",
                             textTransform: "none",
                             fontSize: "0.85rem",
                             px: 2,
-                            "&:hover": { backgroundColor: "#222" },
+                            "&:hover": { backgroundColor: "var(--a-primary-hover)" },
                           }}
                           size="small"
                         >
@@ -424,7 +424,7 @@ export const Ajustes = () => {
                         alignItems="center"
                         mb={0.5}
                       >
-                        <EmailOutlinedIcon sx={{ color: "black", mr: 1 }} />
+                        <EmailOutlinedIcon sx={{ color: "var(--a-text)", mr: 1 }} />
                         Email
                       </Typography>
                       <TextField
@@ -490,7 +490,7 @@ export const Ajustes = () => {
                         variant="contained"
                         type="submit"
                         onClick={handleSubmit}
-                        sx={{ backgroundColor: "black", textTransform: "none" }}
+                        sx={{ backgroundColor: "var(--a-primary)", textTransform: "none" }}
                       >
                         Guardar cambios
                       </Button>
@@ -505,9 +505,9 @@ export const Ajustes = () => {
           <Box
             sx={{
               mt: 2,
-              border: "1px solid #e4e3df", borderRadius: "8px",
+              border: "1px solid var(--a-border)", borderRadius: "8px",
               p: { xs: 1, sm: 3 },
-              backgroundColor: "white",
+              backgroundColor: "var(--a-surface)",
             }}
           >
             <Typography variant="h6" display="flex" alignItems="center">
@@ -522,7 +522,7 @@ export const Ajustes = () => {
               <Box sx={{ display: "flex", justifyContent: "center", mt: 5 }}>
                 <Button
                   variant="contained"
-                  sx={{ backgroundColor: "black" }}
+                  sx={{ backgroundColor: "var(--a-primary)" }}
                   onClick={handleSendRecoveryEmail}
                 >
                   Enviar correo de recuperación

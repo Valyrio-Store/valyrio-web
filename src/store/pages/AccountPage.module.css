@@ -166,7 +166,7 @@
 .success { color: var(--c-ink); }
 .accent { color: var(--c-ink); }
 .warn { color: var(--c-warn); }
-.danger { color: #991b1b; }
+.danger { color: var(--c-danger-ink); }
 
 /* Seguimiento: cuatro tramos de una línea fina, sin íconos */
 .track {

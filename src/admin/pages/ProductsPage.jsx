@@ -18,7 +18,7 @@ const modalStyle = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   bgcolor: "background.paper",
-  border: "1px solid #e4e3df",
+  border: "1px solid var(--a-border)",
   boxShadow: "0 20px 50px -12px rgb(0 0 0 / 0.25)",
   p: 4,
   width: { xs: "92%", sm: 600, md: 760, lg: 860 },

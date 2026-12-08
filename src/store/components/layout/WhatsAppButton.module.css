@@ -1,4 +1,5 @@
 .fab {
+  composes: surface-dark from global;
   position: fixed;
   right: max(var(--space-4), env(safe-area-inset-right));
   bottom: max(var(--space-4), env(safe-area-inset-bottom));

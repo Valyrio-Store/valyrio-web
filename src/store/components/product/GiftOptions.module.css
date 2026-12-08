@@ -22,6 +22,7 @@
   cursor: pointer;
 }
 .icon {
+  composes: surface-dark from global;
   display: grid;
   place-items: center;
   width: 40px;

@@ -7,7 +7,7 @@ import { getStats } from "../../Api/user/stats";
 import { getEncargos, getResumeOrdenes } from "../../Api/user/ordenes";
 import { getAllProuducs } from "../../Api/user/productsApi";
 import { OrderStatus, PageHeader, Panel, Stat, Stats, Status } from "../components/ui";
-import SalesChart from "../components/SalesChart";
+import SalesChart, { ChartTypePicker, useChartType } from "../components/SalesChart";
 import ReportDialog from "../components/ReportDialog";
 import { CountUp } from "../components/CountUp";
 import { amountOf, fmtDate, isPaid, money, stockState, totalStock } from "../lib";
@@ -41,6 +41,7 @@ export default function DashboardPage() {
   const [products, setProducts] = useState([]);
   const [encargos, setEncargos] = useState([]);
   const [report, setReport] = useState(false);
+  const [chartType, setChartType] = useChartType();
 
   useEffect(() => {
     getStats().then((r) => setStats(r.data)).catch(() => setStats({}));
@@ -120,14 +121,17 @@ export default function DashboardPage() {
         <Panel
           title="Ventas por día, últimos 30 días"
           action={
-            stats?.totalDiario != null && (
-              <span className="muted num">
-                <Money paused={intro} v={stats.totalDiario} />
-              </span>
-            )
+            <div className="adm-chart-tools">
+              {stats?.totalDiario != null && (
+                <span className="muted num">
+                  <Money paused={intro} v={stats.totalDiario} />
+                </span>
+              )}
+              <ChartTypePicker value={chartType} onChange={setChartType} />
+            </div>
           }
         >
-          {stats ? <SalesChart ventas={stats.ventasDiarias} days={30} height={260} /> : <span className="adm-skel" style={{ blockSize: 260 }} />}
+          {stats ? <SalesChart ventas={stats.ventasDiarias} days={30} height={260} type={chartType} /> : <span className="adm-skel" style={{ blockSize: 260 }} />}
         </Panel>
 
         <Panel title="Pendientes" action={<span className="muted num"><Num paused={intro} v={tareas.length} /></span>} flush>

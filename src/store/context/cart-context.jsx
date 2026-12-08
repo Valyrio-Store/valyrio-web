@@ -2,11 +2,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { flushSync } from "react-dom";
 import { toast } from "react-toastify";
 import {
-  addCarrito,
-  clearCarrito,
-  deleteItemCarrito,
-  getCarrito,
-  updateItemCart,
+  addToCart,
+  clearCart,
+  removeCartItem,
+  getCart,
+  updateCartItem,
 } from "../../api/cart";
 
 const CartContext = createContext(null);
@@ -48,7 +48,7 @@ export function CartProvider({ children }) {
 
   const refresh = useCallback(async () => {
     try {
-      const data = await getCarrito();
+      const data = await getCart();
       setCart({ items: data.items || [], total: Number(data.total) || 0 });
     } catch (error) {
       console.error("No se pudo cargar el carrito", error);
@@ -64,7 +64,7 @@ export function CartProvider({ children }) {
   const add = useCallback(
     async ({ productId, size, quantity = 1, name, quiet = false, personalizacion }) => {
       try {
-        await addCarrito(productId, quantity, size, personalizacion);
+        await addToCart(productId, quantity, size, personalizacion);
         await refresh();
         setIsOpen(true);
         if (!quiet) toast.success(`${name ?? "Producto"} (${size}) agregado al carrito`);
@@ -86,7 +86,7 @@ export function CartProvider({ children }) {
         return { items, total: items.reduce((s, i) => s + Number(i.precio) * i.cantidad, 0) };
       });
       try {
-        await updateItemCart(item.carritoItem_Id, item.talla, next, action);
+        await updateCartItem(item.carritoItem_Id, item.talla, next, action);
       } finally {
         refresh();
       }
@@ -102,14 +102,14 @@ export function CartProvider({ children }) {
           return { items, total: items.reduce((s, i) => s + Number(i.precio) * i.cantidad, 0) };
         })
       );
-      await deleteItemCarrito(item.carritoItem_Id);
+      await removeCartItem(item.carritoItem_Id);
       refresh();
     },
     [refresh]
   );
 
   const clear = useCallback(async () => {
-    await clearCarrito();
+    await clearCart();
     await refresh();
   }, [refresh]);
 

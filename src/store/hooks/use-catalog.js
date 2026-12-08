@@ -1,4 +1,4 @@
-import { getAllProuducs, getProuductById } from "../../api/products";
+import { getProducts, getProductById } from "../../api/products";
 import { useAsync } from "./use-async";
 
 // Cache en memoria para no repetir la carga del catálogo al navegar.
@@ -6,7 +6,7 @@ let catalogCache = null;
 
 export const loadCatalog = async () => {
   if (!catalogCache) {
-    catalogCache = getAllProuducs().catch((e) => {
+    catalogCache = getProducts().catch((e) => {
       catalogCache = null;
       throw e;
     });
@@ -16,4 +16,4 @@ export const loadCatalog = async () => {
 
 export const useProducts = () => useAsync(loadCatalog, []);
 
-export const useProduct = (id) => useAsync(() => getProuductById(id), [id]);
+export const useProduct = (id) => useAsync(() => getProductById(id), [id]);

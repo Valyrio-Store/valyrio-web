@@ -20,7 +20,7 @@ export const getUsers = async () => {
   };
 };
 
-export const updateStateUser = async (estado, userId) => {
+export const updateUserStatus = async (estado, userId) => {
   await delay();
   const user = db.users.find((u) => u.usuario_pk === Number(userId));
   if (user) user.estado = estado;

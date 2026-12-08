@@ -13,7 +13,7 @@ export const getUsers = async () => {
   }
 };
 
-export const updateStateUser = async (estado, userId) => {
+export const updateUserStatus = async (estado, userId) => {
   try {
     const response = await Api.put("user/State", {
       estado: estado,

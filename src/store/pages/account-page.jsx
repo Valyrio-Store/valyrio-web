@@ -2,7 +2,7 @@ import { useContext, useId, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../auth/auth-context";
 import { getProfile } from "../../api/profile";
-import { getAllOrdenes } from "../../api/orders";
+import { getUserOrders } from "../../api/orders";
 import { useAsync } from "../hooks/use-async";
 import { useDocumentTitle } from "../hooks/use-document-title";
 import { AccountHeader } from "../components/account/account-header";
@@ -26,7 +26,7 @@ export default function AccountPage() {
   const [tab, setTab] = useState("pedidos");
   const baseId = useId();
   const profile = useAsync(getProfile, []);
-  const orders = useAsync(getAllOrdenes, []);
+  const orders = useAsync(getUserOrders, []);
 
   const p = profile.data;
   const list = useMemo(() => orders.data?.ordenes ?? [], [orders.data]);

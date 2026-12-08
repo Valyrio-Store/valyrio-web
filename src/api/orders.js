@@ -6,8 +6,8 @@ import * as mock from "./mock/orders";
 
 const api = USE_MOCK ? mock : http;
 
-export const createOrden = (...args) => api.createOrden(...args);
-export const getAllOrdenes = (...args) => api.getAllOrdenes(...args);
-export const getResumeOrdenes = (...args) => api.getResumeOrdenes(...args);
-export const getEncargos = (...args) => api.getEncargos(...args);
-export const updateEncargo = (...args) => api.updateEncargo(...args);
+export const createOrder = (...args) => api.createOrder(...args);
+export const getUserOrders = (...args) => api.getUserOrders(...args);
+export const getAllOrders = (...args) => api.getAllOrders(...args);
+export const getCustomOrders = (...args) => api.getCustomOrders(...args);
+export const updateCustomOrder = (...args) => api.updateCustomOrder(...args);

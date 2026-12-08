@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import dayjs from "dayjs";
-import { getResumeOrdenes } from "../../api/orders";
+import { getAllOrders } from "../../api/orders";
 import { OrderStatus, PageHeader, Stat, Stats } from "../components/ui";
 import DataTable from "../components/data-table/data-table";
 import FilterSelect from "../components/filter-select";
@@ -45,7 +45,7 @@ export default function OrdersPage() {
   const hasta = get("to", "");
 
   useEffect(() => {
-    getResumeOrdenes()
+    getAllOrders()
       .then((r) => setOrders(r.data ?? []))
       .catch(() => setOrders([]));
   }, []);

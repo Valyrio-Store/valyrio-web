@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { getUsers, updateStateUser } from "../../../api/users";
-import { getResumeOrdenes } from "../../../api/orders";
+import { getUsers, updateUserStatus } from "../../../api/users";
+import { getAllOrders } from "../../../api/orders";
 import { fullName, spentByCustomer, userKpis } from "./user-utils";
 
 /** Usuarios, sus órdenes, indicadores y activar / desactivar cuentas. */
@@ -19,7 +19,7 @@ export function useUsers() {
   }, []);
   useEffect(() => {
     load();
-    getResumeOrdenes()
+    getAllOrders()
       .then((r) => setOrders(r.data ?? []))
       .catch(() => setOrders([]));
   }, [load]);
@@ -31,7 +31,7 @@ export function useUsers() {
     const nuevo = toggling.estado === "Activo" ? "Inactivo" : "Activo";
     setBusy(true);
     try {
-      await updateStateUser(nuevo, toggling.usuario_fk);
+      await updateUserStatus(nuevo, toggling.usuario_fk);
       toast.success(`Cuenta de ${fullName(toggling)} ${nuevo === "Activo" ? "reactivada" : "desactivada"}`);
       setSelected((s) => (s && s.usuario_fk === toggling.usuario_fk ? { ...s, estado: nuevo } : s));
       setToggling(null);

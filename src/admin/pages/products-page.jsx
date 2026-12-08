@@ -4,7 +4,7 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { toast } from "react-toastify";
-import { deleteProduct, getAllProuducs } from "../../api/products";
+import { deleteProduct, getProducts } from "../../api/products";
 import { CATEGORY_LABELS } from "../../store/lib/format";
 import ProductDialog from "../components/product-dialog/product-dialog";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
@@ -38,7 +38,7 @@ export default function ProductsPage() {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
-    getAllProuducs()
+    getProducts()
       .then(setProducts)
       .catch(() => setProducts([]));
   }, []);

@@ -1,4 +1,4 @@
-// export const addCarrito = async (
+// export const addToCart = async (
 //     product,
 //     quantity,
 //     size,
@@ -8,7 +8,7 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 // )
 
-export const getCarrito = async () => {
+export const getCart = async () => {
   try {
     const user = localStorage.getItem("user");
 
@@ -29,7 +29,7 @@ export const getCarrito = async () => {
   }
 };
 
-export const addCarrito = async (productId, cantidad, talla, usuarioId) => {
+export const addToCart = async (productId, cantidad, talla, usuarioId) => {
   try {
     const token = localStorage.getItem("token");
 
@@ -69,7 +69,7 @@ export const addCarrito = async (productId, cantidad, talla, usuarioId) => {
   }
 };
 
-export const deleteItemCarrito = async (carritoItemId) => {
+export const removeCartItem = async (carritoItemId) => {
   const cartString = localStorage.getItem("cart");
     const token = localStorage.getItem("token");
   
@@ -95,7 +95,7 @@ export const deleteItemCarrito = async (carritoItemId) => {
   }
 };
 
-export const updateItemCart = async (itemId, talla, cantidad, action) => {
+export const updateCartItem = async (itemId, talla, cantidad, action) => {
   try {
     const response = await Api.put(`products/updateProductItem/25`, {
       itemId,
@@ -110,4 +110,4 @@ export const updateItemCart = async (itemId, talla, cantidad, action) => {
 };
 
 // El backend vacía el carrito al confirmar el pago (checkout.route), no hay endpoint propio.
-export const clearCarrito = async () => {};
+export const clearCart = async () => {};

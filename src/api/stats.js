@@ -6,5 +6,5 @@ import * as mock from "./mock/stats";
 
 const api = USE_MOCK ? mock : http;
 
-export const generarReporte = (...args) => api.generarReporte(...args);
+export const generateReport = (...args) => api.generateReport(...args);
 export const getStats = (...args) => api.getStats(...args);

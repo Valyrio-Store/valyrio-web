@@ -16,7 +16,7 @@ export const getProfile = async () => {
   };
 };
 
-export const updateUserData = async (data) => {
+export const updateProfile = async (data) => {
   await delay();
   const u = db.users.find((x) => x.usuario_pk === profileId());
   if (!u) throw new Error("Usuario no encontrado");

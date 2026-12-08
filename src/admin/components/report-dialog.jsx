@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogActions, DialogContent } from "@mui/material";
 import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 import dayjs from "dayjs";
-import { generarReporte } from "../../api/stats";
+import { generateReport } from "../../api/stats";
 import { BRAND } from "../../config/app";
 import { LogoMark } from "../../store/components/layout/logo";
 import SalesChart from "./sales-chart";
@@ -19,7 +19,7 @@ export default function ReportDialog({ open, onClose }) {
   useEffect(() => {
     if (!open || reporte) return;
     setError(null);
-    generarReporte()
+    generateReport()
       .then((r) => setReporte({ ...r, productosAnalisis: [...(r.productosAnalisis ?? [])].sort((a, b) => b.montoTotal - a.montoTotal) }))
       .catch(() => setError("No se pudo generar el reporte."));
   }, [open, reporte]);

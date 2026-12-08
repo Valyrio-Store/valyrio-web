@@ -1,7 +1,7 @@
 /**
  * Configuración global de la app.
  *
- * - VITE_USE_MOCK=false   → la capa src/Api/user/* usa la API real (src/Api/http)
+ * - VITE_USE_MOCK=false   → la capa src/api/*.js usa la API real (src/api/http)
  * - VITE_AUTH_ENABLED=true → se reactivan los guards de rutas (PrivateRoute/PublicRoute)
  *
  * Por defecto (sin .env) la app corre 100% con datos mock y sin autenticación.

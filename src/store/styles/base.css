@@ -152,7 +152,7 @@
   }
 }
 
-/* Reveal on scroll (ver components/ui/Reveal.jsx) */
+/* Reveal on scroll (ver components/ui/reveal.jsx) */
 .reveal {
   opacity: 0;
   transform: translateY(24px);

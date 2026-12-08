@@ -57,7 +57,7 @@
 }
 
 /*
- * Modo oscuro (data-mode="dark" en <html>, ver src/lib/colorMode.js).
+ * Modo oscuro (data-mode="dark" en <html>, ver src/lib/color-mode.js).
  * Mismo criterio que el claro: neutros, color solo para estados. Los estados se aclaran
  * para mantener contraste sobre superficies oscuras.
  */

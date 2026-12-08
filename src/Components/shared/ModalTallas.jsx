@@ -188,8 +188,8 @@ export const ModalTallas = ({
               variant="contained"
               onClick={handleSave}
               sx={{
-                backgroundColor: "black",
-                color: "white",
+                backgroundColor: "var(--a-primary)",
+                color: "var(--a-on-primary)",
                 width: { xs: "100%", sm: "auto" },
               }}
             >

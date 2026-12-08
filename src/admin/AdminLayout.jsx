@@ -12,11 +12,14 @@ import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import LightModeOutlinedIcon from "@mui/icons-material/LightModeOutlined";
+import DarkModeOutlinedIcon from "@mui/icons-material/DarkModeOutlined";
 import { AuthContext } from "../Auth/user/context/AuthContext";
 import { getProfile } from "../Api/user/profile";
 import { getEncargos } from "../Api/user/ordenes";
 import { getAllProuducs } from "../Api/user/productsApi";
-import { adminTheme } from "./theme";
+import { getAdminTheme } from "./theme";
+import { originFromEvent, toggleColorMode, useColorMode } from "../lib/colorMode";
 import { Avatar, Brand } from "./components/ui";
 import { stockState } from "./lib";
 import "./admin.css";
@@ -59,6 +62,23 @@ function useBadges(pathname) {
   return badges;
 }
 
+/** Alterna claro / oscuro. El ícono muestra el modo al que vas a cambiar. */
+function ModeButton() {
+  const { mode } = useColorMode();
+  const next = mode === "dark" ? "claro" : "oscuro";
+  return (
+    <button
+      type="button"
+      className="adm-icon-btn"
+      aria-label={`Cambiar a modo ${next}`}
+      title={`Modo ${next}`}
+      onClick={(e) => toggleColorMode(originFromEvent(e))}
+    >
+      {mode === "dark" ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+    </button>
+  );
+}
+
 const Fallback = () => <LinearProgress color="primary" sx={{ position: "fixed", insetInline: 0, top: 0, zIndex: 2000, height: 2 }} />;
 
 export default function AdminLayout() {
@@ -68,6 +88,7 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const { logoutUser } = useContext(AuthContext);
   const badges = useBadges(pathname);
+  const { mode } = useColorMode();
 
   useEffect(() => {
     getProfile().then(setUser).catch(() => setUser(null));
@@ -81,7 +102,7 @@ export default function AdminLayout() {
   const name = user ? `${user.persona?.nombres ?? ""} ${user.persona?.apellidos ?? ""}`.trim() : "";
 
   return (
-    <ThemeProvider theme={adminTheme}>
+    <ThemeProvider theme={getAdminTheme(mode)}>
       <CssBaseline />
       <div className="adm adm-shell">
         <div className="adm-topbar">
@@ -89,6 +110,9 @@ export default function AdminLayout() {
             <MenuRoundedIcon />
           </button>
           <Brand size={26} caption="Admin" />
+          <span className="adm-topbar__end">
+            <ModeButton />
+          </span>
         </div>
 
         <div className="adm-scrim" data-open={open || undefined} onClick={() => setOpen(false)} />
@@ -142,6 +166,7 @@ export default function AdminLayout() {
                 <b>{name || "…"}</b>
                 <span>{user?.correo}</span>
               </div>
+              <ModeButton />
               <button
                 type="button"
                 className="adm-icon-btn"

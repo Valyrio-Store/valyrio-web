@@ -61,7 +61,7 @@
   gap: var(--space-3);
   margin-inline: calc(-1 * var(--gutter));
   padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
-  background: rgb(255 253 249 / 0.94);
+  background: var(--c-glass);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--c-line);
 }

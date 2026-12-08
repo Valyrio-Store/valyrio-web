@@ -199,6 +199,7 @@
 
 /* Camisetas (Valyrio Store): cabecera negra a todo el ancho, con el emblema plateado */
 .headStore {
+  composes: surface-dark from global;
   position: relative;
   display: grid;
   margin-bottom: var(--space-5);

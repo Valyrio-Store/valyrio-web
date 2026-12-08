@@ -1,4 +1,5 @@
 .announce {
+  composes: surface-dark from global;
   background: linear-gradient(90deg, var(--c-accent-deep), var(--c-accent) 50%, var(--c-accent-deep));
   color: var(--c-ink);
   font-weight: 500;
@@ -12,6 +13,7 @@
 }
 
 .header {
+  composes: surface-dark from global;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -185,6 +187,7 @@
 
 /* ---------- Panel "Colecciones" (popover) ---------- */
 .mega {
+  composes: surface-dark from global;
   position: fixed;
   inset: var(--menu-top, 0px) 0 auto 0;
   width: 100%;

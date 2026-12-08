@@ -1,0 +1,30 @@
+.group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-pill);
+  background: var(--c-paper);
+}
+.option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--c-gray-700);
+  transition: background var(--dur), color var(--dur);
+}
+.option:hover {
+  color: var(--c-ink);
+}
+.option[aria-checked="true"] {
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm), 0 0 0 1px var(--c-line);
+}

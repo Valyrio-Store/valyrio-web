@@ -1,5 +1,6 @@
 /* ---------- Hero ---------- */
 .hero {
+  composes: surface-dark from global;
   --logo-accent: var(--c-accent);
   position: relative;
   color: var(--c-white);
@@ -170,6 +171,7 @@
 
 /* ---------- Marquee ---------- */
 .marquee {
+  composes: surface-dark from global;
   background: var(--c-ink);
   color: var(--c-accent-2);
   border-block: 1px solid rgb(212 173 87 / 0.3);
@@ -324,6 +326,7 @@
 
 /* ---------- Dedicatorias ---------- */
 .gift {
+  composes: surface-dark from global;
   --logo-accent: var(--c-accent);
   background:
     radial-gradient(50% 60% at 20% 50%, rgb(212 173 87 / 0.16), transparent 70%),
@@ -365,7 +368,7 @@
   gap: 2px;
   width: min(80%, 300px);
   padding: var(--space-4) var(--space-5);
-  background: #fbf6ea;
+  background: var(--c-note);
   color: var(--c-ink);
   border-radius: var(--radius-sm);
   box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
@@ -470,6 +473,7 @@
   padding-bottom: var(--space-8);
 }
 .socialInner {
+  composes: surface-dark from global;
   display: grid;
   gap: var(--space-5);
   justify-items: start;

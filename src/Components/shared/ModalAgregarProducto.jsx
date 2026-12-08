@@ -105,11 +105,11 @@ export const ModalComponent = ({
         <Modal keepMounted open={open} onClose={handleClose}>
           <Box sx={style}>
             <Box sx={{ display: "flex" }}>
-              <Typography variant={"h5"} fontWeight="bold" color="#111827">
+              <Typography variant={"h5"} fontWeight="bold" color="var(--a-text)">
                 Agregar Nuevo Producto
               </Typography>
             </Box>
-            <Typography sx={{ fontSize: 15, mt: 0.5 }} color="#6B7280">
+            <Typography sx={{ fontSize: 15, mt: 0.5 }} color="var(--a-text-2)">
               Completa la información del producto
             </Typography>
 
@@ -136,7 +136,7 @@ export const ModalComponent = ({
                 >
                   <Box sx={{ alignSelf: "flex-start", mb: 1 }}>
                     <Typography
-                      color="#374151"
+                      color="var(--a-text)"
                       sx={{ fontSize: "14px", fontWeight: 500 }}
                     >
                       Imagen del Producto
@@ -148,10 +148,10 @@ export const ModalComponent = ({
                     sx={{
                       width: "100%",
                       height: { xs: 200, sm: 300, md: 500 },
-                      backgroundColor: "white",
+                      backgroundColor: "var(--a-surface)",
                       fontSize: "80px",
-                      color: "black",
-                      border: "2px dashed #9CA3AF",
+                      color: "var(--a-text)",
+                      border: "2px dashed var(--a-border-strong)",
                       padding: 0,
                       display: "flex",
                       flexDirection: "column",
@@ -159,7 +159,7 @@ export const ModalComponent = ({
                       justifyContent: "center",
                       gap: 1,
                       "&:hover": {
-                        border: "2px dashed rgb(112, 112, 112)",
+                        border: "2px dashed var(--a-border-strong)",
                       },
                     }}
                   >
@@ -175,9 +175,9 @@ export const ModalComponent = ({
                     ) : (
                       <>
                         <ImageOutlinedIcon
-                          sx={{ fontSize: 40, color: "#6B7280" }}
+                          sx={{ fontSize: 40, color: "var(--a-text-2)" }}
                         />
-                        <Typography variant="body2" sx={{ color: "#6B7280" }}>
+                        <Typography variant="body2" sx={{ color: "var(--a-text-2)" }}>
                           Subir imagen
                         </Typography>
                       </>
@@ -212,10 +212,10 @@ export const ModalComponent = ({
                     sx={{
                       width: { xs: "100%", sm: "60%", md: "40%" },
                       height: { xs: 80, sm: 120, md: "30%" },
-                      backgroundColor: "white",
+                      backgroundColor: "var(--a-surface)",
                       fontSize: "80px",
-                      color: "black",
-                      border: "2px dashed #9CA3AF",
+                      color: "var(--a-text)",
+                      border: "2px dashed var(--a-border-strong)",
                       padding: 0,
                     }}
                   >
@@ -229,7 +229,7 @@ export const ModalComponent = ({
                         }}
                       />
                     ) : (
-                      <AddIcon sx={{ color: "#9CA3AF" }} />
+                      <AddIcon sx={{ color: "var(--a-text-3)" }} />
                     )}
                     <input
                       type="file"
@@ -248,14 +248,14 @@ export const ModalComponent = ({
                 >
                   {" "}
                   <Typography
-                    sx={{ fontWeight: "bold", color: "#111827", fontSize: 18 }}
+                    sx={{ fontWeight: "bold", color: "var(--a-text)", fontSize: 18 }}
                   >
                     Información Básica
                   </Typography>
                   <Typography
                     sx={{
                       mt: 2,
-                      color: "#374151",
+                      color: "var(--a-text)",
                       fontSize: 15,
                       fontWeight: 400,
                     }}
@@ -274,7 +274,7 @@ export const ModalComponent = ({
                   <Typography
                     sx={{
                       mt: 2,
-                      color: "#374151",
+                      color: "var(--a-text)",
                       fontSize: 15,
                       fontWeight: 400,
                     }}
@@ -294,7 +294,7 @@ export const ModalComponent = ({
                   <Typography
                     sx={{
                       fontWeight: "bold",
-                      color: "#111827",
+                      color: "var(--a-text)",
                       fontSize: 18,
                       mt: 2,
                     }}
@@ -385,7 +385,7 @@ export const ModalComponent = ({
                       <Button
                         variant="outlined"
                         sx={{
-                          color: "black",
+                          color: "var(--a-text)",
                           border: "1px solid black",
                           height: 32,
                           minWidth: 32,
@@ -402,7 +402,7 @@ export const ModalComponent = ({
                           <Box
                             key={talla.nombre}
                             sx={{
-                              color: "white",
+                              color: "var(--a-on-primary)",
                               border: "1px solid black",
                               height: 32,
                               minWidth: 140,
@@ -411,7 +411,7 @@ export const ModalComponent = ({
                               justifyContent: "center",
                               alignItems: "center",
                               position: "relative",
-                              backgroundColor: "black",
+                              backgroundColor: "var(--a-primary)",
                               borderColor: "white",
                               px: 1.5,
                             }}
@@ -424,7 +424,7 @@ export const ModalComponent = ({
                                 minWidth: 20,
                                 minHeight: 20,
                                 padding: 0,
-                                color: "white",
+                                color: "var(--a-on-primary)",
                                 fontSize: 14,
                               }}
                               onClick={() => handleRemoveTallas(talla.name)}
@@ -453,7 +453,7 @@ export const ModalComponent = ({
                   type="submit"
                   variant="contained"
                   onClick={handleClose}
-                  sx={{ ml: 2, backgroundColor: "black", color: "white" }}
+                  sx={{ ml: 2, backgroundColor: "var(--a-primary)", color: "var(--a-on-primary)" }}
                 >
                   Guardar
                 </Button>

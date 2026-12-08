@@ -1,0 +1,122 @@
+.fieldset {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.legend span {
+  font-weight: 400;
+}
+
+/* Versión: dos filas de texto con línea fina, sin tarjetas */
+.versions {
+  display: grid;
+  gap: var(--space-2);
+}
+.version {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-3) var(--space-4);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--dur);
+}
+.version:hover,
+.version:has(input:checked) {
+  border-color: var(--c-ink);
+}
+.version input {
+  accent-color: var(--c-ink);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  translate: 0 2px;
+}
+.version span:first-of-type {
+  display: grid;
+  font-size: var(--fs-sm);
+}
+.version small {
+  color: var(--c-gray-500);
+}
+.extra {
+  font-size: var(--fs-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--c-gray-700);
+  white-space: nowrap;
+}
+
+/* Nombre y número */
+.marca {
+  display: grid;
+  grid-template-columns: 1fr 96px;
+  gap: var(--space-3);
+}
+.input {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--c-gray-500);
+}
+.input input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-white);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.input input::placeholder {
+  color: var(--c-gray-400);
+  letter-spacing: normal;
+  text-transform: none;
+  font-weight: 400;
+}
+.input input:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 1px;
+  border-color: var(--c-ink);
+}
+.num input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.hint {
+  color: var(--c-gray-500);
+  font-size: var(--fs-xs);
+}
+
+/* Aviso de encargo: texto con una línea a la izquierda */
+.notice {
+  display: grid;
+  gap: 2px;
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--c-ink);
+  font-size: var(--fs-sm);
+  color: var(--c-gray-700);
+}
+.noticeTitle {
+  color: var(--c-ink);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

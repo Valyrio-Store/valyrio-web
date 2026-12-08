@@ -1,0 +1,62 @@
+.list {
+  margin: 0 0 var(--space-6);
+}
+.list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--c-line-soft);
+  font-family: var(--f-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+dialog[open] .list li {
+  animation: item-in 500ms var(--ease-out) both;
+  animation-delay: calc(80ms + var(--i) * 50ms);
+}
+@keyframes item-in {
+  from { opacity: 0; transform: translateX(-12px); }
+}
+.list a[aria-current="page"] {
+  color: var(--c-accent-ink);
+}
+.secondary {
+  display: grid;
+  gap: var(--space-2);
+}
+.secondary a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  color: var(--c-gray-700);
+  font-weight: 500;
+}
+.groupTitle {
+  margin: 0 0 var(--space-3);
+  font-family: var(--f-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-gray-500);
+}
+.collections {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin: 0 0 var(--space-6);
+}
+.collections a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 500;
+}
+.collections a[aria-current="page"] {
+  color: var(--c-accent-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

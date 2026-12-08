@@ -27,7 +27,7 @@ import FilterAltOutlinedIcon from "@mui/icons-material/FilterAltOutlined";
 import ListProducts from "./ListProducts";
 import SearchIcon from "@mui/icons-material/Search";
 import useModal from "../../hooks/useModal";
-import ModalAgregarProducto from "../../Components/user/Products/ModalAgregarProducto";
+import ModalAgregarProducto from "../shared/ModalAgregarProducto";
 
 const style = {
   position: "absolute",

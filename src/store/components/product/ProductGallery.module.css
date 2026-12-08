@@ -1,0 +1,157 @@
+.gallery {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+.stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--c-paper-2);
+}
+.skMain {
+  aspect-ratio: 4 / 5;
+}
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* Controles sobre la imagen */
+.controls {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.ctrl {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgb(255 253 249 / 0.88);
+  color: var(--c-ink);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+  pointer-events: auto;
+  transition: background var(--dur), opacity var(--dur);
+}
+.ctrl:hover {
+  background: var(--c-white);
+}
+.ctrl:first-child {
+  top: var(--space-3);
+  right: var(--space-3);
+  width: 34px;
+  height: 34px;
+}
+.prev,
+.next {
+  top: 50%;
+  translate: 0 -50%;
+}
+.prev {
+  left: var(--space-3);
+}
+.next {
+  right: var(--space-3);
+}
+/* En escritorio las flechas aparecen al pasar el mouse o con foco */
+@media (hover: hover) and (pointer: fine) {
+  .prev,
+  .next {
+    opacity: 0;
+  }
+  .gallery:hover .prev,
+  .gallery:hover .next,
+  .prev:focus-visible,
+  .next:focus-visible {
+    opacity: 1;
+  }
+}
+.counter {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  z-index: 1;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgb(11 10 9 / 0.65);
+  color: var(--c-white);
+  font-size: var(--fs-xs);
+  font-variant-numeric: tabular-nums;
+}
+/* Barra de progreso del autoplay */
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 3px;
+  background: var(--c-accent);
+  transform-origin: left;
+  animation: progress var(--dur) linear both;
+}
+@keyframes progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.thumbs {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.thumbs button {
+  flex: none;
+  width: 64px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.55;
+  transition: opacity var(--dur), border-color var(--dur);
+}
+.thumbs button[aria-current="true"] {
+  border-color: var(--c-ink);
+  opacity: 1;
+}
+.thumbs button:hover {
+  opacity: 1;
+}
+.thumbs img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+/* En escritorio la foto + miniaturas caben en la pantalla sin hacer scroll */
+@media (min-width: 900px) {
+  .gallery {
+    max-width: clamp(320px, calc((100svh - 260px) * 0.8), 500px);
+  }
+}

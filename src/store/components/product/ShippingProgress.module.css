@@ -1,0 +1,18 @@
+.wrap {
+  display: grid;
+  gap: var(--space-2);
+  font-size: var(--fs-sm);
+}
+.track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--c-paper-2);
+  overflow: hidden;
+}
+.track span {
+  display: block;
+  height: 100%;
+  background: var(--c-accent);
+  transform-origin: left;
+  transition: transform 600ms var(--ease-out);
+}

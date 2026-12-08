@@ -1,0 +1,31 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px 40px 44px;
+  align-items: center;
+  height: 48px;
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius-pill);
+}
+.sm {
+  grid-template-columns: 36px 28px 36px;
+  height: 38px;
+}
+.stepper button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  transition: background var(--dur);
+}
+.stepper button:hover:not(:disabled) {
+  background: var(--c-paper-2);
+}
+.stepper button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+.stepper output {
+  text-align: center;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}

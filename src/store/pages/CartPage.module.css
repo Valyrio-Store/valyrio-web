@@ -1,0 +1,89 @@
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-block: var(--space-6) var(--space-5);
+}
+.head h1 {
+  font-size: var(--fs-2xl);
+}
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-8);
+}
+.main {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  min-width: 0;
+}
+.list {
+  margin: var(--space-3) 0 0;
+}
+.back {
+  justify-self: start;
+}
+.emptyUpsell {
+  padding-bottom: var(--space-8);
+}
+
+/* Skeleton */
+.skLine {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.skText {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.skSummary {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--c-line-soft);
+}
+
+/* Barra inferior fija (solo móvil) */
+.mobileBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-inline: calc(-1 * var(--gutter));
+  padding: var(--space-3) var(--gutter) calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: rgb(255 253 249 / 0.94);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--c-line);
+}
+.mobileBar span {
+  display: grid;
+  line-height: 1.2;
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+.mobileBar small {
+  color: var(--c-gray-500);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: 1fr 380px;
+    align-items: start;
+    gap: var(--space-7);
+  }
+  .mobileBar {
+    display: none;
+  }
+}

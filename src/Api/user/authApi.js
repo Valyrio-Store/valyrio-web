@@ -1,60 +1,13 @@
-import { Api } from "./baseApi";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+// Fachada: decide entre API real (../http) y datos mock (../mock) según VITE_USE_MOCK.
+// Los componentes importan siempre desde aquí; para reconectar la API basta con VITE_USE_MOCK=false.
+import { USE_MOCK } from "../../config/app";
+import * as http from "../http/authApi";
+import * as mock from "../mock/authApi";
 
-export const login = async (correo, contrasena) => {
-  try {
-    const response = await Api.post("/auth/login", {
-      correo,
-      contrasena,
-    });
+const api = USE_MOCK ? mock : http;
 
-    console.log("Login exitoso:", response.data);
-    // toast.info("Inicio de sesión exitoso", {
-    //   position: "top-right",
-    //   autoClose: 3500,
-    //   hideProgressBar: false,
-    //   closeOnClick: true,
-    //   pauseOnHover: true,
-    //   draggable: true,
-    //   theme: "dark",
-    //   style: { backgroundColor: "black", color: "#fff" }, // Fondo azul, texto blanco
-    // });
-
-    return response.data;
-  } catch (error) {
-    toast.error("Error " + error.response?.data?.error, {
-      position: "top-right",
-      autoClose: 3500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      theme: "dark",
-    });
-    console.error("Error en el login:", error.response?.data || error.message);
-    throw error;
-  }
-};
-
-export const register = async (
-  nombres,
-  apellidos,
-  correo,
-  direccion,
-  contrasena
-) => {
-  try {
-    const response = await Api.post("/auth/register", {
-      nombres,
-      apellidos,
-      correo,
-      direccion,
-      contrasena,
-    });
-
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-};
+export const forgotPassword = (...args) => api.forgotPassword(...args);
+export const login = (...args) => api.login(...args);
+export const loginWithGoogle = (...args) => api.loginWithGoogle(...args);
+export const register = (...args) => api.register(...args);
+export const resetPassword = (...args) => api.resetPassword(...args);

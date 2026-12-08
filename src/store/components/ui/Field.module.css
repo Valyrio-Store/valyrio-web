@@ -1,0 +1,80 @@
+/*
+ * Variables para adaptar el campo a un contexto (por ejemplo, el formulario oscuro del login):
+ * --field-bg, --field-bd, --field-bd-hover, --field-focus, --field-ring, --field-label.
+ */
+.field {
+  display: grid;
+  gap: 6px;
+}
+.label {
+  font-size: var(--field-label-size, var(--fs-sm));
+  font-weight: 600;
+  color: var(--field-label, inherit);
+  letter-spacing: var(--field-label-track, normal);
+  text-transform: var(--field-label-case, none);
+}
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: var(--field-bw, 1.5px) solid var(--field-bd, var(--c-line));
+  border-radius: var(--field-radius, var(--radius-sm));
+  background: var(--field-bg, var(--c-white));
+  color: inherit;
+  transition: border-color var(--dur), box-shadow var(--dur), background-color var(--dur);
+}
+.control::placeholder {
+  color: var(--c-gray-400);
+}
+textarea.control {
+  min-height: 96px;
+  resize: vertical;
+}
+.control:hover {
+  border-color: var(--field-bd-hover, var(--c-gray-400));
+}
+.control:focus {
+  outline: none;
+  border-color: var(--field-focus, var(--c-ink));
+  box-shadow: 0 0 0 3px var(--field-ring, rgb(42 185 183 / 0.25));
+}
+/* Autocompletado del navegador: sin el fondo celeste, con los colores del campo */
+.control:-webkit-autofill {
+  -webkit-text-fill-color: var(--c-ink);
+  box-shadow: 0 0 0 100px var(--field-autofill, var(--c-white)) inset;
+  caret-color: var(--c-ink);
+}
+.control:-webkit-autofill:focus {
+  box-shadow: 0 0 0 100px var(--field-autofill, var(--c-white)) inset, 0 0 0 3px var(--field-ring, rgb(42 185 183 / 0.25));
+}
+.field[data-invalid] .control {
+  border-color: var(--c-danger);
+}
+.field[data-invalid] .control:focus {
+  box-shadow: 0 0 0 3px var(--field-ring-error, rgb(220 38 38 / 0.2));
+}
+/* Campo con un elemento a la derecha (mostrar contraseña) */
+.withEnd {
+  position: relative;
+}
+.withEnd .control {
+  padding-right: 92px;
+}
+.end {
+  position: absolute;
+  inset: 0 6px 0 auto;
+  display: flex;
+  align-items: center;
+}
+.hint {
+  font-size: var(--fs-xs);
+  color: var(--c-gray-500);
+}
+.error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--c-danger);
+  font-weight: 500;
+}

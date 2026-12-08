@@ -1,8 +1,72 @@
-# React + Vite
+# Valyrio Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda en línea de **Valyrio Plus** (lentes, joyería de plata 925, relojes y perfumes) hecha con React 18 + Vite 6, con portal de administración.
 
-Currently, two official plugins are available:
+## Correr el proyecto
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # build de producción en dist/
+npm run preview    # sirve el build
+```
+
+Sin `.env` la app corre **con datos mock y sin autenticación**. Copia `.env.example` a `.env` para cambiarlo:
+
+| Variable | Default | Qué hace |
+|---|---|---|
+| `VITE_USE_MOCK` | `true` | `false` = consumir la API real (`valyrio-api`) |
+| `VITE_AUTH_ENABLED` | `false` | `true` = reactivar guards de sesión y rol |
+| `VITE_API_URL` | — | URL base de la API real |
+
+## Rutas
+
+| Ruta | Página |
+|---|---|
+| `/` | Inicio |
+| `/tienda`, `/tienda/:categoria` | Catálogo con filtros en la URL (`?q=`, `?talla=`, `?disponible=1`, `?orden=`) |
+| `/producto/:id` | Detalle de producto |
+| `/carrito`, `/checkout` | Carrito y checkout (simulado en modo mock) |
+| `/cuenta` | Pedidos y datos del cliente |
+| `/nosotros` | Marca, proceso y FAQ de envíos |
+| `/login`, `/registro`, `/recuperar`, `/reset-password/:token` | Autenticación |
+| `/admin` | Portal de administración (diseño original, sin cambios) |
+
+Las rutas viejas (`/home`, `/products`, `/details/:id`, `/Perfil`, `/acercaDe`, `/register`) redirigen a las nuevas.
+
+## Estructura
+
+```
+src/
+  config/app.js          Flags (mock/auth) y datos de marca (nombre, envío gratis, redes…)
+  Api/
+    user/*.js            Fachadas: lo único que importan los componentes
+    http/*.js            Implementación real con axios/fetch (código original)
+    mock/*.js            Implementación mock con la misma forma de respuesta que valyrio-api
+    mock/db.js           Base de datos en memoria (productos, usuarios, órdenes, facturas)
+  store/                 Tienda pública (rediseño)
+    styles/              Design tokens + estilos base
+    components/ui        Button, Icon, Field, Badge, SizePicker, QuantityStepper, Skeleton, Reveal…
+    components/layout    Header, Footer, CartDrawer, MobileMenu, SearchDialog
+    components/product   ProductCard, ProductGrid, CartLine, OrderSummary
+    context/CartContext  Estado del carrito (vía Api/user/carrito)
+    hooks/               useAsync, useCatalog, useDialog, useInView, useDocumentTitle
+    pages/               Una página por ruta (cargadas con React.lazy)
+  Pages/admin, Components/admin   Portal admin (sin cambios de diseño)
+  Components/shared      Componentes que usa el admin (modal de producto, tallas…)
+  router/AppRouter.jsx   Rutas, lazy loading y redirecciones
+```
+
+## Reconectar la API
+
+1. `VITE_USE_MOCK=false` y `VITE_API_URL=...` en `.env`.
+2. Los mocks del carrito/órdenes tienen dos funciones extra (`clearCarrito`, `createOrden`). En la API real el pedido se crea en el flujo de PayPal (`routes/payments/checkout.route`), así que el checkout necesitará conectarse a ese flujo.
+3. El catálogo mock tiene campos que la API todavía no tiene: `categoria` (`lentes`, `joyeria`, `relojes`, `perfumes`), `slug`, `destacado`, `etiqueta`. Conviene agregarlos al modelo `PRODUCTOS`. Las variantes (medida de anillo, tipo de mica, ml) se guardan en `tallas`; su nombre por categoría está en `store/lib/format.js` (`CATEGORY_META`).
+
+## Notas
+
+- Las imágenes de producto (`src/assets/store/products/*.webp`) son las fotos de las publicaciones de @valyrio_plus, recortadas a 4:5 y en WebP. Para agregar un producto: pon su foto ahí y referénciala con `photo("nombre-archivo")` en `Api/mock/db.js`. Nombres, precios y stock del mock son de ejemplo.
+- El emblema (escudo con corona y V) está en `store/components/layout/Logo.jsx` como SVG inline y el favicon en `public/favicon.svg`. El admin sigue usando `assets/user/logo2.png`.
+- Paleta: negro `#0b0a09` + dorado `#d4ad57` (decorativo) / `#7d5c17` (texto sobre claro, contraste AA), sobre marfil. Tipografías: Playfair Display (títulos) e Inter (texto).
+- Contacto (WhatsApp, Instagram, tienda en Altamira) en `src/config/app.js`. Precios, horarios, costos de envío, cambios y bancos son de ejemplo: ajústalos a los reales.
+- Login en modo mock: cualquier contraseña sirve; un correo que contenga "admin" entra como administrador.

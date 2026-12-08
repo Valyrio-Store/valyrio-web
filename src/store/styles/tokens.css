@@ -1,0 +1,97 @@
+/*
+ * Design tokens de la tienda Valyrio Plus.
+ * Paleta de la marca (logo e Instagram): negro profundo + dorado, sobre marfil cálido.
+ * --c-accent es el dorado decorativo (fondos, bordes, texto sobre negro);
+ * --c-accent-ink es el dorado oscuro para texto/foco sobre fondos claros (contraste AA).
+ */
+:root {
+  /* Color */
+  --c-ink: #0b0a09;
+  --c-ink-2: #1c1a17;
+  --c-gray-900: #111827;
+  --c-gray-700: #374151;
+  --c-gray-500: #6b7280;
+  --c-gray-400: #9ca3af;
+  --c-line: #ddd4c4;
+  --c-line-soft: #ece5d8;
+  --c-paper: #f6f1e8;
+  --c-paper-2: #eee6d7;
+  --c-white: #fffdf9;
+  --c-accent: #d4ad57;
+  --c-accent-2: #f1d78e;
+  --c-accent-ink: #7d5c17;
+  --c-accent-deep: #8a6a22;
+  /* Degradado del emblema */
+  --logo-1: #f7e3a1;
+  --logo-2: #d4ad57;
+  --logo-3: #9b7426;
+  --c-success-bg: #dcfce7;
+  --c-success: #065f46;
+  --c-danger: #dc2626;
+  --c-danger-bg: #fee2e2;
+  --c-warn-bg: #fef3c7;
+  --c-warn: #92400e;
+
+  /* Tipografía */
+  --f-display: "Playfair Display Variable", Georgia, "Times New Roman", serif;
+  --f-body: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.8vw, 3.5rem);
+  --fs-3xl: clamp(2.75rem, 1.6rem + 6vw, 7rem);
+
+  /* Espaciado y layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: clamp(3rem, 2rem + 4vw, 6rem);
+  --container: 1320px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --header-h: 64px;
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow: 0 8px 24px -12px rgb(0 0 0 / 0.18);
+  --shadow-lg: 0 24px 60px -20px rgb(0 0 0 / 0.35);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+  --dur-slow: 600ms;
+
+  color-scheme: light;
+}
+
+/*
+ * Tema Valyrio Store (camisetas por encargo): el negro y gris plata de @valyrio_store.
+ * Solo cambian los colores; tipografía, espacios y componentes son los mismos.
+ */
+:root[data-theme="store"] {
+  --c-ink: #0a0a0b;
+  --c-ink-2: #18191b;
+  --c-line: #c9cbd0;
+  --c-line-soft: #dadbdf;
+  --c-paper: #e4e5e8;
+  --c-paper-2: #d8d9dd;
+  --c-white: #f1f1f3;
+  --c-accent: #c3c7cd;
+  --c-accent-2: #eceef1;
+  --c-accent-ink: #3d4148;
+  --c-accent-deep: #6e737b;
+  --logo-1: #ffffff;
+  --logo-2: #d7dadf;
+  --logo-3: #8b9098;
+}
+

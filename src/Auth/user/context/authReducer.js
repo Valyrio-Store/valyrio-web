@@ -9,7 +9,7 @@ export const authReducer = (state = {}, action) => {
                 isAuthenticated: true,
                 token: action.payload.token,
                 userId: action.payload.userId,
-                rol: action.payload.rol
+                rol: action.payload?.rol ?? action.payload
             }    
         case 'Logout':
             return {
@@ -22,10 +22,10 @@ export const authReducer = (state = {}, action) => {
         case "ChangeRol":
         return {
             ...state,
-            rol: action.payload.rol
+            rol: action.payload?.rol ?? action.payload
         }
         default:
-            break;
+            return state;
     }
 }
 

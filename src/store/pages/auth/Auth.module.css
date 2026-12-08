@@ -1,0 +1,220 @@
+.shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+}
+/* En móvil el panel de marca va arriba, como banda */
+.shell > aside {
+  order: -1;
+}
+@media (min-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+  }
+  .shell > aside {
+    order: 0;
+  }
+}
+.formSide {
+  /* Lado del formulario en oscuro, del mismo negro que el panel del emblema */
+  --c-ink: #f3ede2;
+  --c-ink-2: #e4dccd;
+  --c-white: #13110e;
+  --c-paper: #1b1915;
+  --c-paper-2: #25221c;
+  --c-line: #3d382f;
+  --c-line-soft: #2a2721;
+  --c-gray-900: #f3ede2;
+  --c-gray-700: #cfc7b8;
+  --c-gray-500: #aaa293;
+  --c-gray-400: #918979;
+  --c-danger: #f58a7f;
+  --c-accent-ink: var(--c-accent);
+  /* Campos: fondo apenas elevado, borde fino, foco dorado */
+  --field-bg: rgb(255 255 255 / 0.035);
+  --field-autofill: #1d1a16;
+  --field-bw: 1px;
+  --field-bd: #4a443a;
+  --field-bd-hover: #6b6354;
+  --field-focus: var(--c-accent);
+  --field-ring: rgb(212 173 87 / 0.22);
+  --field-ring-error: rgb(245 138 127 / 0.2);
+  --field-label: var(--c-gray-700);
+  --field-label-size: 0.6875rem;
+  --field-label-track: 0.14em;
+  --field-label-case: uppercase;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--gutter);
+  background: radial-gradient(120% 70% at 100% 50%, rgb(212 173 87 / 0.06), transparent 60%), #0f0e0c;
+  color: var(--c-ink);
+  color-scheme: dark;
+  isolation: isolate;
+}
+/* Las mismas líneas finas del panel, para que se lean como una sola pieza */
+.formSide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: repeating-linear-gradient(115deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 22px);
+  pointer-events: none;
+}
+/* Unión con el panel: un filo dorado que se desvanece */
+.formSide::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(212 173 87 / 0.45), transparent);
+  pointer-events: none;
+}
+@media (min-width: 960px) {
+  .formSide::after {
+    inset: 0 0 0 auto;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, transparent, rgb(212 173 87 / 0.4), transparent);
+  }
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.backHome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--c-gray-500);
+}
+.backHome:hover {
+  color: var(--c-ink);
+}
+.main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  padding-block: var(--space-7);
+}
+.legal {
+  font-size: var(--fs-xs);
+  color: var(--c-gray-400);
+}
+/* Formularios */
+.card {
+  display: grid;
+  gap: var(--space-5);
+}
+.card h1 {
+  font-size: var(--fs-2xl);
+  color: var(--c-ink);
+}
+.card :global(.eyebrow) {
+  color: var(--c-accent);
+}
+.card form {
+  display: grid;
+  gap: var(--space-4);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--fs-sm);
+}
+.row a,
+.alt a {
+  font-weight: 600;
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(212 173 87 / 0.6);
+  text-underline-offset: 4px;
+  transition: color var(--dur), text-decoration-color var(--dur);
+}
+.row a:hover,
+.alt a:hover {
+  color: var(--c-accent);
+  text-decoration-color: currentColor;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  color: var(--c-gray-400);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--c-line);
+}
+.alt {
+  text-align: center;
+  font-size: var(--fs-sm);
+  color: var(--c-gray-500);
+}
+.demo {
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid var(--c-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: rgb(212 173 87 / 0.07);
+  font-size: var(--fs-sm);
+  color: var(--c-gray-700);
+}
+.demo strong {
+  color: var(--c-ink);
+}
+.grid2 {
+  display: grid;
+  gap: var(--space-4);
+}
+@media (min-width: 520px) {
+  .grid2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.passToggle {
+  padding: 8px 10px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--c-gray-500);
+  border-radius: var(--radius-sm);
+  transition: color var(--dur);
+}
+.passToggle:hover,
+.passToggle[aria-pressed="true"] {
+  color: var(--c-accent);
+}
+.passToggle:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 0;
+}
+/* Botón principal dorado: texto oscuro (contraste AA) y relleno marfil al pasar el cursor */
+.card .submit {
+  --_fg: #14110b;
+  --_hover-bg: var(--c-ink);
+  --_hover-fg: #14110b;
+  --_hover-bd: var(--c-ink);
+  margin-top: var(--space-2);
+}
+.card .google {
+  --_bd: var(--c-line);
+  --_hover-bg: var(--c-paper-2);
+  --_hover-fg: var(--c-ink);
+  --_hover-bd: #5a5346;
+}
+.card :global(.text-muted) {
+  color: var(--c-gray-500);
+}

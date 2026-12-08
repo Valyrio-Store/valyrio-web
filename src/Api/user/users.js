@@ -1,30 +1,10 @@
-import { Api } from "./baseApi";
+// Fachada: decide entre API real (../http) y datos mock (../mock) según VITE_USE_MOCK.
+// Los componentes importan siempre desde aquí; para reconectar la API basta con VITE_USE_MOCK=false.
+import { USE_MOCK } from "../../config/app";
+import * as http from "../http/users";
+import * as mock from "../mock/users";
 
-export const getUsers = async () => {
-  try {
-    const response = await Api.get(`/user/AllUsers`);
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
+const api = USE_MOCK ? mock : http;
 
-    throw error;
-  }
-};
-
-export const updateStateUser = async (estado, userId) => {
-  try {
-    const response = await Api.put("user/State", {
-      estado: estado,
-      usuario_pk: userId,
-    });
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
-
-    throw error;
-  }
-};
+export const getUsers = (...args) => api.getUsers(...args);
+export const updateStateUser = (...args) => api.updateStateUser(...args);

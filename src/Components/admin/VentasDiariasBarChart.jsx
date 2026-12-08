@@ -1,6 +1,7 @@
 import * as React from "react";
 import { BarChart } from "@mui/x-charts/BarChart";
 import { useTheme, useMediaQuery, Box, Typography } from "@mui/material";
+import dayjs from "dayjs";
 
 export const VentasDiariasBarChart = ({ ventasDiarias }) => {
   const theme = useTheme();
@@ -23,9 +24,8 @@ if (!ventasDiarias || ventasDiarias.length === 0) {
     );
   }
 
-  const fechas = ventasDiarias?.map((v) =>
-    new Date(v.fecha).toLocaleDateString()
-  );
+  // dayjs interpreta "YYYY-MM-DD" como fecha local (new Date() la toma como UTC y resta un día).
+  const fechas = ventasDiarias?.map((v) => dayjs(v.fecha).format("DD/MM"));
   const totales = ventasDiarias?.map((v) => v.total || v.totalVentas);
 
   return (

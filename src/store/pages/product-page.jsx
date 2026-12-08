@@ -67,7 +67,7 @@ export default function ProductPage() {
   if (error) {
     return (
       <div className="container">
-        <EmptyState icon="search" title="Producto no encontrado" action={<Button to="/tienda">Volver a la tienda</Button>}>
+        <EmptyState icon="search" title="Producto no encontrado" action={<Button to="/shop">Volver a la tienda</Button>}>
           Puede que se haya agotado o que el enlace esté mal escrito.
         </EmptyState>
       </div>
@@ -96,11 +96,11 @@ export default function ProductPage() {
         {/* Info */}
         <section className={styles.info} aria-labelledby="product-title">
           <nav aria-label="Migas de pan" className={styles.crumbs}>
-            <Link to="/tienda">Tienda</Link>
+            <Link to="/shop">Tienda</Link>
             {product && (
               <>
                 <span aria-hidden="true">/</span>
-                <Link to={`/tienda/${product.categoria}`}>{CATEGORY_LABELS[product.categoria]}</Link>
+                <Link to={`/shop/${product.categoria}`}>{CATEGORY_LABELS[product.categoria]}</Link>
               </>
             )}
           </nav>
@@ -181,7 +181,7 @@ export default function ProductPage() {
                   <summary>Guía de medidas <Icon name="chevronDown" size={18} /></summary>
                   <p>{CATEGORY_META[product.categoria]?.guide}</p>
                 </details>
-                <details id="envios">
+                <details id="shipping">
                   <summary>Envíos y cambios <Icon name="chevronDown" size={18} /></summary>
                   {encargo ? (
                     <p>

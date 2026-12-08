@@ -31,16 +31,16 @@ const NAV = [
   {
     group: "Ventas",
     items: [
-      { to: "/admin/ordenes", label: "Órdenes", icon: <ReceiptLongOutlinedIcon /> },
-      { to: "/admin/encargos", label: "Encargos", icon: <CheckroomOutlinedIcon />, badge: "encargos" },
+      { to: "/admin/orders", label: "Órdenes", icon: <ReceiptLongOutlinedIcon /> },
+      { to: "/admin/custom-orders", label: "Encargos", icon: <CheckroomOutlinedIcon />, badge: "encargos" },
     ],
   },
-  { group: "Catálogo", items: [{ to: "/admin/productos", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
+  { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
   {
     group: "Cuenta",
     items: [
-      { to: "/admin/usuarios", label: "Usuarios", icon: <PeopleAltOutlinedIcon /> },
-      { to: "/admin/ajustes", label: "Ajustes", icon: <SettingsOutlinedIcon /> },
+      { to: "/admin/users", label: "Usuarios", icon: <PeopleAltOutlinedIcon /> },
+      { to: "/admin/settings", label: "Ajustes", icon: <SettingsOutlinedIcon /> },
     ],
   },
 ];
@@ -106,13 +106,13 @@ export default function AdminLayout() {
     return () => clearTimeout(t);
   }, []);
 
-  // Primera visita: se marca como vista al mostrarse. ?bienvenida=1 la fuerza (para pruebas).
+  // Primera visita: se marca como vista al mostrarse. ?welcome=1 la fuerza (para pruebas).
   useEffect(() => {
     const params = new URLSearchParams(search);
-    if (params.has("bienvenida")) {
+    if (params.has("welcome")) {
       setWelcome(true);
       setIntro(true);
-      params.delete("bienvenida");
+      params.delete("welcome");
       navigate({ pathname, search: params.toString() }, { replace: true });
     }
   }, [search, pathname, navigate]);
@@ -181,7 +181,7 @@ export default function AdminLayout() {
                 </a>
               </li>
               <li>
-                <a href="/ManualAdmin.pdf" download="manual-admin.pdf">
+                <a href="/admin-manual.pdf" download="manual-admin.pdf">
                   <HelpOutlineRoundedIcon />
                   Manual de uso
                 </a>

@@ -12,25 +12,25 @@ import { LogoMark } from "../components/layout/logo";
 import styles from "./shop-page.module.css";
 
 const SORTS = {
-  destacados: { label: "Destacados", fn: (a, b) => Number(b.destacado) - Number(a.destacado) },
-  nuevo: { label: "Más nuevos", fn: (a, b) => new Date(b.fecha_de_publicacion) - new Date(a.fecha_de_publicacion) },
-  "precio-asc": { label: "Precio: menor a mayor", fn: (a, b) => a.price - b.price },
-  "precio-desc": { label: "Precio: mayor a menor", fn: (a, b) => b.price - a.price },
+  featured: { label: "Destacados", fn: (a, b) => Number(b.destacado) - Number(a.destacado) },
+  newest: { label: "Más nuevos", fn: (a, b) => new Date(b.fecha_de_publicacion) - new Date(a.fecha_de_publicacion) },
+  "price-asc": { label: "Precio: menor a mayor", fn: (a, b) => a.price - b.price },
+  "price-desc": { label: "Precio: mayor a menor", fn: (a, b) => b.price - a.price },
 };
 const normalize = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /** Catálogo con filtros guardados en la URL (compartibles y con historial del navegador). */
 export default function ShopPage() {
-  const { categoria } = useParams();
+  const { category: categoria } = useParams();
   const [params, setParams] = useSearchParams();
   const { data: products = [], loading, error, reload } = useProducts();
 
   const q = params.get("q") ?? "";
   const deferredQ = useDeferredValue(q);
-  const orden = SORTS[params.get("orden")] ? params.get("orden") : "destacados";
-  const tallaParam = params.get("talla");
+  const orden = SORTS[params.get("sort")] ? params.get("sort") : "featured";
+  const tallaParam = params.get("size");
   const tallas = useMemo(() => tallaParam?.split(",").filter(Boolean) ?? [], [tallaParam]);
-  const soloDisponibles = params.get("disponible") === "1";
+  const soloDisponibles = params.get("available") === "1";
 
   const title = categoria ? CATEGORY_LABELS[categoria] ?? "Tienda" : q ? `Resultados para “${q}”` : "Toda la tienda";
   useDocumentTitle(categoria ? CATEGORY_LABELS[categoria] : "Tienda");
@@ -42,7 +42,7 @@ export default function ShopPage() {
     setParams(next, { replace: true });
   };
 
-  const toggleSize = (s) => update("talla", tallas.includes(s) ? tallas.filter((t) => t !== s) : [...tallas, s]);
+  const toggleSize = (s) => update("size", tallas.includes(s) ? tallas.filter((t) => t !== s) : [...tallas, s]);
 
   const filtered = useMemo(() => {
     const term = normalize(deferredQ.trim());
@@ -71,7 +71,7 @@ export default function ShopPage() {
         <nav aria-label="Migas de pan" className={styles.crumbs}>
           <ol role="list">
             <li><Link to="/">Inicio</Link></li>
-            <li><Link to="/tienda" aria-current={!categoria ? "page" : undefined}>Tienda</Link></li>
+            <li><Link to="/shop" aria-current={!categoria ? "page" : undefined}>Tienda</Link></li>
             {categoria && <li aria-current="page">{CATEGORY_LABELS[categoria]}</li>}
           </ol>
         </nav>
@@ -90,11 +90,11 @@ export default function ShopPage() {
 
       <div className={styles.toolbar}>
         <nav aria-label="Categorías" className={styles.chips}>
-          <Link to={{ pathname: "/tienda", search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={!categoria ? "page" : undefined}>
+          <Link to={{ pathname: "/shop", search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={!categoria ? "page" : undefined}>
             Todo
           </Link>
           {Object.entries(CATEGORY_LABELS).map(([id, label]) => (
-            <Link key={id} to={{ pathname: `/tienda/${id}`, search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={categoria === id ? "page" : undefined}>
+            <Link key={id} to={{ pathname: `/shop/${id}`, search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={categoria === id ? "page" : undefined}>
               {label}
             </Link>
           ))}
@@ -108,7 +108,7 @@ export default function ShopPage() {
           </label>
           <label className={styles.select}>
             <span className="visually-hidden">Ordenar por</span>
-            <select value={orden} onChange={(e) => update("orden", e.target.value === "destacados" ? null : e.target.value)}>
+            <select value={orden} onChange={(e) => update("sort", e.target.value === "featured" ? null : e.target.value)}>
               {Object.entries(SORTS).map(([k, s]) => (
                 <option key={k} value={k}>{s.label}</option>
               ))}
@@ -128,7 +128,7 @@ export default function ShopPage() {
           </button>
         ))}
         <label className={styles.toggle}>
-          <input type="checkbox" checked={soloDisponibles} onChange={(e) => update("disponible", e.target.checked ? "1" : null)} />
+          <input type="checkbox" checked={soloDisponibles} onChange={(e) => update("available", e.target.checked ? "1" : null)} />
           <span aria-hidden="true" />
           Solo disponibles
         </label>

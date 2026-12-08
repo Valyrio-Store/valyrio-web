@@ -14,13 +14,13 @@ export function CartLine({ item, onNavigate, size = "md" }) {
       // Nombre único para la View Transition al eliminar (ver base.css: .cart-line)
       style={{ viewTransitionName: `cart-line-${item.carritoItem_Id}`, viewTransitionClass: "cart-line" }}
     >
-      <Link to={`/producto/${item.productoId}`} onClick={onNavigate} className={styles.thumb} tabIndex={-1} aria-hidden="true">
+      <Link to={`/product/${item.productoId}`} onClick={onNavigate} className={styles.thumb} tabIndex={-1} aria-hidden="true">
         <img src={item.path} alt="" width="96" height="120" loading="lazy" decoding="async" />
       </Link>
       <div className={styles.info}>
         <div className={styles.top}>
           <div>
-            <Link to={`/producto/${item.productoId}`} onClick={onNavigate} className={styles.name}>
+            <Link to={`/product/${item.productoId}`} onClick={onNavigate} className={styles.name}>
               {item.nombre}
             </Link>
             <p className={styles.meta}>

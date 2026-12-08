@@ -42,7 +42,7 @@ export function CartDrawer() {
         </div>
       ) : items.length === 0 ? (
         <div className={drawer.body}>
-          <EmptyState title="Tu carrito está vacío" action={<Button to="/tienda" onClick={close}>Explorar la tienda</Button>}>
+          <EmptyState title="Tu carrito está vacío" action={<Button to="/shop" onClick={close}>Explorar la tienda</Button>}>
             Lentes, plata 925, relojes, perfumes y billeteras te esperan.
           </EmptyState>
           <CartUpsell title="Lo más pedido" limit={3} onNavigate={close} />
@@ -68,7 +68,7 @@ export function CartDrawer() {
             <Button to="/checkout" onClick={close} full size="lg">
               <Icon name="lock" size={18} /> Finalizar compra
             </Button>
-            <Button to="/carrito" onClick={close} variant="ghost" full>
+            <Button to="/cart" onClick={close} variant="ghost" full>
               Ver carrito
             </Button>
           </div>

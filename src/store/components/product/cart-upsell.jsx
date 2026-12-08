@@ -43,11 +43,11 @@ export function CartUpsell({ limit = 4, onNavigate, title = "Complétalo con", l
               const single = p.tallas.length === 1;
               return (
                 <li key={p.id} className={styles.item}>
-                  <Link to={`/producto/${p.id}`} onClick={onNavigate} className={styles.thumb} tabIndex={-1} aria-hidden="true">
+                  <Link to={`/product/${p.id}`} onClick={onNavigate} className={styles.thumb} tabIndex={-1} aria-hidden="true">
                     <img src={p.path} alt="" width="64" height="80" loading="lazy" decoding="async" />
                   </Link>
                   <span className={styles.info}>
-                    <Link to={`/producto/${p.id}`} onClick={onNavigate} className={styles.name}>{p.name}</Link>
+                    <Link to={`/product/${p.id}`} onClick={onNavigate} className={styles.name}>{p.name}</Link>
                     <Price value={p.price} className={styles.price} />
                   </span>
                   {single ? (
@@ -65,7 +65,7 @@ export function CartUpsell({ limit = 4, onNavigate, title = "Complétalo con", l
                       <Icon name="plus" size={18} />
                     </button>
                   ) : (
-                    <Link to={`/producto/${p.id}`} onClick={onNavigate} className={styles.add} aria-label={`Elegir opción de ${p.name}`}>
+                    <Link to={`/product/${p.id}`} onClick={onNavigate} className={styles.add} aria-label={`Elegir opción de ${p.name}`}>
                       <Icon name="arrowRight" size={18} />
                     </Link>
                   )}

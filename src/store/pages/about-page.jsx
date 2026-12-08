@@ -18,7 +18,7 @@ const STEPS = [
 
 const FAQ = [
   {
-    id: "comprar",
+    id: "how-to-buy",
     title: "¿Cómo comprar?",
     items: [
       ["¿Puedo comprar desde la web?", "Sí. Agrega tus productos al carrito y finaliza la compra. También puedes escribirnos por WhatsApp y te tomamos el pedido."],
@@ -27,7 +27,7 @@ const FAQ = [
     ],
   },
   {
-    id: "pagos",
+    id: "payments",
     title: "Métodos de pago",
     items: [
       ["¿Qué formas de pago aceptan?", "Tarjeta de crédito o débito, PayPal, transferencia bancaria (BAC, Banpro, Lafise) y efectivo contra entrega en Managua."],
@@ -35,7 +35,7 @@ const FAQ = [
     ],
   },
   {
-    id: "envios",
+    id: "shipping",
     title: "Envíos y cambios",
     items: [
       ["¿Cuánto tarda mi pedido?", "En Managua entregamos en 24 h. A departamentos, entre 2 y 3 días hábiles por encomienda."],
@@ -137,7 +137,7 @@ export default function AboutPage() {
             ))}
           </div>
         ))}
-        <Button to="/tienda" size="lg">Ir a la tienda</Button>
+        <Button to="/shop" size="lg">Ir a la tienda</Button>
       </section>
     </>
   );

@@ -25,7 +25,7 @@ export function SearchDialog({ open, onClose }) {
   const submit = (e) => {
     e.preventDefault();
     onClose();
-    navigate(`/tienda?q=${encodeURIComponent(q.trim())}`);
+    navigate(`/shop?q=${encodeURIComponent(q.trim())}`);
   };
 
   return (
@@ -65,7 +65,7 @@ export function SearchDialog({ open, onClose }) {
           <ul role="list">
             {results.map((p) => (
               <li key={p.id}>
-                <Link to={`/producto/${p.id}`} onClick={onClose} className={styles.item}>
+                <Link to={`/product/${p.id}`} onClick={onClose} className={styles.item}>
                   <img src={p.path} alt="" width="56" height="56" loading="lazy" />
                   <span>
                     <strong>{p.name}</strong>

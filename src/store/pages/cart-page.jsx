@@ -59,7 +59,7 @@ export default function CartPage() {
         <CartSkeleton />
       ) : items.length === 0 ? (
         <>
-          <EmptyState title="Tu carrito está vacío" action={<Button to="/tienda">Explorar la tienda</Button>}>
+          <EmptyState title="Tu carrito está vacío" action={<Button to="/shop">Explorar la tienda</Button>}>
             Cuando agregues productos, aparecerán aquí.
           </EmptyState>
           <div className={styles.emptyUpsell}>
@@ -79,7 +79,7 @@ export default function CartPage() {
             </section>
             <GiftOptions />
             <CartUpsell layout="row" limit={4} />
-            <Button to="/tienda" variant="ghost" className={styles.back}>
+            <Button to="/shop" variant="ghost" className={styles.back}>
               <Icon name="arrowLeft" size={18} /> Seguir comprando
             </Button>
           </div>

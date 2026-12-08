@@ -24,15 +24,15 @@ Sin `.env` la app corre **con datos mock y sin autenticación**. Copia `.env.exa
 | Ruta | Página |
 |---|---|
 | `/` | Inicio |
-| `/tienda`, `/tienda/:categoria` | Catálogo con filtros en la URL (`?q=`, `?talla=`, `?disponible=1`, `?orden=`) |
-| `/producto/:id` | Detalle de producto |
-| `/carrito`, `/checkout` | Carrito y checkout (simulado en modo mock) |
-| `/cuenta` | Pedidos y datos del cliente |
-| `/nosotros` | Marca, proceso y FAQ de envíos |
-| `/login`, `/registro`, `/recuperar`, `/reset-password/:token` | Autenticación |
-| `/admin` | Portal de administración (diseño original, sin cambios) |
+| `/shop`, `/shop/:category` | Catálogo con filtros en la URL (`?q=`, `?size=`, `?available=1`, `?sort=`) |
+| `/product/:id` | Detalle de producto |
+| `/cart`, `/checkout` | Carrito y checkout (simulado en modo mock) |
+| `/account` | Pedidos y datos del cliente |
+| `/about` | Marca, proceso y FAQ de envíos |
+| `/login`, `/register`, `/forgot-password`, `/reset-password/:token` | Autenticación |
+| `/admin` | Portal de administración (`/admin/orders`, `/admin/custom-orders`, `/admin/products`, `/admin/users`, `/admin/settings`) |
 
-Las rutas viejas (`/home`, `/products`, `/details/:id`, `/Perfil`, `/acercaDe`, `/register`) redirigen a las nuevas.
+Las URLs anteriores en español (`/tienda`, `/producto/:id`, `/carrito`, `/cuenta`, `/nosotros`, `/registro`, `/recuperar`, `/admin/ordenes`…) y las de la primera versión (`/home`, `/products`, `/details/:id`, `/Perfil`, `/acercaDe`) redirigen a las actuales, traduciendo también los filtros de la URL. La lista está en `src/router/legacy-routes.js`.
 
 ## Estructura
 

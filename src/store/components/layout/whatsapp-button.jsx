@@ -7,7 +7,7 @@ import styles from "./whatsapp-button.module.css";
 export function WhatsAppButton() {
   const { pathname } = useLocation();
   // En carrito y checkout no tapamos la barra de pago
-  if (pathname === "/carrito" || pathname === "/checkout") return null;
+  if (pathname === "/cart" || pathname === "/checkout") return null;
   return (
     <a className={styles.fab} href={whatsappLink()} target="_blank" rel="noreferrer noopener" aria-label="Escríbenos por WhatsApp">
       <Icon name="whatsapp" size={26} />

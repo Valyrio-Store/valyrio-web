@@ -103,8 +103,8 @@ export default function CheckoutPage() {
             <p className="text-muted">Tu encargo llega {formatWindow([new Date(order.entregaDesde), new Date(order.entregaHasta)])}. Puedes seguirlo en Mi cuenta.</p>
           )}
           <div className={styles.successCtas}>
-            <Button to="/cuenta">Ver mis pedidos</Button>
-            <Button to="/tienda" variant="secondary">Seguir comprando</Button>
+            <Button to="/account">Ver mis pedidos</Button>
+            <Button to="/shop" variant="secondary">Seguir comprando</Button>
           </div>
         </div>
       </div>
@@ -114,7 +114,7 @@ export default function CheckoutPage() {
   if (items.length === 0) {
     return (
       <div className="container">
-        <EmptyState title="No hay nada que pagar" action={<Button to="/tienda">Ir a la tienda</Button>}>
+        <EmptyState title="No hay nada que pagar" action={<Button to="/shop">Ir a la tienda</Button>}>
           Agrega productos al carrito para continuar.
         </EmptyState>
       </div>
@@ -124,7 +124,7 @@ export default function CheckoutPage() {
   return (
     <div className="container">
       <header className={styles.head}>
-        <Link to="/carrito" className={styles.back}><Icon name="arrowLeft" size={18} /> Volver al carrito</Link>
+        <Link to="/cart" className={styles.back}><Icon name="arrowLeft" size={18} /> Volver al carrito</Link>
         <h1>Checkout</h1>
       </header>
       <div className={styles.layout}>

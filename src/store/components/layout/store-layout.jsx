@@ -11,16 +11,16 @@ import { ScrollManager } from "../../../hooks/use-scroll-manager";
 import "../../styles/base.css";
 
 /**
- * Sección de la página: /tienda y /tienda/:categoria son la misma página (solo cambia la grilla),
+ * Sección de la página: /shop y /shop/:category son la misma página (solo cambia la grilla),
  * así que comparten clave y no se vuelven a montar al cambiar de categoría.
  * El scroll lo maneja <ScrollManager>: cualquier navegación vuelve arriba (también desde el footer),
  * salvo los chips de categoría, que piden quedarse con state.keepScroll.
  */
-const sectionOf = (pathname) => (pathname === "/tienda" || pathname.startsWith("/tienda/") ? "/tienda" : pathname);
+const sectionOf = (pathname) => (pathname === "/shop" || pathname.startsWith("/shop/") ? "/shop" : pathname);
 
 /**
  * Tema por ruta: la sección de camisetas usa el negro y gris de Valyrio Store.
- * En /producto/:id decide la ficha (según si el producto es una camiseta por encargo).
+ * En /product/:id decide la ficha (según si el producto es una camiseta por encargo).
  */
 function RouteTheme() {
   const { pathname } = useLocation();
@@ -29,8 +29,8 @@ function RouteTheme() {
     // Al cargar la página directamente en camisetas no hay nada que animar.
     const animate = !first.current;
     first.current = false;
-    if (pathname.startsWith("/producto/")) return;
-    applyTheme(pathname.startsWith("/tienda/camisetas") ? "store" : "plus", { animate });
+    if (pathname.startsWith("/product/")) return;
+    applyTheme(pathname.startsWith("/shop/camisetas") ? "store" : "plus", { animate });
   }, [pathname]);
   // Al salir de la tienda (admin, login) siempre se vuelve al tema base.
   useEffect(() => () => applyTheme("plus", { animate: false }), []);

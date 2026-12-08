@@ -90,11 +90,11 @@ export default function ShopPage() {
 
       <div className={styles.toolbar}>
         <nav aria-label="Categorías" className={styles.chips}>
-          <Link to={{ pathname: "/tienda", search: params.toString() }} className={styles.chip} aria-current={!categoria ? "page" : undefined}>
+          <Link to={{ pathname: "/tienda", search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={!categoria ? "page" : undefined}>
             Todo
           </Link>
           {Object.entries(CATEGORY_LABELS).map(([id, label]) => (
-            <Link key={id} to={{ pathname: `/tienda/${id}`, search: params.toString() }} className={styles.chip} aria-current={categoria === id ? "page" : undefined}>
+            <Link key={id} to={{ pathname: `/tienda/${id}`, search: params.toString() }} state={{ keepScroll: true }} className={styles.chip} aria-current={categoria === id ? "page" : undefined}>
               {label}
             </Link>
           ))}

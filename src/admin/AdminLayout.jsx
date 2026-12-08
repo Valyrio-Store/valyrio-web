@@ -23,6 +23,7 @@ import { originFromEvent, toggleColorMode, useColorMode } from "../lib/colorMode
 import { Avatar, Brand } from "./components/ui";
 import WelcomeScreen, { markWelcomeSeen, shouldShowWelcome } from "./components/WelcomeScreen";
 import { stockState } from "./lib";
+import { ScrollManager } from "../lib/useScrollManager";
 import "./admin.css";
 
 const NAV = [
@@ -120,7 +121,6 @@ export default function AdminLayout() {
   }, [welcome]);
   useEffect(() => {
     setOpen(false);
-    window.scrollTo(0, 0);
   }, [pathname]);
 
   const endIntro = useCallback(() => setIntro(false), []);
@@ -132,6 +132,7 @@ export default function AdminLayout() {
     <ThemeProvider theme={getAdminTheme(mode)}>
       <CssBaseline />
       <div className="adm adm-shell">
+        <ScrollManager />
         <div className="adm-topbar">
           <button type="button" className="adm-icon-btn" aria-label="Abrir menú" aria-expanded={open} onClick={() => setOpen(true)}>
             <MenuRoundedIcon />

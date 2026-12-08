@@ -1,7 +1,7 @@
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
-import { LogoMark } from "../../store/components/layout/Logo";
+import { LogoMark } from "../../store/components/layout/logo";
 import { statusOf } from "../lib";
-import { CountUp } from "./CountUp";
+import { CountUp } from "./count-up";
 
 export function PageHeader({ title, subtitle, actions }) {
   return (

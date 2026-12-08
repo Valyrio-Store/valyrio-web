@@ -109,7 +109,7 @@
 }
 
 /*
- * Modo oscuro (data-mode="dark" en <html>, ver src/lib/colorMode.js).
+ * Modo oscuro (data-mode="dark" en <html>, ver src/lib/color-mode.js).
  * --c-ink pasa a ser el texto claro y --c-white el fondo: los componentes no cambian,
  * solo se invierten los tokens. El dorado decorativo se mantiene; --c-accent-ink se aclara
  * para que el texto dorado siga teniendo contraste sobre fondo oscuro.

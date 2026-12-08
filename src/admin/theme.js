@@ -4,7 +4,7 @@ import { esES } from "@mui/material/locale";
 /**
  * Tema MUI del admin (diálogos, paneles laterales y los formularios de producto).
  * Mismos valores que las variables --a-* de admin.css: neutros, IBM Plex Sans, radios pequeños.
- * Hay una paleta por modo (claro / oscuro); ver src/lib/colorMode.js.
+ * Hay una paleta por modo (claro / oscuro); ver src/lib/color-mode.js.
  */
 export const PALETTES = {
   light: {

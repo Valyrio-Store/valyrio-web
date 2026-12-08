@@ -57,7 +57,7 @@ export const CATEGORY_META = {
     details: "Cuero sintético resistente, costuras reforzadas y espacio para tarjetas, billetes y documentos.",
     guide: "Medida cerrada aproximada: 11.5 × 9.5 cm, cabe en el bolsillo del pantalón.",
   },
-  // Línea Valyrio Store: camisetas de fútbol que se piden por encargo (ver lib/encargo.js).
+  // Línea Valyrio Store: camisetas de fútbol que se piden por encargo (ver lib/custom-order.js).
   camisetas: {
     label: "Camisetas",
     icon: "shirt",

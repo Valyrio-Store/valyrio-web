@@ -19,7 +19,7 @@ html, body {
   border-right: 12px solid rgb(0, 0, 0) !important;
 }
 
-/* Cambio claro / oscuro (src/lib/colorMode.js): el modo nuevo se revela en un círculo desde el clic */
+/* Cambio claro / oscuro (src/lib/color-mode.js): el modo nuevo se revela en un círculo desde el clic */
 .vt-mode::view-transition-old(root) {
   animation: none;
 }

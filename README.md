@@ -37,24 +37,26 @@ Las rutas viejas (`/home`, `/products`, `/details/:id`, `/Perfil`, `/acercaDe`, 
 ## Estructura
 
 ```
-src/
+src/                     Archivos y carpetas en kebab-case, en inglés
   config/app.js          Flags (mock/auth) y datos de marca (nombre, envío gratis, redes…)
-  Api/
-    user/*.js            Fachadas: lo único que importan los componentes
+  api/
+    *.js                 Fachadas: lo único que importan los componentes
     http/*.js            Implementación real con axios/fetch (código original)
     mock/*.js            Implementación mock con la misma forma de respuesta que valyrio-api
     mock/db.js           Base de datos en memoria (productos, usuarios, órdenes, facturas)
+  auth/                  Contexto, provider y reducer de sesión
+  hooks/                 Hooks compartidos (use-scroll-manager)
+  lib/                   Utilidades compartidas (color-mode)
   store/                 Tienda pública (rediseño)
     styles/              Design tokens + estilos base
-    components/ui        Button, Icon, Field, Badge, SizePicker, QuantityStepper, Skeleton, Reveal…
-    components/layout    Header, Footer, CartDrawer, MobileMenu, SearchDialog
-    components/product   ProductCard, ProductGrid, CartLine, OrderSummary
-    context/CartContext  Estado del carrito (vía Api/user/carrito)
-    hooks/               useAsync, useCatalog, useDialog, useInView, useDocumentTitle
+    components/ui        button, icon, field, badge, size-picker, quantity-stepper, skeleton, reveal…
+    components/layout    header, footer, cart-drawer, mobile-menu, search-dialog
+    components/product   product-card, product-grid, cart-line, order-summary
+    context/cart-context Estado del carrito (vía api/cart)
+    hooks/               use-async, use-catalog, use-dialog, use-in-view, use-document-title
     pages/               Una página por ruta (cargadas con React.lazy)
   admin/                 Portal de administración (layout, páginas, componentes)
-  Components/admin       Formulario de perfil del administrador (usado en Ajustes)
-  router/AppRouter.jsx   Rutas, lazy loading y redirecciones
+  router/app-router.jsx  Rutas, lazy loading y redirecciones
 ```
 
 ## Reconectar la API
@@ -65,8 +67,8 @@ src/
 
 ## Notas
 
-- Las imágenes de producto (`src/assets/store/products/*.webp`) son las fotos de las publicaciones de @valyrio_plus, recortadas a 4:5 y en WebP. Para agregar un producto: pon su foto ahí y referénciala con `photo("nombre-archivo")` en `Api/mock/db.js`. Nombres, precios y stock del mock son de ejemplo.
-- El emblema (escudo con corona y V) está en `store/components/layout/Logo.jsx` como SVG inline y el favicon en `public/favicon.svg`.
+- Las imágenes de producto (`src/assets/store/products/*.webp`) son las fotos de las publicaciones de @valyrio_plus, recortadas a 4:5 y en WebP. Para agregar un producto: pon su foto ahí y referénciala con `photo("nombre-archivo")` en `api/mock/db.js`. Nombres, precios y stock del mock son de ejemplo.
+- El emblema (escudo con corona y V) está en `store/components/layout/logo.jsx` como SVG inline y el favicon en `public/favicon.svg`.
 - Paleta: negro `#0b0a09` + dorado `#d4ad57` (decorativo) / `#7d5c17` (texto sobre claro, contraste AA), sobre marfil. Tipografías: Playfair Display (títulos) e Inter (texto).
 - Contacto (WhatsApp, Instagram, tienda en Altamira) en `src/config/app.js`. Precios, horarios, costos de envío, cambios y bancos son de ejemplo: ajústalos a los reales.
 - Login en modo mock: cualquier contraseña sirve; un correo que contenga "admin" entra como administrador.

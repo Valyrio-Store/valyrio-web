@@ -1,0 +1,84 @@
+{
+  "skills": {
+    "caveman": {
+      "computedHash": "c1f696a8f463016b89b4e707c25b0959692a3e55ff0162e50256e1dd35ef6036",
+      "skillPath": "engineering/caveman/skills/caveman/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "database-designer": {
+      "computedHash": "8b5ef2c5a0a321cc7fedffe15f301aba4ed45c2d771d19dd584614c094040328",
+      "skillPath": "engineering/skills/database-designer/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "database-schema-designer": {
+      "computedHash": "64b2f212279b26d5b38cd5c9922e7789223202f0f9a04d9c01fe84e9e3c78832",
+      "skillPath": "engineering/skills/database-schema-designer/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "demo-video": {
+      "computedHash": "f50b64c88f14319fe1d492deb94f7d8766e127ff6b943023187581055194ce9f",
+      "skillPath": "engineering/demo-video/skills/demo-video/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "computedHash": "4d75b1a776dafccd9591f21206252903bf92302907e2f0fc7e5fd4748a0843d3",
+      "skillPath": "markdown-html/skills/design-system/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "engineering-advanced-skills": {
+      "computedHash": "e99fbec5cacf70cf5c471bc260e7c886bfe0a4adcc025376bea2eae0e7c775c2",
+      "skillPath": "engineering/skills/engineering-advanced-skills/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "engineering-skills": {
+      "computedHash": "3f9b5d5866590099cbd59d3f088906c356d360c3e8d4a3b641349dbf2c9d2b02",
+      "skillPath": "engineering-team/skills/engineering-skills/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "modern-web-guidance": {
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "skillPath": "skills/modern-web-guidance/SKILL.md",
+      "source": "GoogleChrome/modern-web-guidance",
+      "sourceType": "github"
+    },
+    "senior-backend": {
+      "computedHash": "017e1e0aed343d9c3b3947c8f4fbcf898c2993efb79b54d89d9153b96ced4b27",
+      "skillPath": "engineering-team/skills/senior-backend/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-data-engineer": {
+      "computedHash": "1ca7a220cb6d2452809359afa3abe21f1f85eb70f1876a91ed5bff283d8c56ec",
+      "skillPath": "engineering-team/skills/senior-data-engineer/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-frontend": {
+      "computedHash": "7b1091cd95c928d8ef70b6b008eb7950e4e2f420734700d806735ffb8951a936",
+      "skillPath": "engineering-team/skills/senior-frontend/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-fullstack": {
+      "computedHash": "4910281e128133c7220bfae1c7bec2f62c2898419fb0d2e750d6b6da421a5552",
+      "skillPath": "engineering-team/skills/senior-fullstack/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "senior-prompt-engineer": {
+      "computedHash": "4e9277d37d63699938e5e82757b8a6871e53969bd1936ae6d4b973af30a419f3",
+      "skillPath": "engineering-team/skills/senior-prompt-engineer/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

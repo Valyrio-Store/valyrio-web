@@ -1,9 +1,0 @@
-{
-  "redirects": [
-    { "source": "/ManualAdmin.pdf", "destination": "/admin-manual.pdf", "permanent": true },
-    { "source": "/ManualClientes.pdf", "destination": "/customer-manual.pdf", "permanent": true }
-  ],
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}

@@ -1,0 +1,44 @@
+/* ---------- Marquee ---------- */
+.marquee {
+  composes: surface-dark from global;
+  background: var(--c-ink);
+  color: var(--c-accent-2);
+  border-block: 1px solid rgb(212 173 87 / 0.3);
+  overflow: hidden;
+  padding-block: var(--space-4);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--fs-lg);
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+.track > span {
+  display: flex;
+}
+.track > span > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding-right: var(--space-5);
+  white-space: nowrap;
+}
+.star {
+  font-style: normal;
+  font-size: 0.8em;
+  color: var(--c-accent);
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee:hover .track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

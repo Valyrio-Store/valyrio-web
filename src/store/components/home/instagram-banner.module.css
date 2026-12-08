@@ -1,0 +1,35 @@
+/* ---------- Instagram ---------- */
+.social {
+  --logo-accent: var(--c-accent);
+  padding-bottom: var(--space-8);
+}
+.socialInner {
+  composes: surface-dark from global;
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 120% at 100% 0%, rgb(212 173 87 / 0.25), transparent 60%),
+    var(--c-ink);
+  color: var(--c-white);
+}
+.socialInner h2 {
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  margin: var(--space-2) 0;
+}
+.socialInner :global(.eyebrow) {
+  color: var(--c-accent);
+}
+.socialInner p:not(:global(.eyebrow)) {
+  color: rgb(255 255 255 / 0.7);
+}
+@media (min-width: 900px) {
+  .socialInner {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-6);
+  }
+}

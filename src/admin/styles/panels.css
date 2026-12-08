@@ -1,0 +1,22 @@
+/* ---------- Paneles ---------- */
+.adm-panel {
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+}
+.adm-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-block-end: 1px solid var(--a-border);
+}
+.adm-panel__head h2 {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.adm-panel__body {
+  padding: 1rem;
+}

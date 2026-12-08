@@ -1,0 +1,71 @@
+/* ---------- Botones ---------- */
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-block-size: 2.125rem;
+  padding: 0.375rem 0.8rem;
+  font: inherit;
+  font-weight: 500;
+  color: var(--a-text);
+  background: var(--a-surface);
+  border: 1px solid var(--a-border-strong);
+  border-radius: var(--a-radius);
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms, border-color 120ms;
+}
+.adm-btn:hover {
+  background: var(--a-hover);
+}
+.adm-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.adm-btn svg {
+  font-size: 1.05rem;
+}
+.adm-btn--primary {
+  color: var(--a-on-primary);
+  background: var(--a-primary);
+  border-color: var(--a-primary);
+}
+.adm-btn--primary:hover {
+  background: var(--a-primary-hover);
+}
+.adm-btn--danger {
+  color: var(--a-bad);
+}
+.adm-btn--ghost {
+  border-color: transparent;
+  background: transparent;
+}
+.adm-btn--ghost:hover {
+  background: var(--a-hover);
+}
+.adm-btn--sm {
+  min-block-size: 1.75rem;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.8125rem;
+}
+.adm-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  color: var(--a-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--a-radius);
+  cursor: pointer;
+}
+.adm-icon-btn:hover {
+  color: var(--a-text);
+  background: var(--a-hover);
+}
+.adm-icon-btn svg {
+  font-size: 1.15rem;
+}

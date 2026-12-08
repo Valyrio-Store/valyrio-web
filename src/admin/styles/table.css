@@ -1,0 +1,152 @@
+/* ---------- Tabla (Modern Web Guidance: responsive-table + sortable-table) ---------- */
+.adm-table-wrap {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+.adm-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.adm-table caption {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.adm-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+.adm-table th {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--a-text-2);
+  text-align: start;
+  white-space: nowrap;
+  background: var(--a-subtle);
+  border-block-end: 1px solid var(--a-border);
+}
+.adm-table th:has(> button) {
+  padding: 0;
+}
+.adm-table th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  inline-size: 100%;
+  min-block-size: 2.25rem;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  color: inherit;
+  text-align: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.adm-table th[data-align="end"] > button {
+  justify-content: flex-end;
+}
+.adm-table th > button:hover {
+  color: var(--a-text);
+}
+.adm-table th > button svg {
+  font-size: 0.95rem;
+  opacity: 0;
+}
+.adm-table th > button:hover svg {
+  opacity: 0.4;
+}
+.adm-table th[aria-sort] {
+  color: var(--a-text);
+}
+.adm-table th[aria-sort] > button svg {
+  opacity: 1;
+}
+.adm-table th[aria-sort="descending"] > button svg {
+  rotate: 180deg;
+}
+.adm-table td {
+  padding: 0.6rem 0.75rem;
+  vertical-align: middle;
+  border-block-end: 1px solid var(--a-border);
+}
+.adm-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+.adm-table tbody tr:hover td {
+  background: var(--a-subtle);
+}
+.adm-table tr[data-clickable] {
+  cursor: pointer;
+}
+.adm-table [data-align="end"] {
+  text-align: end;
+}
+.adm-table [data-align="center"] {
+  text-align: center;
+}
+.adm-table td[data-align="end"] {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.adm-cell-main {
+  font-weight: 500;
+}
+.adm-nowrap {
+  white-space: nowrap;
+}
+.adm-cell-sub {
+  white-space: nowrap;
+  color: var(--a-text-3);
+  font-size: 0.8125rem;
+}
+.adm-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-inline-size: 24rem;
+}
+.adm-thumb {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--a-hover);
+  border: 1px solid var(--a-border);
+  flex: none;
+}
+.adm-avatar {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--a-text-2);
+  background: var(--a-hover);
+  border-radius: 50%;
+  overflow: hidden;
+}
+.adm-avatar img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.adm-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-inline-size: 0;
+}
+.adm-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--a-text-2);
+}

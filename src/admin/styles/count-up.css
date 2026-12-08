@@ -1,0 +1,20 @@
+/* ───────────── Cifras animadas ───────────── */
+.adm-count {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.adm-stat__value .adm-count {
+  display: inline-block;
+  animation: adm-count-in 0.5s ease-out both;
+}
+@keyframes adm-count-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-stat__value .adm-count {
+    animation: none;
+  }
+}

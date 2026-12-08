@@ -6,9 +6,10 @@ import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { toast } from "react-toastify";
 import { deleteProduct, getAllProuducs } from "../../api/products";
 import { CATEGORY_LABELS } from "../../store/lib/format";
-import ProductDialog from "../components/product-dialog";
+import ProductDialog from "../components/product-dialog/product-dialog";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
-import DataTable, { FilterSelect } from "../components/data-table";
+import DataTable from "../components/data-table/data-table";
+import FilterSelect from "../components/filter-select";
 import { LOW_STOCK, money, stockRows, stockState, totalStock } from "../lib";
 import { CountMoney, CountUp } from "../components/count-up";
 

@@ -1,0 +1,46 @@
+/* ───────────── Skeletons ─────────────
+ * Base suave + brillo que cruza con transform (más fluido que animar background-position).
+ * Aparecen con un fundido corto para que la carga rápida no "parpadee".
+ */
+.adm-skel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  block-size: 0.9rem;
+  border-radius: 999px;
+  background: var(--a-skel);
+  isolation: isolate;
+  animation: adm-skel-in 0.4s ease-out both;
+}
+/* Bloques grandes (gráfico, tarjetas): esquinas redondeadas en vez de píldora */
+.adm-skel[style*="block-size"] {
+  border-radius: 10px;
+}
+.adm-skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, var(--a-skel-shine) 50%, transparent 100%);
+  animation: adm-skel-shine 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes adm-skel-shine {
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes adm-skel-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .adm-skel,
+  .adm-skel::after {
+    animation: none;
+  }
+  .adm-skel::after {
+    display: none;
+  }
+}

@@ -1,0 +1,40 @@
+/* ---------- Indicadores: una sola franja, no tarjetas sueltas ---------- */
+.adm-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  margin-block-end: 1.25rem;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+  overflow: hidden;
+}
+.adm-stat {
+  padding: 0.875rem 1rem;
+  border-inline-start: 1px solid var(--a-border);
+  margin-inline-start: -1px;
+  border-block-start: 1px solid var(--a-border);
+  margin-block-start: -1px;
+}
+.adm-stat__label {
+  color: var(--a-text-2);
+  font-size: 0.8125rem;
+}
+.adm-stat__value {
+  margin-block-start: 0.15rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.adm-stat__hint {
+  margin-block-start: 0.1rem;
+  color: var(--a-text-3);
+  font-size: 0.8125rem;
+}
+.adm-delta--up {
+  color: var(--a-ok);
+}
+.adm-delta--down {
+  color: var(--a-bad);
+}

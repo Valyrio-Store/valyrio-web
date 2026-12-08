@@ -1,0 +1,126 @@
+/* ---------- Barra de herramientas de tabla ---------- */
+.adm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--a-border);
+}
+.adm-search {
+  position: relative;
+  flex: 1 1 16rem;
+  max-inline-size: 26rem;
+}
+.adm-search svg {
+  position: absolute;
+  inset-inline-start: 0.6rem;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  color: var(--a-text-3);
+  font-size: 1.05rem;
+  pointer-events: none;
+}
+.adm-input,
+.adm-select {
+  inline-size: 100%;
+  min-block-size: 2.125rem;
+  padding: 0.35rem 0.65rem;
+  font: inherit;
+  color: var(--a-text);
+  background: var(--a-surface);
+  border: 1px solid var(--a-border-strong);
+  border-radius: var(--a-radius);
+}
+.adm-search .adm-input {
+  padding-inline-start: 2rem;
+}
+.adm-input::placeholder {
+  color: var(--a-text-3);
+}
+.adm-input:focus-visible,
+.adm-select:focus-visible {
+  outline: 2px solid var(--a-text);
+  outline-offset: -1px;
+}
+.adm-select {
+  inline-size: auto;
+  padding-inline-end: 1.9rem;
+  appearance: none;
+  background-image: var(--a-chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  cursor: pointer;
+}
+.adm-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--a-text-2);
+  font-size: 0.8125rem;
+}
+.adm-field input[type="date"] {
+  inline-size: auto;
+}
+.adm-seg {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--a-hover);
+  border-radius: var(--a-radius);
+}
+.adm-seg button {
+  padding: 0.25rem 0.7rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  color: var(--a-text-2);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.adm-seg button[aria-pressed="true"] {
+  color: var(--a-text);
+  font-weight: 500;
+  background: var(--a-surface);
+  box-shadow: var(--a-shadow);
+}
+/* Selector con íconos (tipo de gráfico). En pantallas angostas queda solo el ícono. */
+.adm-seg--icons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-inline: 0.55rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+.adm-seg--icons button:hover {
+  color: var(--a-text);
+}
+.adm-seg--icons button:focus-visible {
+  outline: none;
+  box-shadow: var(--a-focus);
+}
+.adm-seg--icons svg {
+  font-size: 1.05rem;
+}
+.adm-chart-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (width < 1180px) {
+  .adm-seg--icons .adm-seg__label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+.adm-toolbar__end {
+  margin-inline-start: auto;
+  display: flex;
+  gap: 0.5rem;
+}

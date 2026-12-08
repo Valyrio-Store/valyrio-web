@@ -7,6 +7,7 @@ import { OrderStatus, PageHeader, Stat, Stats } from "../components/ui";
 import DataTable, { FilterSelect, Segmented } from "../components/DataTable";
 import InvoiceDialog from "../components/InvoiceDialog";
 import { amountOf, downloadCsv, fmtDate, isPaid, money, statusOf } from "../lib";
+import { CountMoney } from "../components/CountUp";
 
 const ESTADOS = [
   ["todos", "Todos"],
@@ -144,7 +145,7 @@ export default function OrdersPage() {
       />
 
       <Stats label="Resumen de órdenes">
-        <Stat label="Ingresos" loading={!orders} value={money(resumen.ingresos)} hint="Órdenes completadas" />
+        <Stat label="Ingresos" loading={!orders} value={<CountMoney value={resumen.ingresos} />} hint="Órdenes completadas" />
         <Stat label="Órdenes" loading={!orders} value={resumen.total} hint={hayFiltros ? "Con los filtros actuales" : "En total"} />
         <Stat label="Completadas" loading={!orders} value={resumen.pagadas} />
         <Stat label="Pendientes" loading={!orders} value={resumen.pendientes} />

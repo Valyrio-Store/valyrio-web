@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import Ajustes from "../../Components/admin/Ajustes";
 import { PageHeader, Panel } from "../components/ui";
 import { originFromEvent, setColorPreference, useColorMode } from "../../lib/colorMode";
@@ -29,11 +30,29 @@ function Appearance() {
   );
 }
 
+/** Vuelve a mostrar la animación de bienvenida (útil para pruebas o para enseñarla). */
+function WelcomeReplay() {
+  const navigate = useNavigate();
+  return (
+    <Panel title="Bienvenida" style={{ marginBlockEnd: "1.25rem" }}>
+      <div className="adm-row" style={{ justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
+        <p className="muted" style={{ margin: 0 }}>
+          La pantalla de bienvenida se muestra solo la primera vez que entras al panel en este navegador.
+        </p>
+        <button type="button" className="adm-btn" onClick={() => navigate("/admin?bienvenida=1")}>
+          Ver bienvenida otra vez
+        </button>
+      </div>
+    </Panel>
+  );
+}
+
 export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Ajustes" subtitle="Tu perfil de administrador, la apariencia y la seguridad de la cuenta." />
       <Appearance />
+      <WelcomeReplay />
       <Ajustes />
     </>
   );

@@ -11,6 +11,7 @@ import ModalEditarProduct from "../../Components/admin/ModalEditarProduct";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
 import DataTable, { FilterSelect } from "../components/DataTable";
 import { LOW_STOCK, money, stockRows, stockState, totalStock } from "../lib";
+import { CountMoney, CountUp } from "../components/CountUp";
 
 const modalStyle = {
   position: "absolute",
@@ -181,8 +182,8 @@ export default function ProductsPage() {
       />
 
       <Stats label="Resumen de inventario">
-        <Stat label="Productos" loading={!products} value={kpi.total} hint={`${kpi.unidades} unidades en tienda`} />
-        <Stat label="Valor a precio de venta" loading={!products} value={money(kpi.venta)} hint={`Costo ${money(kpi.costo)}`} />
+        <Stat label="Productos" loading={!products} value={kpi.total} hint={<><CountUp value={kpi.unidades} /> unidades en tienda</>} />
+        <Stat label="Valor a precio de venta" loading={!products} value={<CountMoney value={kpi.venta} />} hint={<>Costo <CountMoney value={kpi.costo} /></>} />
         <Stat label="Stock bajo" loading={!products} value={kpi.bajo} hint={`${LOW_STOCK} unidades o menos`} />
         <Stat label="Agotados" loading={!products} value={kpi.agotado} />
       </Stats>

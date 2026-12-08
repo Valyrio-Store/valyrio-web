@@ -1,10 +1,48 @@
+/*
+ * Bloque de carga: base suave + brillo que cruza con transform (fluido, sin repintar el fondo).
+ * Usa los tokens de la tienda, así que funciona en claro y oscuro.
+ */
 .sk {
+  position: relative;
   display: block;
+  overflow: hidden;
+  isolation: isolate;
   border-radius: var(--radius-sm);
-  background: linear-gradient(90deg, var(--c-paper-2) 0%, var(--c-line-soft) 40%, var(--c-paper-2) 80%) 0 0 / 300% 100%;
-  animation: shimmer 1.4s ease-in-out infinite;
+  background: color-mix(in srgb, var(--c-paper-2) 70%, var(--c-line-soft));
+  animation: skIn 0.4s ease-out both;
+}
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--sk-shine, rgb(255 255 255 / 0.55)), transparent);
+  animation: shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+:global(:root[data-mode="dark"]) .sk {
+  --sk-shine: rgb(255 255 255 / 0.05);
 }
 @keyframes shimmer {
-  from { background-position: 100% 0; }
-  to { background-position: -100% 0; }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes skIn {
+  from {
+    opacity: 0;
+  }
+}
+/* Sobre fondos oscuros (header, hero, tarjetas negras) */
+.dark {
+  background: rgb(255 255 255 / 0.07);
+  --sk-shine: rgb(255 255 255 / 0.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
+  .sk::after {
+    display: none;
+  }
 }

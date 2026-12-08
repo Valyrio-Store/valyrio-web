@@ -14,7 +14,7 @@ import {
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
-import ModalTallas from "../user/Products/ModalTallas";
+import ModalTallas from "../shared/ModalTallas";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
@@ -41,6 +41,7 @@ export const ModalEditarProduct = ({
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (!product?.id) return; // El modal se monta cerrado y sin producto
     const refreshProduct = async () => {
       try {
         const updatedProduct = await getProuductById(product.id);

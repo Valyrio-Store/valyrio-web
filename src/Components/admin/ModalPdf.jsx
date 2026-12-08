@@ -13,7 +13,7 @@ import {
 import PrintIcon from "@mui/icons-material/Print";
 import CloseIcon from "@mui/icons-material/Close";
 import { PulseLoader } from "react-spinners";
-import ProductItem from "../user/Navbar/ProductItem";
+import ProductItem from "../shared/ProductItem";
 import logoSRC from "../../assets/user/logo2.png";
 import dayjs from "dayjs";
 import { VentasDiariasBarChart } from "./VentasDiariasBarChart";

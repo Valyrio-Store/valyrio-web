@@ -27,7 +27,7 @@ import PrintIcon from "@mui/icons-material/Print";
 import { PulseLoader } from "react-spinners";
 import CloseIcon from "@mui/icons-material/Close";
 import logoSRC from "../../assets/user/logo2.png";
-import ProductItem from "../user/Navbar/ProductItem";
+import ProductItem from "../shared/ProductItem";
 import { Stack, useTheme, useMediaQuery } from "@mui/material";
 import jsPDF from "jspdf";
 
@@ -47,6 +47,9 @@ export const TableOrders = () => {
   const [loadingFactura, setLoadingFactura] = useState(false);
   const [facturaSeleccionada, setFacturaSeleccionada] = useState(null);
   const [loading, setLoading] = useState(true);
+  // Filtro por tipo de pedido: tienda (entrega inmediata) o encargo (camisetas).
+  const [tipo, setTipo] = useState("todos");
+  const visibles = tipo === "todos" ? Orders : Orders.filter((o) => (o.tipo ?? "tienda") === tipo);
 
   const handlePrintPDF = () => {
     const doc = new jsPDF({
@@ -126,9 +129,28 @@ export const TableOrders = () => {
           boxSizing: "border-box",
         }}
       >
-        <Typography fontWeight="bold" fontSize={22} mb={2}>
-          Órdenes recientes
-        </Typography>
+        <Stack direction={{ xs: "column", sm: "row" }} justifyContent="space-between" alignItems={{ sm: "center" }} gap={1} mb={2}>
+          <Typography fontWeight="bold" fontSize={22}>
+            Órdenes recientes
+          </Typography>
+          <Stack direction="row" gap={1} role="group" aria-label="Filtrar por tipo de pedido">
+            {[
+              ["todos", "Todas"],
+              ["tienda", "Tienda"],
+              ["encargo", "Por encargo"],
+            ].map(([id, label]) => (
+              <Chip
+                key={id}
+                label={label}
+                clickable
+                aria-pressed={tipo === id}
+                color={tipo === id ? "primary" : "default"}
+                variant={tipo === id ? "filled" : "outlined"}
+                onClick={() => setTipo(id)}
+              />
+            ))}
+          </Stack>
+        </Stack>
 
         <Box sx={{ width: "100%", overflowX: "auto" }}>
           <Table sx={{ minWidth: 700 }}>
@@ -161,12 +183,15 @@ export const TableOrders = () => {
                     </Box>
                   </TableCell>
                 </TableRow>
-              ) : Orders.length > 0 ? (
-                Orders.map((orden) => (
+              ) : visibles.length > 0 ? (
+                visibles.map((orden) => (
                   <TableRow key={orden.codigo}>
                     <TableCell>{orden.codigo}</TableCell>
                     <TableCell>{orden.cliente}</TableCell>
-                    <TableCell>{orden.productos}</TableCell>
+                    <TableCell>
+                      {orden.productos}
+                      {orden.tipo === "encargo" && <Chip label="Encargo" size="small" variant="outlined" sx={{ ml: 1 }} />}
+                    </TableCell>
                     <TableCell>{orden.cantidad}</TableCell>
                     <TableCell>
                       <Chip

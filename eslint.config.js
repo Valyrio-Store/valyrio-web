@@ -29,6 +29,9 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      'react/prop-types': 'off',
+      // React 18 aún no conoce estos atributos HTML: se pasan en minúscula tal cual
+      'react/no-unknown-property': ['error', { ignore: ['fetchpriority', 'closedby', 'popover', 'popovertarget'] }],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

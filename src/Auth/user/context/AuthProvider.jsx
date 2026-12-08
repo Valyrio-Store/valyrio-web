@@ -1,9 +1,14 @@
 import React, { useReducer } from "react";
 import { AuthContext } from "./AuthContext";
 import { authReducer } from "./authReducer";
+import { AUTH_ENABLED } from "../../../config/app";
 
 export const AuthProvider = ({ children }) => {
   const initialState = () => {
+    // Sin autenticación activa simulamos una sesión de cliente demo.
+    if (!AUTH_ENABLED && !localStorage.getItem("token")) {
+      return { isAuthenticated: true, token: "mock-token", user: "2", rol: "2" };
+    }
     return {
       isAuthenticated: localStorage.getItem("token") ? true : false,
       token: localStorage.getItem("token") || null,

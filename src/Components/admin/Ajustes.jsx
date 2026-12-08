@@ -1,5 +1,4 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-import TopBar from "./TopBar";
 import {
   Alert,
   Avatar,
@@ -15,6 +14,7 @@ import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import LocalPhoneOutlinedIcon from "@mui/icons-material/LocalPhoneOutlined";
 import { getProfile, updateUserData } from "../../Api/user/profile";
+import { forgotPassword } from "../../Api/user/authApi";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
@@ -118,19 +118,8 @@ export const Ajustes = () => {
   };
   const EmailSent = async (correo) => {
     try {
-      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/forgot-password/`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ correo }),
-        }
-      );
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.message || "Error al enviar el correo");
-      }
+      // Pasa por la fachada: con VITE_USE_MOCK usa el mock, si no la API real.
+      await forgotPassword(correo);
 
       return true;
     } catch (error) {
@@ -191,12 +180,11 @@ export const Ajustes = () => {
         flexDirection="column"
         sx={{ width: "auto" }}
       >
-        <TopBar selectedOption={"Configuración"} />
 
-        <Box width={{ xs: "98vw", sm: "90%" }} mx="auto">
+        <Box width="100%">
           <Box
             sx={{
-              border: "1px solid rgb(229, 228, 233)",
+              border: "1px solid #e4e3df", borderRadius: "8px",
               p: { xs: 1, sm: 3 },
               backgroundColor: "white",
             }}
@@ -253,10 +241,10 @@ export const Ajustes = () => {
                   p: 0.7,
                   cursor: "pointer",
                   color: "white",
-                  backgroundColor: "#16a34a",
+                  backgroundColor: "#0b0a09",
                   display: "flex",
                   transition: "background 0.2s, color 0.2s",
-                  "&:hover": { backgroundColor: "#15803d" },
+                  "&:hover": { backgroundColor: "#1c1a17" },
                   width: { xs: "100%", sm: "auto" },
                   justifyContent: { xs: "center", sm: "flex-start" },
                 }}
@@ -517,7 +505,7 @@ export const Ajustes = () => {
           <Box
             sx={{
               mt: 2,
-              border: "1px solid rgb(229, 228, 233)",
+              border: "1px solid #e4e3df", borderRadius: "8px",
               p: { xs: 1, sm: 3 },
               backgroundColor: "white",
             }}

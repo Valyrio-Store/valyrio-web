@@ -1,0 +1,67 @@
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100vw);
+  height: 100dvh;
+  margin: 0 0 0 auto;
+  background: var(--c-white);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+.left {
+  inset: 0 auto 0 0;
+  margin: 0 auto 0 0;
+  width: min(360px, 88vw);
+}
+.drawer[open] {
+  animation: slide-in 420ms var(--ease-out);
+}
+.left[open] {
+  animation-name: slide-in-left;
+}
+.drawer[open]::backdrop {
+  animation: fade 300ms ease;
+}
+@keyframes slide-in {
+  from { transform: translateX(100%); }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); }
+}
+@keyframes fade {
+  from { opacity: 0; }
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.head h2 {
+  font-size: var(--fs-md);
+  letter-spacing: -0.01em;
+}
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.close:hover {
+  background: var(--c-paper-2);
+}
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+}
+.foot {
+  border-top: 1px solid var(--c-line-soft);
+  padding: var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+}

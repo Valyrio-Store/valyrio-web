@@ -1,33 +1,10 @@
-import { Api } from "./baseApi";
-import "react-toastify/dist/ReactToastify.css";
+// Fachada: decide entre API real (../http) y datos mock (../mock) según VITE_USE_MOCK.
+// Los componentes importan siempre desde aquí; para reconectar la API basta con VITE_USE_MOCK=false.
+import { USE_MOCK } from "../../config/app";
+import * as http from "../http/stats";
+import * as mock from "../mock/stats";
 
-export const getStats = async () => {
-  try {
-    const response = await Api.get(`/stats/ventas-mensuales`);
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
+const api = USE_MOCK ? mock : http;
 
-    throw error;
-  }
-};
-
-export const generarReporte = async () => {
-  try {
-    const usuario_fk = localStorage.getItem("user")
-    const response = await Api.post(`/stats/generarReporteQuincenal`, {
-      usuario_fk: usuario_fk
-    });
-console.log(response.data);
-    
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
-
-    throw error;
-  }
-}
+export const generarReporte = (...args) => api.generarReporte(...args);
+export const getStats = (...args) => api.getStats(...args);

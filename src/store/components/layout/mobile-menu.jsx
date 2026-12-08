@@ -41,7 +41,7 @@ export function MobileMenu({ open, onClose }) {
         <h3 className={styles.groupTitle}>Apariencia</h3>
         <ColorModeSelector className={styles.mode} />
         <ul role="list" className={styles.secondary}>
-          <li><NavLink to="/cuenta" onClick={onClose}>Mi cuenta</NavLink></li>
+          <li><NavLink to="/account" onClick={onClose}>Mi cuenta</NavLink></li>
           <li><NavLink to="/login" onClick={onClose}>Iniciar sesión</NavLink></li>
           <li><NavLink to="/admin" onClick={onClose}>Portal admin</NavLink></li>
         </ul>

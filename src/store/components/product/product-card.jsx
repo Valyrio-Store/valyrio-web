@@ -15,7 +15,7 @@ export const ProductCard = memo(function ProductCard({ product, priority = false
 
   return (
     <article className={styles.card}>
-      <Link to={`/producto/${product.id}`} className={styles.link}>
+      <Link to={`/product/${product.id}`} className={styles.link}>
         <div className={styles.media}>
           <img
             src={product.path}

@@ -5,7 +5,7 @@ import { LogoMark } from "../../store/components/layout/logo";
  * Bienvenida del panel: se muestra la primera vez que se entra al admin en este navegador.
  *
  * - Se guarda en localStorage (WELCOME_KEY). Para volver a verla: Ajustes → «Ver bienvenida»,
- *   abrir /admin?bienvenida=1, o borrar la clave en DevTools.
+ *   abrir /admin?welcome=1, o borrar la clave en DevTools.
  * - Se puede saltar con clic, Enter, Espacio o Esc.
  * - Con prefers-reduced-motion se ve un fundido simple, sin desplazamientos.
  */
@@ -13,7 +13,7 @@ export const WELCOME_KEY = "valyrio-admin-welcome";
 
 export const shouldShowWelcome = () => {
   try {
-    if (new URLSearchParams(window.location.search).has("bienvenida")) return true;
+    if (new URLSearchParams(window.location.search).has("welcome")) return true;
     return !localStorage.getItem(WELCOME_KEY);
   } catch {
     return false;

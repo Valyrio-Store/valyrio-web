@@ -66,16 +66,16 @@ export default function DashboardPage() {
     const atrasados = encargos.filter((o) => o.etapa !== "entregado" && o.entregaHasta && dayjs(o.entregaHasta).isBefore(dayjs(), "day"));
     const listos = encargos.filter((o) => o.etapa === "listo");
     const pendientes = (orders ?? []).filter((o) => o.estado === "Pendiente" || o.estado === "PENDING");
-    if (atrasados.length) t.push({ to: "/admin/encargos", tone: "bad", text: plural(atrasados.length, "encargo atrasado", "encargos atrasados"), meta: "Pasó la fecha prometida" });
+    if (atrasados.length) t.push({ to: "/admin/custom-orders", tone: "bad", text: plural(atrasados.length, "encargo atrasado", "encargos atrasados"), meta: "Pasó la fecha prometida" });
     if (listos.length)
-      t.push({ to: "/admin/encargos", tone: "info", text: plural(listos.length, "encargo listo para entregar", "encargos listos para entregar"), meta: `Saldo ${money(listos.reduce((s, o) => s + Number(o.saldo || 0), 0))}` });
-    if (pendientes.length) t.push({ to: "/admin/ordenes?estado=Pendiente", tone: "warn", text: plural(pendientes.length, "orden con pago pendiente", "órdenes con pago pendiente"), meta: "Revisar pago" });
+      t.push({ to: "/admin/custom-orders", tone: "info", text: plural(listos.length, "encargo listo para entregar", "encargos listos para entregar"), meta: `Saldo ${money(listos.reduce((s, o) => s + Number(o.saldo || 0), 0))}` });
+    if (pendientes.length) t.push({ to: "/admin/orders?status=Pendiente", tone: "warn", text: plural(pendientes.length, "orden con pago pendiente", "órdenes con pago pendiente"), meta: "Revisar pago" });
     products
       .map((p) => ({ p, s: stockState(p), n: totalStock(p) }))
       .filter((x) => x.s.id === "agotado" || x.s.id === "bajo")
       .sort((a, b) => (a.n ?? 0) - (b.n ?? 0))
       .forEach(({ p, s, n }) =>
-        t.push({ to: `/admin/productos?q=${encodeURIComponent(p.name)}`, tone: s.tone, text: p.name, meta: s.id === "agotado" ? "Agotado" : `Quedan ${n}` })
+        t.push({ to: `/admin/products?q=${encodeURIComponent(p.name)}`, tone: s.tone, text: p.name, meta: s.id === "agotado" ? "Agotado" : `Quedan ${n}` })
       );
     return t;
   }, [encargos, orders, products]);
@@ -160,7 +160,7 @@ export default function DashboardPage() {
       <Panel
         title="Últimas órdenes"
         action={
-          <Link to="/admin/ordenes" className="adm-btn adm-btn--ghost adm-btn--sm">
+          <Link to="/admin/orders" className="adm-btn adm-btn--ghost adm-btn--sm">
             Ver todas
           </Link>
         }

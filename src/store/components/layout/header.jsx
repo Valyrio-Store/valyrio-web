@@ -28,7 +28,7 @@ export function Header() {
   const covers = useMemo(() => {
     const out = {};
     for (const p of [...products].sort((a, b) => Number(b.destacado) - Number(a.destacado))) {
-      out[`/tienda/${p.categoria}`] ??= p.path;
+      out[`/shop/${p.categoria}`] ??= p.path;
     }
     return out;
   }, [products]);
@@ -113,7 +113,7 @@ export function Header() {
             <button className={styles.iconBtn} onClick={() => setSearchOpen(true)} aria-label="Buscar productos">
               <Icon name="search" />
             </button>
-            <NavLink to="/cuenta" className={`${styles.iconBtn} ${styles.hideSm}`} aria-label="Mi cuenta">
+            <NavLink to="/account" className={`${styles.iconBtn} ${styles.hideSm}`} aria-label="Mi cuenta">
               <Icon name="user" />
             </NavLink>
             <button
@@ -145,7 +145,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <NavLink to="/tienda" end className={styles.megaAll}>
+          <NavLink to="/shop" end className={styles.megaAll}>
             Ver toda la tienda <Icon name="arrowRight" size={16} />
           </NavLink>
         </div>

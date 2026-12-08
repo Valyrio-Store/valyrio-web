@@ -10,17 +10,17 @@ import { amountOf, downloadCsv, fmtDate, isPaid, money, statusOf } from "../lib"
 import { CountMoney } from "../components/count-up";
 
 const ESTADOS = [
-  ["todos", "Todos"],
+  ["all", "Todos"],
   ["COMPLETED", "Completada"],
   ["Pendiente", "Pendiente"],
   ["FAILED", "Fallida"],
 ];
 const PERIODOS = [
-  ["todo", "Todo"],
+  ["all", "Todo"],
   ["7", "Últimos 7 días"],
   ["30", "Últimos 30 días"],
-  ["mes", "Este mes"],
-  ["rango", "Rango…"],
+  ["month", "Este mes"],
+  ["range", "Rango…"],
 ];
 
 export default function OrdersPage() {
@@ -36,11 +36,11 @@ export default function OrdersPage() {
     setParams(next, { replace: true });
   };
   const q = get("q", "");
-  const estado = get("estado", "todos");
-  const tipo = get("tipo", "todos");
-  const periodo = get("periodo", "todo");
-  const desde = get("desde", "");
-  const hasta = get("hasta", "");
+  const estado = get("status", "all");
+  const tipo = get("type", "all");
+  const periodo = get("period", "all");
+  const desde = get("from", "");
+  const hasta = get("to", "");
 
   useEffect(() => {
     getResumeOrdenes()
@@ -53,16 +53,16 @@ export default function OrdersPage() {
     const range =
       periodo === "7" ? [now.subtract(6, "day").startOf("day"), null]
       : periodo === "30" ? [now.subtract(29, "day").startOf("day"), null]
-      : periodo === "mes" ? [now.startOf("month"), null]
-      : periodo === "rango" ? [desde ? dayjs(desde).startOf("day") : null, hasta ? dayjs(hasta).endOf("day") : null]
+      : periodo === "month" ? [now.startOf("month"), null]
+      : periodo === "range" ? [desde ? dayjs(desde).startOf("day") : null, hasta ? dayjs(hasta).endOf("day") : null]
       : [null, null];
     const norm = (t) => String(t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
     const needle = norm(q.trim());
     return (orders ?? []).filter(
       (o) =>
         (!needle || norm(`${o.codigo} ${o.cliente} ${o.productos}`).includes(needle)) &&
-        (estado === "todos" || o.estado === estado) &&
-        (tipo === "todos" || (o.tipo ?? "tienda") === tipo) &&
+        (estado === "all" || o.estado === estado) &&
+        (tipo === "all" || (o.tipo ?? "tienda") === tipo) &&
         (!range[0] || !dayjs(o.fecha).isBefore(range[0])) &&
         (!range[1] || !dayjs(o.fecha).isAfter(range[1]))
     );
@@ -130,7 +130,7 @@ export default function OrdersPage() {
     },
   ];
 
-  const hayFiltros = q || estado !== "todos" || tipo !== "todos" || periodo !== "todo";
+  const hayFiltros = q || estado !== "all" || tipo !== "all" || periodo !== "all";
 
   return (
     <>
@@ -167,26 +167,26 @@ export default function OrdersPage() {
         onQueryChange={(v) => set("q", v, "")}
         filters={
           <>
-            <FilterSelect label="Estado" value={estado} onChange={(v) => set("estado", v, "todos")} options={ESTADOS} />
-            <FilterSelect label="Periodo" value={periodo} onChange={(v) => set("periodo", v, "todo")} options={PERIODOS} />
-            {periodo === "rango" && (
+            <FilterSelect label="Estado" value={estado} onChange={(v) => set("status", v, "all")} options={ESTADOS} />
+            <FilterSelect label="Periodo" value={periodo} onChange={(v) => set("period", v, "all")} options={PERIODOS} />
+            {periodo === "range" && (
               <>
                 <label className="adm-field">
                   Desde
-                  <input className="adm-input" type="date" value={desde} onChange={(e) => set("desde", e.target.value, "")} />
+                  <input className="adm-input" type="date" value={desde} onChange={(e) => set("from", e.target.value, "")} />
                 </label>
                 <label className="adm-field">
                   Hasta
-                  <input className="adm-input" type="date" value={hasta} onChange={(e) => set("hasta", e.target.value, "")} />
+                  <input className="adm-input" type="date" value={hasta} onChange={(e) => set("to", e.target.value, "")} />
                 </label>
               </>
             )}
             <Segmented
               label="Tipo de pedido"
               value={tipo}
-              onChange={(v) => set("tipo", v, "todos")}
+              onChange={(v) => set("type", v, "all")}
               options={[
-                ["todos", "Todas"],
+                ["all", "Todas"],
                 ["tienda", "Tienda"],
                 ["encargo", "Encargo"],
               ]}

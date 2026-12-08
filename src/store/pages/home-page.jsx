@@ -120,7 +120,7 @@ export default function HomePage() {
             </h1>
             <p className={styles.heroText}>{HERO_COPY.text}</p>
             <div className={styles.heroCtas}>
-              <Button to="/tienda" variant="gold" size="lg">
+              <Button to="/shop" variant="gold" size="lg">
                 Explorar la tienda <Icon name="arrowRight" size={18} />
               </Button>
               <Button href={whatsappLink()} target="_blank" rel="noreferrer noopener" variant="outlineLight" size="lg">
@@ -152,7 +152,7 @@ export default function HomePage() {
             {[heroMain, heroA, heroB].map(
               (p, i) =>
                 p && (
-                  <Link key={p.id} to={`/producto/${p.id}`} tabIndex={-1} className={`${styles.float} ${[styles.floatC, styles.floatA, styles.floatB][i]}`}>
+                  <Link key={p.id} to={`/product/${p.id}`} tabIndex={-1} className={`${styles.float} ${[styles.floatC, styles.floatA, styles.floatB][i]}`}>
                     <img src={p.path} alt="" width="80" height="100" decoding="async" />
                     <span>
                       <small>{CATEGORY_META[p.categoria]?.label}</small>
@@ -193,7 +193,7 @@ export default function HomePage() {
         <ol className={styles.index} aria-busy={loading || undefined}>
           {cats.map((c, i) => (
             <Reveal as="li" key={c.id} delay={i * 70}>
-              <Link to={`/tienda/${c.id}`} className={styles.row}>
+              <Link to={`/shop/${c.id}`} className={styles.row}>
                 <span className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className={styles.rowTitle}>{c.label}</span>
                 <span className={styles.rowText}>{c.blurb}</span>
@@ -214,7 +214,7 @@ export default function HomePage() {
             <p className="eyebrow">Selección de la casa</p>
             <h2 id="featured-title">Los favoritos</h2>
           </div>
-          <Link to="/tienda" className="link-underline">Ver toda la tienda</Link>
+          <Link to="/shop" className="link-underline">Ver toda la tienda</Link>
         </Reveal>
         <ProductGrid products={featured} loading={loading} skeletonCount={4} />
       </section>
@@ -227,7 +227,7 @@ export default function HomePage() {
             <h2 id="jerseys-title">Camisetas de fútbol</h2>
             <p className="text-muted">Con tu nombre y número. Llegan en {ENCARGO.diasMin}–{ENCARGO.diasMax} días.</p>
           </div>
-          <Link to="/tienda/camisetas" className="link-underline">Ver camisetas</Link>
+          <Link to="/shop/camisetas" className="link-underline">Ver camisetas</Link>
         </Reveal>
         <ProductGrid products={jerseys} loading={loading} skeletonCount={4} />
       </section>
@@ -258,7 +258,7 @@ export default function HomePage() {
               <li>Te enviamos foto antes de entregar</li>
             </ul>
             <div className={styles.heroCtas}>
-              <Button to="/tienda/joyeria" variant="gold">Ver joyería</Button>
+              <Button to="/shop/joyeria" variant="gold">Ver joyería</Button>
               <Button href={whatsappLink("¡Hola! Quiero enviar un regalo con dedicatoria.")} target="_blank" rel="noreferrer noopener" variant="outlineLight">
                 Pedir con dedicatoria
               </Button>
@@ -275,7 +275,7 @@ export default function HomePage() {
               <p className="eyebrow">Recién llegados</p>
               <h2 id="new-title">Nuevos ingresos</h2>
             </div>
-            <Link to="/tienda?orden=nuevo" className="link-underline">Ver novedades</Link>
+            <Link to="/shop?sort=newest" className="link-underline">Ver novedades</Link>
           </Reveal>
         </div>
         <ul role="list" className={styles.rail} tabIndex={0} aria-label="Carrusel de novedades, desplázate horizontalmente">
@@ -294,7 +294,7 @@ export default function HomePage() {
             <p className="eyebrow">Fácil y seguro</p>
             <h2 id="howto-title">¿Cómo comprar?</h2>
           </div>
-          <Link to="/nosotros#comprar" className="link-underline">Preguntas frecuentes</Link>
+          <Link to="/about#how-to-buy" className="link-underline">Preguntas frecuentes</Link>
         </Reveal>
         <ol role="list" className={styles.steps}>
           {STEPS.map((s, i) => (

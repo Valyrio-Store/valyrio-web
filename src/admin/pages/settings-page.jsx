@@ -39,7 +39,7 @@ function WelcomeReplay() {
         <p className="muted" style={{ margin: 0 }}>
           La pantalla de bienvenida se muestra solo la primera vez que entras al panel en este navegador.
         </p>
-        <button type="button" className="adm-btn" onClick={() => navigate("/admin?bienvenida=1")}>
+        <button type="button" className="adm-btn" onClick={() => navigate("/admin?welcome=1")}>
           Ver bienvenida otra vez
         </button>
       </div>

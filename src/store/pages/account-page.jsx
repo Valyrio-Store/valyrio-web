@@ -170,7 +170,7 @@ function Orders({ loading, list }) {
   const [busy, setBusy] = useState(null);
   if (loading) return <OrdersSkeleton />;
   if (list.length === 0) {
-    return <EmptyState icon="package" title="Aún no tienes pedidos" action={<Button to="/tienda">Ir a la tienda</Button>} />;
+    return <EmptyState icon="package" title="Aún no tienes pedidos" action={<Button to="/shop">Ir a la tienda</Button>} />;
   }
 
   const buyAgain = async (o) => {
@@ -221,7 +221,7 @@ function Orders({ loading, list }) {
             <ul role="list" className={styles.items} aria-label="Productos del pedido">
               {o.ordenItem.map((it) => (
                 <li key={it.orden_item_pk}>
-                  <Link to={`/producto/${it.producto_fk}`} className={styles.item}>
+                  <Link to={`/product/${it.producto_fk}`} className={styles.item}>
                     <img src={it.producto.path} alt="" width="56" height="70" loading="lazy" decoding="async" />
                     <span>
                       {it.producto.nombre}

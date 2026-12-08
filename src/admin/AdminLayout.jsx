@@ -1,4 +1,4 @@
-import { Suspense, useContext, useEffect, useState } from "react";
+import { Suspense, useCallback, useContext, useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { CssBaseline, LinearProgress } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
@@ -21,6 +21,7 @@ import { getAllProuducs } from "../Api/user/productsApi";
 import { getAdminTheme } from "./theme";
 import { originFromEvent, toggleColorMode, useColorMode } from "../lib/colorMode";
 import { Avatar, Brand } from "./components/ui";
+import WelcomeScreen, { markWelcomeSeen, shouldShowWelcome } from "./components/WelcomeScreen";
 import { stockState } from "./lib";
 import "./admin.css";
 
@@ -84,20 +85,46 @@ const Fallback = () => <LinearProgress color="primary" sx={{ position: "fixed", 
 export default function AdminLayout() {
   const [open, setOpen] = useState(false);
   const [user, setUser] = useState(null);
-  const { pathname } = useLocation();
+  const [profileReady, setProfileReady] = useState(false);
+  const [welcome, setWelcome] = useState(shouldShowWelcome);
+  const [intro, setIntro] = useState(welcome); // true mientras la bienvenida tapa el panel
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const { logoutUser } = useContext(AuthContext);
   const badges = useBadges(pathname);
   const { mode } = useColorMode();
 
   useEffect(() => {
-    getProfile().then(setUser).catch(() => setUser(null));
+    getProfile()
+      .then(setUser)
+      .catch(() => setUser(null))
+      .finally(() => setProfileReady(true));
+    // Si el perfil tarda, la bienvenida arranca igual (sin nombre) para no bloquear el panel.
+    const t = setTimeout(() => setProfileReady(true), 1200);
     document.title = "Admin · Valyrio Plus";
+    return () => clearTimeout(t);
   }, []);
+
+  // Primera visita: se marca como vista al mostrarse. ?bienvenida=1 la fuerza (para pruebas).
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.has("bienvenida")) {
+      setWelcome(true);
+      setIntro(true);
+      params.delete("bienvenida");
+      navigate({ pathname, search: params.toString() }, { replace: true });
+    }
+  }, [search, pathname, navigate]);
+  useEffect(() => {
+    if (welcome) markWelcomeSeen();
+  }, [welcome]);
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  const endIntro = useCallback(() => setIntro(false), []);
+  const endWelcome = useCallback(() => setWelcome(false), []);
 
   const name = user ? `${user.persona?.nombres ?? ""} ${user.persona?.apellidos ?? ""}`.trim() : "";
 
@@ -186,11 +213,12 @@ export default function AdminLayout() {
         <main className="adm-main">
           <div className="adm-main__inner">
             <Suspense fallback={<Fallback />}>
-              <Outlet context={{ user }} />
+              <Outlet context={{ user, intro }} />
             </Suspense>
           </div>
         </main>
       </div>
+      {welcome && <WelcomeScreen name={user?.persona?.nombres} ready={profileReady} onLeave={endIntro} onDone={endWelcome} />}
     </ThemeProvider>
   );
 }

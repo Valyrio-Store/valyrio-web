@@ -7,6 +7,7 @@ import { getResumeOrdenes } from "../../Api/user/ordenes";
 import { Avatar, ConfirmDialog, OrderStatus, PageHeader, Stat, Stats, Status } from "../components/ui";
 import DataTable, { FilterSelect } from "../components/DataTable";
 import { amountOf, fmtDate, fromNow, isPaid, money } from "../lib";
+import { CountMoney, CountUp } from "../components/CountUp";
 
 const fullName = (u) => `${u.nombres ?? ""} ${u.apellidos ?? ""}`.trim();
 const avatarSrc = (u) =>
@@ -57,7 +58,7 @@ function UserDrawer({ user, orders, onClose, onToggle }) {
 
             <div className="adm-stats" style={{ gridTemplateColumns: "0.8fr 1.4fr 1fr" }}>
               <Stat label="Compras" value={propias.filter(isPaid).length} />
-              <Stat label="Total comprado" value={<span className="adm-nowrap">{money(gastado)}</span>} />
+              <Stat label="Total comprado" value={<span className="adm-nowrap"><CountMoney value={gastado} /></span>} />
               <Stat label="Último acceso" value={<span style={{ fontSize: "0.9375rem" }}>{fromNow(user.ultimoAcceso)}</span>} />
             </div>
 
@@ -201,7 +202,7 @@ export default function UsersPage() {
       <PageHeader title="Usuarios" subtitle="Clientes registrados en la tienda y cuentas de administración." />
 
       <Stats label="Resumen de usuarios">
-        <Stat label="Clientes" loading={!users} value={kpi.clientes} hint={`${kpi.conCompra} ya compraron`} />
+        <Stat label="Clientes" loading={!users} value={kpi.clientes} hint={<><CountUp value={kpi.conCompra} /> ya compraron</>} />
         <Stat label="Cuentas activas" loading={!users} value={kpi.activos} />
         <Stat label="Activos esta semana" loading={!users} value={kpi.semana} hint="Iniciaron sesión en 7 días" />
       </Stats>

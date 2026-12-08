@@ -9,6 +9,7 @@ import { getAllProuducs } from "../../Api/user/productsApi";
 import { OrderStatus, PageHeader, Panel, Stat, Stats, Status } from "../components/ui";
 import SalesChart from "../components/SalesChart";
 import ReportDialog from "../components/ReportDialog";
+import { CountUp } from "../components/CountUp";
 import { amountOf, fmtDate, isPaid, money, stockState, totalStock } from "../lib";
 
 const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
@@ -17,6 +18,10 @@ const sumSince = (orders, from, to = dayjs().add(1, "minute")) =>
   orders
     .filter((o) => isPaid(o) && !dayjs(o.fecha).isBefore(from) && dayjs(o.fecha).isBefore(to))
     .reduce((acc, o) => ({ total: acc.total + amountOf(o), count: acc.count + 1 }), { total: 0, count: 0 });
+
+// Cifras que cuentan desde 0. Si la bienvenida está en pantalla (paused), esperan a que se cierre.
+const Money = ({ v, paused }) => <CountUp value={v} format={money} paused={paused} />;
+const Num = ({ v, paused }) => <CountUp value={v} paused={paused} />;
 
 function Delta({ now, before }) {
   if (!before) return null;
@@ -30,7 +35,7 @@ function Delta({ now, before }) {
 }
 
 export default function DashboardPage() {
-  const { user } = useOutletContext() ?? {};
+  const { user, intro } = useOutletContext() ?? {};
   const [stats, setStats] = useState(null);
   const [orders, setOrders] = useState(null);
   const [products, setProducts] = useState([]);
@@ -87,23 +92,45 @@ export default function DashboardPage() {
       />
 
       <Stats label="Ventas">
-        <Stat label="Ventas de hoy" loading={!kpi} value={kpi && money(kpi.hoy.total)} hint={kpi && plural(kpi.hoy.count, "orden pagada", "órdenes pagadas")} />
-        <Stat label="Últimos 7 días" loading={!kpi} value={kpi && money(kpi.d7.total)} hint={kpi && <Delta now={kpi.d7.total} before={kpi.prev7.total} />} />
-        <Stat label="Últimos 30 días" loading={!kpi} value={kpi && money(kpi.d30.total)} hint={kpi && `${kpi.d30.count} órdenes pagadas`} />
         <Stat
-          label="Ticket promedio"
+          label="Ventas de hoy"
           loading={!kpi}
-          value={kpi && money(kpi.d30.count ? Math.round(kpi.d30.total / kpi.d30.count) : 0)}
-          hint="Últimos 30 días"
+          value={kpi && <Money paused={intro} v={kpi.hoy.total} />}
+          hint={kpi && (
+            <>
+              <Num paused={intro} v={kpi.hoy.count} /> {kpi.hoy.count === 1 ? "orden pagada" : "órdenes pagadas"}
+            </>
+          )}
         />
+        <Stat label="Últimos 7 días" loading={!kpi} value={kpi && <Money paused={intro} v={kpi.d7.total} />} hint={kpi && <Delta now={kpi.d7.total} before={kpi.prev7.total} />} />
+        <Stat
+          label="Últimos 30 días"
+          loading={!kpi}
+          value={kpi && <Money paused={intro} v={kpi.d30.total} />}
+          hint={kpi && (
+            <>
+              <Num paused={intro} v={kpi.d30.count} /> órdenes pagadas
+            </>
+          )}
+        />
+        <Stat label="Ticket promedio" loading={!kpi} value={kpi && <Money paused={intro} v={kpi.d30.count ? Math.round(kpi.d30.total / kpi.d30.count) : 0} />} hint="Últimos 30 días" />
       </Stats>
 
       <div className="adm-grid-2">
-        <Panel title="Ventas por día, últimos 30 días" action={stats?.totalDiario != null && <span className="muted num">{money(stats.totalDiario)}</span>}>
+        <Panel
+          title="Ventas por día, últimos 30 días"
+          action={
+            stats?.totalDiario != null && (
+              <span className="muted num">
+                <Money paused={intro} v={stats.totalDiario} />
+              </span>
+            )
+          }
+        >
           {stats ? <SalesChart ventas={stats.ventasDiarias} days={30} height={260} /> : <span className="adm-skel" style={{ blockSize: 260 }} />}
         </Panel>
 
-        <Panel title="Pendientes" action={<span className="muted num">{tareas.length}</span>} flush>
+        <Panel title="Pendientes" action={<span className="muted num"><Num paused={intro} v={tareas.length} /></span>} flush>
           {tareas.length === 0 ? (
             <p className="adm-empty">Sin pendientes por ahora.</p>
           ) : (

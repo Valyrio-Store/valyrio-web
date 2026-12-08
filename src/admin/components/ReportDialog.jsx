@@ -8,6 +8,7 @@ import { LogoMark } from "../../store/components/layout/Logo";
 import SalesChart from "./SalesChart";
 import { Stat } from "./ui";
 import { fmtDate, money, printElement } from "../lib";
+import { CountMoney } from "./CountUp";
 
 /** Reporte de los últimos 15 días: resumen, ventas por día y productos vendidos. */
 export default function ReportDialog({ open, onClose }) {
@@ -58,9 +59,9 @@ export default function ReportDialog({ open, onClose }) {
             </header>
 
             <div className="adm-stats" style={{ marginBlock: "1.5rem" }}>
-              <Stat label="Ventas" value={money(reporte.totalVentas)} hint={`${money(Math.round(reporte.totalVentas / dias))} por día`} />
+              <Stat label="Ventas" value={<CountMoney value={reporte.totalVentas} />} hint={<><CountMoney value={Math.round(reporte.totalVentas / dias)} /> por día</>} />
               <Stat label="Órdenes pagadas" value={reporte.ordenesProcesadas} />
-              <Stat label="Ticket promedio" value={money(Math.round(ticket))} />
+              <Stat label="Ticket promedio" value={<CountMoney value={Math.round(ticket)} />} />
               <Stat label="Unidades vendidas" value={reporte.productosVendidos} />
             </div>
 

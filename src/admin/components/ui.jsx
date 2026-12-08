@@ -1,6 +1,7 @@
 import { Dialog, DialogActions, DialogContent, DialogTitle } from "@mui/material";
 import { LogoMark } from "../../store/components/layout/Logo";
 import { statusOf } from "../lib";
+import { CountUp } from "./CountUp";
 
 export function PageHeader({ title, subtitle, actions }) {
   return (
@@ -21,11 +22,12 @@ export const Stats = ({ children, label = "Indicadores" }) => (
   </section>
 );
 
+/** Indicador. Si `value` es un número, cuenta desde 0 (para montos usa <CountMoney>). */
 export function Stat({ label, value, hint, loading }) {
   return (
     <div className="adm-stat">
       <div className="adm-stat__label">{label}</div>
-      <div className="adm-stat__value">{loading ? <span className="adm-skel" style={{ inlineSize: "60%", blockSize: "1.4rem" }} /> : value}</div>
+      <div className="adm-stat__value">{loading ? <span className="adm-skel" style={{ inlineSize: "60%", blockSize: "1.4rem" }} /> : typeof value === "number" ? <CountUp value={value} /> : value}</div>
       {hint && !loading && <div className="adm-stat__hint">{hint}</div>}
     </div>
   );

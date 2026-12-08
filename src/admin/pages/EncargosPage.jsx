@@ -9,6 +9,7 @@ import { personalizacionLabel } from "../../store/lib/encargo";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
 import DataTable, { FilterSelect, Segmented } from "../components/DataTable";
 import { ETAPAS, etapaIndex, fmtDate, money } from "../lib";
+import { CountMoney, CountUp } from "../components/CountUp";
 
 const ACCION = { produccion: "A producción", listo: "Marcar listo" };
 const cliente = (o) => (o.usuario?.persona ? `${o.usuario.persona.nombres} ${o.usuario.persona.apellidos}` : o.payerName);
@@ -188,13 +189,13 @@ export default function EncargosPage() {
       )}
 
       <Stats label="Resumen de encargos">
-        <Stat label="Saldo por cobrar" loading={!encargos} value={money(kpi.saldo)} hint="Se cobra al entregar" />
+        <Stat label="Saldo por cobrar" loading={!encargos} value={<CountMoney value={kpi.saldo} />} hint="Se cobra al entregar" />
         <Stat label="En curso" loading={!encargos} value={kpi.abiertos} />
         <Stat label="Entregan esta semana" loading={!encargos} value={kpi.semana} />
         <Stat
           label="Atrasados"
           loading={!encargos}
-          value={kpi.atrasados ? <span style={{ color: "var(--a-bad)" }}>{kpi.atrasados}</span> : 0}
+          value={kpi.atrasados ? <span style={{ color: "var(--a-bad)" }}><CountUp value={kpi.atrasados} /></span> : 0}
           hint={kpi.atrasados ? "Avisa al cliente" : "Ninguno"}
         />
       </Stats>
@@ -241,7 +242,7 @@ export default function EncargosPage() {
               <input className="adm-input" type="search" value={q} placeholder="Buscar por cliente, orden, camiseta o dorsal" onChange={(e) => setQ(e.target.value)} />
             </label>
             <span className="muted num" role="status" style={{ marginInlineStart: "auto" }}>
-              {boardRows.length} encargos
+              <CountUp value={boardRows.length} /> encargos
             </span>
           </div>
           <div className="adm-board">

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import ProfileSettings from "../components/profile-settings";
+import ProfileSettings from "../components/profile-settings/profile-settings";
 import { PageHeader, Panel } from "../components/ui";
 import { originFromEvent, setColorPreference, useColorMode } from "../../lib/color-mode";
 

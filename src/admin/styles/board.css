@@ -1,0 +1,48 @@
+/* ---------- Encargos (tablero) ---------- */
+.adm-board {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  align-items: start;
+}
+.adm-col {
+  background: var(--a-subtle);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-lg);
+}
+.adm-col > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem;
+  border-block-end: 1px solid var(--a-border);
+}
+.adm-col > header h2 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.adm-col__items {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.adm-card {
+  padding: 0.75rem;
+  background: var(--a-surface);
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+}
+.adm-card[data-late] {
+  border-inline-start: 3px solid var(--a-bad);
+}
+.adm-card__foot {
+  display: flex;
+  gap: 0.4rem;
+  margin-block-start: 0.65rem;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--a-border);
+}
+.adm-card__foot .adm-btn {
+  flex: 1;
+}

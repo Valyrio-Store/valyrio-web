@@ -1,0 +1,41 @@
+/* ---------- Estados (punto + texto) ---------- */
+.adm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+.adm-status::before {
+  content: "";
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--dot, var(--a-text-3));
+}
+.adm-status--ok {
+  --dot: var(--a-ok);
+}
+.adm-status--warn {
+  --dot: var(--a-warn);
+}
+.adm-status--bad {
+  --dot: var(--a-bad);
+}
+.adm-status--info {
+  --dot: var(--a-info);
+}
+.adm-tag {
+  display: inline-block;
+  padding: 0 0.4rem;
+  font-size: 0.75rem;
+  line-height: 1.4rem;
+  color: var(--a-text-2);
+  background: var(--a-subtle);
+  border: 1px solid var(--a-border);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.adm-tag--strike {
+  color: var(--a-bad);
+  text-decoration: line-through;
+}

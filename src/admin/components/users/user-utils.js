@@ -1,0 +1,30 @@
+import { amountOf, isPaid } from "../../lib";
+
+export const fullName = (u) => `${u.nombres ?? ""} ${u.apellidos ?? ""}`.trim();
+export const avatarSrc = (u) =>
+  u.imagenPerfil
+    ? u.imagenPerfil.startsWith("http") || u.imagenPerfil.startsWith("/")
+      ? u.imagenPerfil
+      : `${import.meta.env.VITE_API_URL}/user/file/${u.imagenPerfil}`
+    : undefined;
+export const isAdmin = (u) => /admin/i.test(u.rol);
+export const isActive = (u) => u.estado === "Activo";
+export const waLink = (tel) => `https://wa.me/${String(tel).replace(/\D/g, "").replace(/^(?!505)/, "505")}`;
+
+/** Total comprado por cliente (nombre → monto), solo con órdenes completadas. */
+export function spentByCustomer(orders) {
+  const map = new Map();
+  (orders ?? []).filter(isPaid).forEach((o) => map.set(o.cliente, (map.get(o.cliente) ?? 0) + amountOf(o)));
+  return map;
+}
+
+export function userKpis(users, gasto) {
+  const list = users ?? [];
+  const clientes = list.filter((u) => !isAdmin(u));
+  return {
+    clientes: clientes.length,
+    conCompra: clientes.filter((u) => gasto.get(fullName(u)) > 0).length,
+    activos: list.filter(isActive).length,
+    semana: list.filter((u) => u.ultimoAcceso && Date.now() - new Date(u.ultimoAcceso) < 7 * 864e5).length,
+  };
+}

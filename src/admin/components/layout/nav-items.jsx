@@ -1,0 +1,26 @@
+import SpaceDashboardOutlinedIcon from "@mui/icons-material/SpaceDashboardOutlined";
+import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
+import CheckroomOutlinedIcon from "@mui/icons-material/CheckroomOutlined";
+import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
+import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
+import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+
+/** Menú lateral del panel. `badge` apunta a un contador de useNavBadges. */
+export const NAV = [
+  { group: null, items: [{ to: "/admin", label: "Resumen", icon: <SpaceDashboardOutlinedIcon />, end: true }] },
+  {
+    group: "Ventas",
+    items: [
+      { to: "/admin/orders", label: "Órdenes", icon: <ReceiptLongOutlinedIcon /> },
+      { to: "/admin/custom-orders", label: "Encargos", icon: <CheckroomOutlinedIcon />, badge: "encargos" },
+    ],
+  },
+  { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
+  {
+    group: "Cuenta",
+    items: [
+      { to: "/admin/users", label: "Usuarios", icon: <PeopleAltOutlinedIcon /> },
+      { to: "/admin/settings", label: "Ajustes", icon: <SettingsOutlinedIcon /> },
+    ],
+  },
+];

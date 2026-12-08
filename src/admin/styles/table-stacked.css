@@ -1,0 +1,41 @@
+/* Tabla apilada cuando su contenedor es angosto (celular, paneles estrechos) */
+@container (width < 640px) {
+  .adm-table,
+  .adm-table tbody,
+  .adm-table tr,
+  .adm-table td {
+    display: block;
+  }
+  .adm-table thead {
+    display: none;
+  }
+  .adm-table tbody tr {
+    padding: 0.5rem 0.25rem;
+    border-block-end: 1px solid var(--a-border);
+  }
+  .adm-table td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.3rem 0.75rem;
+    border: 0;
+    text-align: end;
+  }
+  .adm-table td[data-label]::before {
+    content: attr(data-label);
+    color: var(--a-text-3);
+    font-size: 0.8125rem;
+    text-align: start;
+    flex: none;
+  }
+  .adm-table td[data-primary] {
+    display: block;
+    text-align: start;
+  }
+  .adm-table td[data-primary]::before {
+    content: none;
+  }
+  .adm-clamp {
+    max-inline-size: none;
+  }
+}

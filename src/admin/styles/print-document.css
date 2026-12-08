@@ -1,0 +1,67 @@
+/* ---------- Documento imprimible (factura, reporte) ---------- */
+.adm-doc {
+  font-family: var(--a-font);
+  color: var(--a-text);
+  font-size: 0.875rem;
+}
+.adm-doc h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.adm-doc dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.adm-doc dt {
+  font-size: 0.75rem;
+  color: var(--a-text-3);
+}
+.adm-doc dd {
+  margin: 0.15rem 0 0;
+}
+.adm-doc table {
+  inline-size: 100%;
+  border-collapse: collapse;
+}
+.adm-doc th {
+  padding: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--a-text-2);
+  text-align: start;
+  border-block-end: 1px solid var(--a-border-strong);
+}
+.adm-doc td {
+  padding: 0.6rem 0.5rem;
+  border-block-end: 1px solid var(--a-border);
+  vertical-align: middle;
+}
+.adm-doc [data-align="end"] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.adm-doc__total {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2rem;
+  margin-block-start: 1rem;
+  font-size: 1rem;
+}
+.adm-doc__total b {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.adm-bar {
+  block-size: 6px;
+  background: var(--a-hover);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.adm-bar > span {
+  display: block;
+  block-size: 100%;
+  background: var(--a-text-2);
+}

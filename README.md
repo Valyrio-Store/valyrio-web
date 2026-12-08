@@ -52,8 +52,8 @@ src/
     context/CartContext  Estado del carrito (vía Api/user/carrito)
     hooks/               useAsync, useCatalog, useDialog, useInView, useDocumentTitle
     pages/               Una página por ruta (cargadas con React.lazy)
-  Pages/admin, Components/admin   Portal admin (sin cambios de diseño)
-  Components/shared      Componentes que usa el admin (modal de producto, tallas…)
+  admin/                 Portal de administración (layout, páginas, componentes)
+  Components/admin       Formulario de perfil del administrador (usado en Ajustes)
   router/AppRouter.jsx   Rutas, lazy loading y redirecciones
 ```
 
@@ -66,7 +66,7 @@ src/
 ## Notas
 
 - Las imágenes de producto (`src/assets/store/products/*.webp`) son las fotos de las publicaciones de @valyrio_plus, recortadas a 4:5 y en WebP. Para agregar un producto: pon su foto ahí y referénciala con `photo("nombre-archivo")` en `Api/mock/db.js`. Nombres, precios y stock del mock son de ejemplo.
-- El emblema (escudo con corona y V) está en `store/components/layout/Logo.jsx` como SVG inline y el favicon en `public/favicon.svg`. El admin sigue usando `assets/user/logo2.png`.
+- El emblema (escudo con corona y V) está en `store/components/layout/Logo.jsx` como SVG inline y el favicon en `public/favicon.svg`.
 - Paleta: negro `#0b0a09` + dorado `#d4ad57` (decorativo) / `#7d5c17` (texto sobre claro, contraste AA), sobre marfil. Tipografías: Playfair Display (títulos) e Inter (texto).
 - Contacto (WhatsApp, Instagram, tienda en Altamira) en `src/config/app.js`. Precios, horarios, costos de envío, cambios y bancos son de ejemplo: ajústalos a los reales.
 - Login en modo mock: cualquier contraseña sirve; un correo que contenga "admin" entra como administrador.

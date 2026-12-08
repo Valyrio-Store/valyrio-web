@@ -1,0 +1,27 @@
+/* ---------- Cómo comprar ---------- */
+.steps {
+  display: grid;
+  gap: var(--space-6);
+}
+/* Pasos editoriales: número, título y texto separados por una línea fina */
+.step {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--c-ink);
+}
+.step h3 {
+  font-size: var(--fs-lg);
+}
+.stepN {
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  color: var(--c-accent-ink);
+}
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

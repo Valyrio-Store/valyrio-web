@@ -1,0 +1,18 @@
+/* ---------- Rail ---------- */
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(72vw, 290px);
+  gap: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(var(--gutter), (100vw - var(--container)) / 2);
+  padding: 0 max(var(--gutter), (100vw - var(--container)) / 2) var(--space-4);
+  margin: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-accent) transparent;
+}
+.rail > li {
+  scroll-snap-align: start;
+}

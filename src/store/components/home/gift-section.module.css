@@ -1,0 +1,95 @@
+/* ---------- Dedicatorias ---------- */
+.gift {
+  composes: surface-dark from global;
+  --logo-accent: var(--c-accent);
+  background:
+    radial-gradient(50% 60% at 20% 50%, rgb(212 173 87 / 0.16), transparent 70%),
+    var(--c-ink);
+  color: var(--c-white);
+  padding-block: var(--space-8);
+}
+.giftGrid {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+}
+.giftMedia {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--space-3);
+  padding-bottom: 12%;
+}
+.giftMedia img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgb(212 173 87 / 0.25);
+}
+.giftMedia img:nth-child(2) {
+  transform: translateY(12%);
+}
+.note {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  translate: -50% 0;
+  rotate: -3deg;
+  display: grid;
+  gap: 2px;
+  width: min(80%, 300px);
+  padding: var(--space-4) var(--space-5);
+  background: var(--c-note);
+  color: var(--c-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.6);
+  font-family: var(--f-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  line-height: 1.3;
+}
+.note span:first-child {
+  color: var(--c-accent-ink);
+  font-weight: 600;
+}
+.giftText {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+.giftText :global(.eyebrow) {
+  color: var(--c-accent);
+}
+.giftText h2 {
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  max-width: 16ch;
+}
+.giftText h2 em {
+  color: var(--c-accent-2);
+}
+.giftText > p:not(:global(.eyebrow)) {
+  color: rgb(255 255 255 / 0.75);
+  font-size: var(--fs-md);
+  max-width: 50ch;
+}
+.giftList {
+  display: grid;
+  max-width: 420px;
+}
+.giftList li {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid rgb(255 255 255 / 0.14);
+}
+.giftList li:first-child {
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+@media (min-width: 900px) {
+  .giftGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}

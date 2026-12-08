@@ -14,7 +14,7 @@ export const getStats = async () => {
   }
 };
 
-export const generarReporte = async () => {
+export const generateReport = async () => {
   try {
     const usuario_fk = localStorage.getItem("user")
     const response = await Api.post(`/stats/generarReporteQuincenal`, {

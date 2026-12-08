@@ -1,4 +1,5 @@
-import { amountOf, isPaid } from "../../lib";
+import { amountOf } from "../../lib/format";
+import { isPaid } from "../../lib/orders";
 
 export const fullName = (u) => `${u.nombres ?? ""} ${u.apellidos ?? ""}`.trim();
 export const avatarSrc = (u) =>

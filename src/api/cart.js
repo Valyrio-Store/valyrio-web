@@ -6,8 +6,8 @@ import * as mock from "./mock/cart";
 
 const api = USE_MOCK ? mock : http;
 
-export const addCarrito = (...args) => api.addCarrito(...args);
-export const clearCarrito = (...args) => api.clearCarrito(...args);
-export const deleteItemCarrito = (...args) => api.deleteItemCarrito(...args);
-export const getCarrito = (...args) => api.getCarrito(...args);
-export const updateItemCart = (...args) => api.updateItemCart(...args);
+export const addToCart = (...args) => api.addToCart(...args);
+export const clearCart = (...args) => api.clearCart(...args);
+export const removeCartItem = (...args) => api.removeCartItem(...args);
+export const getCart = (...args) => api.getCart(...args);
+export const updateCartItem = (...args) => api.updateCartItem(...args);

@@ -1,13 +1,13 @@
 import { db, delay, clone, currentUserId } from "./db";
 import { deliveryWindow } from "../../store/lib/custom-order";
 
-export const getAllOrdenes = async () => {
+export const getUserOrders = async () => {
   await delay();
   const uid = currentUserId();
   return { ordenes: clone(db.orders.filter((o) => o.usuario_fk === uid)) };
 };
 
-export const getResumeOrdenes = async () => {
+export const getAllOrders = async () => {
   await delay();
   return {
     data: db.orders.map((orden) => ({
@@ -30,13 +30,13 @@ export const getResumeOrdenes = async () => {
 };
 
 /** Encargos de camisetas con su etapa y saldo (solo mock: la API aún no guarda etapas). */
-export const getEncargos = async () => {
+export const getCustomOrders = async () => {
   await delay();
   return { ordenes: clone(db.orders.filter((o) => o.tipo === "encargo" && o.estado !== "FAILED")) };
 };
 
 /** Cambia la etapa de un encargo y/o registra el cobro del saldo. */
-export const updateEncargo = async (ordenPk, { etapa, saldoPagado } = {}) => {
+export const updateCustomOrder = async (ordenPk, { etapa, saldoPagado } = {}) => {
   await delay(200);
   const orden = db.orders.find((o) => o.orden_pk === Number(ordenPk));
   if (!orden) throw new Error("Encargo no encontrado");
@@ -49,7 +49,7 @@ export const updateEncargo = async (ordenPk, { etapa, saldoPagado } = {}) => {
 };
 
 /** Solo mock: registra una orden simulada desde el checkout de la tienda. */
-export const createOrden = async ({ items, cliente, plan }) => {
+export const createOrder = async ({ items, cliente, plan }) => {
   await delay(600);
   const uid = currentUserId();
   const user = db.users.find((u) => u.usuario_pk === uid);

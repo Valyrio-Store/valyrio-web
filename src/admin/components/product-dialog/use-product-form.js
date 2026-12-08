@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { createProduct, getProuductById, updateProduct } from "../../../api/products";
+import { createProduct, getProductById, updateProduct } from "../../../api/products";
 import { EMPTY, snap, stockStatus, toForm, toTallas, validate } from "./product-form";
 
 /**
@@ -27,7 +27,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
       return;
     }
     setLoading(true);
-    getProuductById(product.id)
+    getProductById(product.id)
       .then((p) => {
         const f = toForm(p);
         setForm(f);

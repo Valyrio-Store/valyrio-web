@@ -2,13 +2,15 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import FileDownloadOutlinedIcon from "@mui/icons-material/FileDownloadOutlined";
 import dayjs from "dayjs";
-import { getResumeOrdenes } from "../../api/orders";
+import { getAllOrders } from "../../api/orders";
 import { OrderStatus, PageHeader, Stat, Stats } from "../components/ui";
 import DataTable from "../components/data-table/data-table";
 import FilterSelect from "../components/filter-select";
 import Segmented from "../components/segmented";
 import InvoiceDialog from "../components/invoice-dialog";
-import { amountOf, downloadCsv, fmtDate, isPaid, money, statusOf } from "../lib";
+import { amountOf, fmtDate, money } from "../lib/format";
+import { isPaid, statusOf } from "../lib/orders";
+import { downloadCsv } from "../lib/export";
 import { CountMoney } from "../components/count-up";
 
 const ESTADOS = [
@@ -45,7 +47,7 @@ export default function OrdersPage() {
   const hasta = get("to", "");
 
   useEffect(() => {
-    getResumeOrdenes()
+    getAllOrders()
       .then((r) => setOrders(r.data ?? []))
       .catch(() => setOrders([]));
   }, []);

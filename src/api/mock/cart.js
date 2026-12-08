@@ -28,7 +28,7 @@ const cleanPersonalizacion = (product, p = {}) => {
 };
 const sameLine = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 
-export const getCarrito = async () => {
+export const getCart = async () => {
   await delay(80);
   const items = read()
     .map((row) => {
@@ -54,7 +54,7 @@ export const getCarrito = async () => {
   return { carritoId: 1, total, items };
 };
 
-export const addCarrito = async (productId, cantidad, talla, personalizacion) => {
+export const addToCart = async (productId, cantidad, talla, personalizacion) => {
   await delay(120);
   const product = db.products.find((p) => String(p.id) === String(productId));
   if (!product) throw new Error("Producto no encontrado");
@@ -73,13 +73,13 @@ export const addCarrito = async (productId, cantidad, talla, personalizacion) =>
   return { message: "Producto agregado al carrito" };
 };
 
-export const deleteItemCarrito = async (carritoItemId) => {
+export const removeCartItem = async (carritoItemId) => {
   await delay(80);
   write(read().filter((i) => i.id !== carritoItemId));
   return { message: "Item eliminado" };
 };
 
-export const updateItemCart = async (itemId, talla, cantidad, action) => {
+export const updateCartItem = async (itemId, talla, cantidad, action) => {
   await delay(60);
   const items = read();
   const item = items.find((i) => i.id === itemId);
@@ -94,6 +94,6 @@ export const updateItemCart = async (itemId, talla, cantidad, action) => {
 };
 
 /** Solo mock: vacía el carrito después de un checkout simulado. */
-export const clearCarrito = async () => {
+export const clearCart = async () => {
   write([]);
 };

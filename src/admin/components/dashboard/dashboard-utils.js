@@ -1,5 +1,7 @@
 import dayjs from "dayjs";
-import { amountOf, isPaid, money, stockState, totalStock } from "../../lib";
+import { amountOf, money } from "../../lib/format";
+import { isPaid } from "../../lib/orders";
+import { stockState, totalStock } from "../../lib/stock";
 
 export const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
 

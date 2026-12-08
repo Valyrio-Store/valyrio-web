@@ -21,7 +21,7 @@ export const getProfile = async () => {
     throw error;
   }
 };
-export const updateUserData = async (formDataObject) => {
+export const updateProfile = async (formDataObject) => {
   try {
     const user = localStorage.getItem("user");
     const token = localStorage.getItem("token");

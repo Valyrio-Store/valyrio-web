@@ -1,4 +1,4 @@
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 import { conSaldo } from "./custom-order-utils";
 
 /** Saldo pendiente en color de aviso, o "Pagado". */

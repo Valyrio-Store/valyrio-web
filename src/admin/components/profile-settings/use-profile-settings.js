@@ -1,6 +1,6 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { getProfile, updateUserData } from "../../../api/profile";
+import { getProfile, updateProfile } from "../../../api/profile";
 import { forgotPassword } from "../../../api/auth";
 import { AuthContext } from "../../../auth/auth-context";
 
@@ -62,7 +62,7 @@ export function useProfileSettings() {
     if (!selectedFile) return;
     const { nombres, apellidos, correo, direccion, rol, telefono } = formData;
     try {
-      await updateUserData({ nombres, apellidos, correo, direccion, rol, telefono, imagen: selectedFile });
+      await updateProfile({ nombres, apellidos, correo, direccion, rol, telefono, imagen: selectedFile });
       setSelectedFile(null);
       setImageUrl(null);
       showMessage("Imagen actualizada correctamente", "success");
@@ -93,7 +93,7 @@ export function useProfileSettings() {
       return;
     }
     try {
-      await updateUserData(formData);
+      await updateProfile(formData);
       showMessage("Usuario actualizado correctamente", "success");
       setEditable(false);
     } catch (error) {

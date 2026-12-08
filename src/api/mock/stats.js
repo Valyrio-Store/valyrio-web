@@ -52,7 +52,7 @@ export const getStats = async () => {
   };
 };
 
-export const generarReporte = async () => {
+export const generateReport = async () => {
   await delay(700);
   const hasta = new Date();
   const desde = new Date();

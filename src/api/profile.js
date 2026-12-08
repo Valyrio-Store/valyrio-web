@@ -7,4 +7,4 @@ import * as mock from "./mock/profile";
 const api = USE_MOCK ? mock : http;
 
 export const getProfile = (...args) => api.getProfile(...args);
-export const updateUserData = (...args) => api.updateUserData(...args);
+export const updateProfile = (...args) => api.updateProfile(...args);

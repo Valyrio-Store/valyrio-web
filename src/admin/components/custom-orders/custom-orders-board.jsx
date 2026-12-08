@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import SearchRoundedIcon from "@mui/icons-material/SearchRounded";
 import dayjs from "dayjs";
-import { ETAPAS } from "../../lib";
+import { ETAPAS } from "../../lib/orders";
 import { CountUp } from "../count-up";
 import CustomOrderCard from "./custom-order-card";
 import { etapaId, texto } from "./custom-order-utils";

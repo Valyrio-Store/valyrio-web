@@ -19,12 +19,12 @@ const normalizeTallas = (tallas = []) =>
     stock: Number(t.stock ?? t.cantidad ?? 0),
   }));
 
-export const getAllProuducs = async () => {
+export const getProducts = async () => {
   await delay();
   return db.products.map(toListItem);
 };
 
-export const getProuductById = async (id) => {
+export const getProductById = async (id) => {
   await delay(150);
   const product = db.products.find((p) => String(p.id) === String(id) || p.slug === id);
   if (!product) {
@@ -89,7 +89,7 @@ export const deleteProduct = async (id) => {
   return { message: "Producto eliminado" };
 };
 
-export const resumenInvetario = async () => {
+export const getInventorySummary = async () => {
   await delay(120);
   return {
     totalProductos: db.products.length,

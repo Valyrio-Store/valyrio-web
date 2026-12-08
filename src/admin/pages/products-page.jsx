@@ -4,13 +4,14 @@ import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
 import { toast } from "react-toastify";
-import { deleteProduct, getAllProuducs } from "../../api/products";
+import { deleteProduct, getProducts } from "../../api/products";
 import { CATEGORY_LABELS } from "../../store/lib/format";
 import ProductDialog from "../components/product-dialog/product-dialog";
 import { ConfirmDialog, PageHeader, Stat, Stats, Status } from "../components/ui";
 import DataTable from "../components/data-table/data-table";
 import FilterSelect from "../components/filter-select";
-import { LOW_STOCK, money, stockRows, stockState, totalStock } from "../lib";
+import { money } from "../lib/format";
+import { LOW_STOCK, stockRows, stockState, totalStock } from "../lib/stock";
 import { CountMoney, CountUp } from "../components/count-up";
 
 const ESTADOS = [
@@ -38,7 +39,7 @@ export default function ProductsPage() {
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => {
-    getAllProuducs()
+    getProducts()
       .then(setProducts)
       .catch(() => setProducts([]));
   }, []);

@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
 import { CATEGORY_META, variantLabel } from "../../../store/lib/format";
 import { Status } from "../ui";
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 import { urlOf } from "./product-form";
 
 /** Vista previa en vivo de la tarjeta de la tienda + resumen de stock. */

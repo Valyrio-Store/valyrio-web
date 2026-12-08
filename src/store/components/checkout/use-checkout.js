@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useCart } from "../../context/cart-context";
 import { getProfile } from "../../../api/profile";
-import { createOrden } from "../../../api/orders";
+import { createOrder } from "../../../api/orders";
 import { totalsFor } from "../../lib/cart";
 import { paymentSplit } from "../../lib/custom-order";
 import { contactFromProfile, validate } from "./checkout-rules";
@@ -40,7 +40,7 @@ export function useCheckout() {
     }
     setSubmitting(true);
     try {
-      const orden = await createOrden({ items, cliente: values, plan: hasEncargo ? values.plan : undefined });
+      const orden = await createOrder({ items, cliente: values, plan: hasEncargo ? values.plan : undefined });
       await clear();
       setExtras({ gift: false, message: "" });
       setOrder({ ...orden, total: grand, hoy: split.hoy, saldo: split.saldo });

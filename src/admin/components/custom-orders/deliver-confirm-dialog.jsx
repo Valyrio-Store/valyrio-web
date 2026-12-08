@@ -1,5 +1,5 @@
 import { ConfirmDialog } from "../ui";
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 import { cliente, conSaldo } from "./custom-order-utils";
 
 /** Confirmación antes de entregar: recuerda cobrar el saldo si queda pendiente. */

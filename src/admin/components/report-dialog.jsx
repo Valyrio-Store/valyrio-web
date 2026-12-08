@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogActions, DialogContent } from "@mui/material";
 import PrintOutlinedIcon from "@mui/icons-material/PrintOutlined";
 import dayjs from "dayjs";
-import { generarReporte } from "../../api/stats";
+import { generateReport } from "../../api/stats";
 import { BRAND } from "../../config/app";
 import { LogoMark } from "../../store/components/layout/logo";
 import SalesChart from "./sales-chart";
 import { Stat } from "./ui";
-import { fmtDate, money, printElement } from "../lib";
+import { fmtDate, money } from "../lib/format";
+import { printElement } from "../lib/export";
 import { CountMoney } from "./count-up";
 
 /** Reporte de los últimos 15 días: resumen, ventas por día y productos vendidos. */
@@ -19,7 +20,7 @@ export default function ReportDialog({ open, onClose }) {
   useEffect(() => {
     if (!open || reporte) return;
     setError(null);
-    generarReporte()
+    generateReport()
       .then((r) => setReporte({ ...r, productosAnalisis: [...(r.productosAnalisis ?? [])].sort((a, b) => b.montoTotal - a.montoTotal) }))
       .catch(() => setError("No se pudo generar el reporte."));
   }, [open, reporte]);

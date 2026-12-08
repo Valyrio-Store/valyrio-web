@@ -2,7 +2,7 @@ import { Api } from "./base-api";
 import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-export const getAllProuducs = async () => {
+export const getProducts = async () => {
   const token = localStorage.getItem("token");
 
   try {
@@ -21,7 +21,7 @@ export const getAllProuducs = async () => {
   }
 };
 
-export const getProuductById = async (id) => {
+export const getProductById = async (id) => {
   try {
     const token = localStorage.getItem("token");
 
@@ -208,7 +208,7 @@ export const deleteProduct = async (id) => {
   }
 };
 
-export const resumenInvetario = async () => {
+export const getInventorySummary = async () => {
   try {
     const response = await Api.get("/products/resumenInventario");
     return response.data;

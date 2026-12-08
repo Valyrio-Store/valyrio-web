@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { getStats } from "../../../api/stats";
-import { getEncargos, getResumeOrdenes } from "../../../api/orders";
-import { getAllProuducs } from "../../../api/products";
+import { getCustomOrders, getAllOrders } from "../../../api/orders";
+import { getProducts } from "../../../api/products";
 import { pendingTasks, salesKpis } from "./dashboard-utils";
 
 /** Estadísticas, órdenes, productos y encargos del resumen, con sus indicadores derivados. */
@@ -13,9 +13,9 @@ export function useDashboardData() {
 
   useEffect(() => {
     getStats().then((r) => setStats(r.data)).catch(() => setStats({}));
-    getResumeOrdenes().then((r) => setOrders(r.data ?? [])).catch(() => setOrders([]));
-    getAllProuducs().then(setProducts).catch(() => {});
-    getEncargos().then((r) => setEncargos(r.ordenes)).catch(() => {});
+    getAllOrders().then((r) => setOrders(r.data ?? [])).catch(() => setOrders([]));
+    getProducts().then(setProducts).catch(() => {});
+    getCustomOrders().then((r) => setEncargos(r.ordenes)).catch(() => {});
   }, []);
 
   const kpi = useMemo(() => salesKpis(orders), [orders]);

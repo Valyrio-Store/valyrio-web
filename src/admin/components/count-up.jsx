@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { money } from "../lib";
+import { money } from "../lib/format";
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

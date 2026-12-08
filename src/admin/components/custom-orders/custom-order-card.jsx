@@ -1,4 +1,5 @@
-import { etapaIndex, money } from "../../lib";
+import { money } from "../../lib/format";
+import { etapaIndex } from "../../lib/orders";
 import CustomOrderItems from "./custom-order-items";
 import DeliveryWindow from "./delivery-window";
 import BalanceLabel from "./balance-label";

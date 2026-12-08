@@ -8,7 +8,7 @@ const api = USE_MOCK ? mock : http;
 
 export const createProduct = (...args) => api.createProduct(...args);
 export const deleteProduct = (...args) => api.deleteProduct(...args);
-export const getAllProuducs = (...args) => api.getAllProuducs(...args);
-export const getProuductById = (...args) => api.getProuductById(...args);
-export const resumenInvetario = (...args) => api.resumenInvetario(...args);
+export const getProducts = (...args) => api.getProducts(...args);
+export const getProductById = (...args) => api.getProductById(...args);
+export const getInventorySummary = (...args) => api.getInventorySummary(...args);
 export const updateProduct = (...args) => api.updateProduct(...args);

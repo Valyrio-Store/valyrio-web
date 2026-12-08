@@ -6,7 +6,7 @@ import ShowChartRoundedIcon from "@mui/icons-material/ShowChartRounded";
 import StackedLineChartRoundedIcon from "@mui/icons-material/StackedLineChartRounded";
 import TrendingUpRoundedIcon from "@mui/icons-material/TrendingUpRounded";
 import dayjs from "dayjs";
-import { money } from "../lib";
+import { money } from "../lib/format";
 import { PALETTES } from "../theme";
 import { useColorMode } from "../../lib/color-mode";
 

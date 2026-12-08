@@ -1,4 +1,4 @@
-import { money } from "../../lib";
+import { money } from "../../lib/format";
 
 /** Ganancia por unidad y margen, con una barra de color según qué tan sano es. */
 export default function MarginMeter({ price, cost }) {

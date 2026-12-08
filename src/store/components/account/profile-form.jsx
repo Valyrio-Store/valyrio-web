@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { updateUserData } from "../../../api/profile";
+import { updateProfile } from "../../../api/profile";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Skeleton } from "../ui/skeleton";
@@ -43,7 +43,7 @@ export function ProfileForm({ profile, onSaved }) {
     e.preventDefault();
     setSaving(true);
     try {
-      await updateUserData(values);
+      await updateProfile(values);
       toast.success("Datos actualizados");
       onSaved();
     } catch {

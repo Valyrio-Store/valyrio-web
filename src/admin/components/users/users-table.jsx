@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import DataTable from "../data-table/data-table";
 import FilterSelect from "../filter-select";
 import { Avatar } from "../ui";
-import { fromNow, money } from "../../lib";
+import { fromNow, money } from "../../lib/format";
 import UserStatus from "./user-status";
 import { avatarSrc, fullName, isAdmin } from "./user-utils";
 

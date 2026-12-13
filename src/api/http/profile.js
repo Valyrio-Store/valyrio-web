@@ -1,58 +1,31 @@
-import { Api } from "./base-api";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Api, unwrap } from "./base-api";
 
-export const getProfile = async () => {
-  try {
-    const user = localStorage.getItem("user");
-    const token = localStorage.getItem("token");
+/** Perfil de la API → forma que consumen la tienda y el admin (`persona`, `rol`…). */
+const toProfile = (u) => ({
+  usuario_pk: u.id,
+  correo: u.email,
+  telefono: u.phone ?? "",
+  rol: { descripcion: u.roleId === 1 ? "Admin" : u.roleId === 3 ? "Courier" : "User" },
+  roleId: u.roleId,
+  persona: {
+    nombres: u.firstName ?? "",
+    apellidos: u.lastName ?? "",
+    direccion: u.address ?? "",
+    imagenPerfil: u.avatarUrl ?? null,
+    telefono: u.phone ?? "",
+  },
+});
 
-    const response = await Api.get(`/user/profile/${user}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error en getProfile:", error.response);
-    }
+export const getProfile = async () => toProfile(unwrap(await Api.get("/me")));
 
-    throw error;
-  }
-};
-export const updateProfile = async (formDataObject) => {
-  try {
-    const user = localStorage.getItem("user");
-    const token = localStorage.getItem("token");
-    const formData = new FormData();
-
-    // Adjuntar campos de texto
-    formData.append("nombres", formDataObject.nombres);
-    formData.append("apellidos", formDataObject.apellidos);
-    formData.append("direccion", formDataObject.direccion);
-    formData.append("correo", formDataObject.correo);
-    formData.append("telefono", formDataObject.telefono);
-
-    if (formDataObject.imagen instanceof File) {
-      formData.append("imagenPerfil", formDataObject.imagen);
-    }
-
-    // Usa tu instancia de Axios para mantener el token y la baseURL
-    const response = await Api.put(
-      `/user/updateuserdata/${user}`,
-      formData,
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "multipart/form-data",
-        },
-      }
-    );
-
-    return response.data;
-  } catch (error) {
-    console.error("Error actualizando usuario:", error);
-    throw error;
-  }
+export const updateProfile = async (data) => {
+  const form = new FormData();
+  if (data.nombres != null) form.append("firstName", data.nombres);
+  if (data.apellidos != null) form.append("lastName", data.apellidos);
+  if (data.direccion != null) form.append("address", data.direccion);
+  if (data.correo) form.append("email", data.correo);
+  if (data.telefono) form.append("phone", data.telefono);
+  if (data.imagen instanceof File) form.append("avatar", data.imagen);
+  const response = await Api.patch("/me", form, { headers: { "Content-Type": "multipart/form-data" } });
+  return { message: "Datos actualizados correctamente", usuario: toProfile(unwrap(response)) };
 };

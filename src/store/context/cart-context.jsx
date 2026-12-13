@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { AuthContext } from "../../auth/auth-context";
 import {
   addToCart,
   clearCart,
@@ -33,6 +35,8 @@ const withViewTransition = (update) => {
  * api/cart (mock o API real), aquí solo se orquesta la UI.
  */
 export function CartProvider({ children }) {
+  const navigate = useNavigate();
+  const { token } = useContext(AuthContext);
   const [cart, setCart] = useState({ items: [], total: 0 });
   const [loading, setLoading] = useState(true);
   const [isOpen, setIsOpen] = useState(false);
@@ -57,9 +61,10 @@ export function CartProvider({ children }) {
     }
   }, []);
 
+  // Al iniciar o cerrar sesión se vuelve a pedir el carrito (cada usuario tiene el suyo).
   useEffect(() => {
     refresh();
-  }, [refresh]);
+  }, [refresh, token]);
 
   const add = useCallback(
     async ({ productId, size, quantity = 1, name, quiet = false, personalizacion }) => {
@@ -70,11 +75,15 @@ export function CartProvider({ children }) {
         if (!quiet) toast.success(`${name ?? "Producto"} (${size}) agregado al carrito`);
         return true;
       } catch (error) {
-        if (!quiet) toast.error(error.message || "No se pudo agregar al carrito");
+        if (error.status === 401) {
+          // Navegar es libre; para comprar hace falta una cuenta.
+          toast.info("Inicia sesión para agregar productos al carrito");
+          navigate("/login");
+        } else if (!quiet) toast.error(error.message || "No se pudo agregar al carrito");
         return false;
       }
     },
-    [refresh]
+    [refresh, navigate]
   );
 
   const setQuantity = useCallback(

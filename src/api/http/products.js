@@ -1,218 +1,99 @@
-import { Api } from "./base-api";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Api, unwrap } from "./base-api";
 
-export const getProducts = async () => {
-  const token = localStorage.getItem("token");
+/**
+ * La API todavía no maneja categorías: se deducen del nombre para que los filtros de la tienda
+ * sigan funcionando. Cuando exista `category` en la API basta con leerlo aquí.
+ */
+const CATEGORY_RULES = [
+  ["lentes", /lente|gafa|blue block|fotocrom/i],
+  ["relojes", /reloj|watch/i],
+  ["perfumes", /perfume|fragancia|eau de/i],
+  ["billeteras", /billetera|cartera/i],
+  ["camisetas", /camiseta|jersey/i],
+];
+export const inferCategory = (name = "") => CATEGORY_RULES.find(([, re]) => re.test(name))?.[0] ?? "joyeria";
 
-  try {
-    const response = await Api.get("/products", {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
+const ESTADO = { available: "Disponible", sold_out: "Agotado", archived: "Archivado" };
+const ESTADO_API = { Disponible: "available", Agotado: "sold_out", Archivado: "archived" };
 
-    throw error;
-  }
+/** Producto de la API → forma que consume la UI (campos en español, `tallas`, `path`, `hoverPath`…). */
+const toProduct = (p) => ({
+  id: p.id,
+  slug: String(p.id),
+  name: p.name,
+  categoria: inferCategory(p.name),
+  description: p.description,
+  price: Number(p.price),
+  precioFabricacion: Number(p.manufacturingCost ?? 0),
+  estado: ESTADO[p.status] ?? p.status,
+  path: p.images?.[0] ?? "",
+  hoverPath: p.images?.[1] ?? "",
+  images: p.images ?? [],
+  fecha_de_publicacion: p.publishedAt,
+  tallas: (p.sizes ?? []).map((s) => ({ id: s.id, name: s.name, stock: Number(s.stock) })),
+  destacado: false,
+  etiqueta: null,
+});
+
+/** En el listado `tallas` trae solo los nombres; `stockPorTalla` es para el admin. */
+const toListItem = (p) => {
+  const product = toProduct(p);
+  return {
+    ...product,
+    tallas: product.tallas.map((t) => t.name),
+    stockPorTalla: product.tallas.map((t) => ({ name: t.name, stock: t.stock })),
+  };
 };
 
-export const getProductById = async (id) => {
-  try {
-    const token = localStorage.getItem("token");
+export const getProducts = async () => unwrap(await Api.get("/products")).map(toListItem);
 
-    const response = await Api.get(`/products/${id}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    console.log("Dataa", response.data);
-    
-    return response.data;
-  } catch (error) {
-    console.error(
-      "Error al obtener productos:",
-      error.response?.data || error.message
-    );
-    throw error;
-  }
-};
+export const getProductById = async (id) => toProduct(unwrap(await Api.get(`/products/${id}`)));
 
-export const createProduct = async (
-  nombre,
-  descripcion,
-  precioVenta,
-  estado,
-  tallas,
-  images,
-  extra = {}
-) => {
-  try {
-    const formData = new FormData();
+const sizesPayload = (tallas = []) =>
+  JSON.stringify(
+    tallas.map((t) => ({ name: t.name ?? t.nombre, stock: Number(t.stock ?? t.cantidad ?? 0) }))
+  );
 
-    formData.append("nombre", nombre);
-    formData.append("descripcion", descripcion);
-    formData.append("precioVenta", precioVenta.toString());
-    formData.append("estado", estado);
+const appendFiles = (form, images = []) =>
+  images.forEach((image) => image instanceof File && form.append("images", image));
 
-    formData.append("tallas", JSON.stringify(tallas));
-    // Datos extra del formulario del admin (el backend puede ignorarlos si aún no los guarda)
-    if (extra.categoria) formData.append("categoria", extra.categoria);
-    if (extra.precioFabricacion != null) formData.append("precioFabricacion", String(extra.precioFabricacion));
-
-    images.forEach((image) => {
-      if (image instanceof File) {
-        formData.append("images", image);
-      } else {
-        console.warn("Formato de imagen inválido:", image);
-      }
-    });
-
-    console.log(tallas);
-    
-
-    console.log("agregar");
-    console.log(formData);
-
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/products/`, {
-      method: "POST",
-      body: formData,
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      toast.error(`${errorText}`, {
-        position: "top-right",
-        autoClose: 3500,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "dark",
-        style: { backgroundColor: "black", color: "#fff" },
-      });
-      throw new Error(`Error al crear el producto: ${errorText}`);
-    }
-
-    toast.info("Producto creado correctamente", {
-      position: "top-right",
-      autoClose: 3500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      theme: "dark",
-      style: { backgroundColor: "black", color: "#fff" },
-    });
-
-    return await response.json();
-  } catch (error) {
-    console.error("Error al crear el producto:", error);
-    throw error;
-  }
+/** `extra` (opcional): { precioFabricacion } desde el formulario del admin. */
+export const createProduct = async (nombre, descripcion, precioVenta, estado, tallas, images = [], extra = {}) => {
+  const form = new FormData();
+  form.append("name", nombre);
+  form.append("description", descripcion);
+  form.append("price", String(precioVenta));
+  form.append("manufacturingCost", String(extra.precioFabricacion ?? 0));
+  if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
+  form.append("sizes", sizesPayload(tallas));
+  appendFiles(form, images);
+  const response = await Api.post("/products", form, { headers: { "Content-Type": "multipart/form-data" } });
+  return { message: "Producto creado correctamente", producto: toProduct(unwrap(response)) };
 };
 
 export const updateProduct = async (id, updatedData) => {
-  try {
-    const {
-      name,
-      description,
-      price,
-      precioFabricacion,
-      tallas,
-      path,
-      hoverPath,
-      estado
-    } = updatedData;
-
-    const formData = new FormData();
-    formData.append("nombre", name);
-    formData.append("descripcion", description);
-    formData.append("estado", estado);
-    formData.append("precioVenta", price.toString());
-    formData.append("precioFabricacion", precioFabricacion.toString());
-    if (updatedData.categoria) formData.append("categoria", updatedData.categoria);
-    formData.append("tallas", JSON.stringify(tallas));
-
-    const images = [];
-
-    if (path) {
-      images.push( path );
-    }
-
-    if (hoverPath) {
-      images.push(hoverPath);
-    }
-
-    const imagenesAntiguas = images.filter((img) => typeof img === "string");
-    const imagenesNuevas = images.filter((img) => img instanceof File);
-
-    console.log("updatedData");
-    console.log(updatedData);
-    console.log(imagenesNuevas);
-    
-
-    formData.append("imagenesAntiguas", JSON.stringify(imagenesAntiguas));
-
-    imagenesNuevas.forEach((image) => {
-      formData.append("images", image);
-    });
-
-    console.log("tallas");
-    console.log(formData);
-
-    const token = localStorage.getItem('token')
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/products/${id}`, {
-      method: "PUT",
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      body: formData,
-    });
-
-    if (!response.ok) {
-      const responseText = await response.text();
-      toast.error(responseText || "Error al actualizar el producto");
-      throw new Error(responseText || "Error al actualizar el producto");
-    }
-    const responseData = await response.json();
-
-  
-    return responseData;
-  } catch (error) {
-    console.error("Error al actualizar el producto:", error);
-    throw error;
-  }
+  const { name, description, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
+  const images = [path, hoverPath].filter(Boolean);
+  const form = new FormData();
+  form.append("name", name);
+  form.append("description", description);
+  form.append("price", String(price));
+  form.append("manufacturingCost", String(precioFabricacion ?? 0));
+  if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
+  form.append("sizes", sizesPayload(tallas));
+  form.append("keepImages", JSON.stringify(images.filter((img) => typeof img === "string")));
+  appendFiles(form, images);
+  const response = await Api.put(`/products/${id}`, form, { headers: { "Content-Type": "multipart/form-data" } });
+  return toProduct(unwrap(response));
 };
 
+/** En la API "eliminar" archiva el producto (los pedidos viejos siguen mostrándolo). */
 export const deleteProduct = async (id) => {
-  try {
-    const response = await Api.delete(`/products/${id}`);
-    console.log(response);
-
-    return response.data;
-  } catch (error) {
-    toast.error("Error " + error.response?.data?.error, {
-      position: "top-right",
-      autoClose: 3500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      theme: "dark",
-    });
-  }
+  await Api.delete(`/products/${id}`);
+  return { message: "Producto archivado" };
 };
 
 export const getInventorySummary = async () => {
-  try {
-    const response = await Api.get("/products/resumenInventario");
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
+  const s = unwrap(await Api.get("/products/inventory-summary"));
+  return { totalProductos: s.total, disponibles: s.available, agotados: s.soldOut };
 };

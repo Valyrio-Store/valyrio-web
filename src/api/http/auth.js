@@ -1,92 +1,32 @@
-import { Api } from "./base-api";
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
+import { Api, unwrap } from "./base-api";
 
-export const login = async (correo, contrasena) => {
-  try {
-    const response = await Api.post("/auth/login", {
-      correo,
-      contrasena,
-    });
+/** La UI usa `rol` y `carritoId`; la API devuelve `roleId` y `cartId`. */
+const toSession = ({ token, userId, roleId, cartId }) => ({ token, userId, rol: roleId, carritoId: cartId });
 
-    console.log("Login exitoso:", response.data);
-    // toast.info("Inicio de sesión exitoso", {
-    //   position: "top-right",
-    //   autoClose: 3500,
-    //   hideProgressBar: false,
-    //   closeOnClick: true,
-    //   pauseOnHover: true,
-    //   draggable: true,
-    //   theme: "dark",
-    //   style: { backgroundColor: "black", color: "#fff" }, // Fondo azul, texto blanco
-    // });
+export const login = async (correo, contrasena) =>
+  toSession(unwrap(await Api.post("/auth/login", { email: correo, password: contrasena })));
 
-    return response.data;
-  } catch (error) {
-    toast.error("Error " + error.response?.data?.error, {
-      position: "top-right",
-      autoClose: 3500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      theme: "dark",
-    });
-    console.error("Error en el login:", error.response?.data || error.message);
-    throw error;
-  }
-};
+export const register = async (nombres, apellidos, correo, direccion, contrasena) =>
+  toSession(
+    unwrap(
+      await Api.post("/auth/register", {
+        firstName: nombres,
+        lastName: apellidos,
+        email: correo,
+        address: direccion,
+        password: contrasena,
+      })
+    )
+  );
 
-export const register = async (
-  nombres,
-  apellidos,
-  correo,
-  direccion,
-  contrasena
-) => {
-  try {
-    const response = await Api.post("/auth/register", {
-      nombres,
-      apellidos,
-      correo,
-      direccion,
-      contrasena,
-    });
-
-    return response.data;
-  } catch (error) {
-    throw error;
-  }
-};
-
-const API_URL = import.meta.env.VITE_API_URL;
-
-export const loginWithGoogle = async (credential) => {
-  const response = await fetch(`${API_URL}/auth/google`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ token: credential }),
-  });
-  if (!response.ok) throw new Error("No se pudo iniciar sesión con Google");
-  return response.json();
-};
+/** `credential` es el ID token que entrega Google Identity Services. */
+export const loginWithGoogle = async (credential) =>
+  toSession(unwrap(await Api.post("/auth/google", { token: credential })));
 
 export const forgotPassword = async (correo) => {
-  const response = await fetch(`${API_URL}/auth/forgot-password/`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ correo }),
-  });
-  if (!response.ok) throw new Error("No se pudo enviar el correo");
-  return response.json();
+  await Api.post("/auth/forgot-password", { email: correo });
 };
 
-export const resetPassword = async (token, nuevaContrasena) => {
-  const response = await fetch(`${API_URL}/auth/reset-password/${token}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ newPassword: nuevaContrasena }),
-  });
-  if (!response.ok) throw new Error("No se pudo restablecer la contraseña");
-  return response.json();
+export const resetPassword = async (token, newPassword) => {
+  await Api.post("/auth/reset-password", { token, newPassword });
 };

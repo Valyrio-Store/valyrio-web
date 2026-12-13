@@ -1,11 +1,22 @@
 import { ENCARGO } from "../../lib/custom-order";
+import { USE_MOCK } from "../../../config/app";
 
-export const PAYMENT = [
+const PAYPAL_ENABLED = Boolean(import.meta.env.VITE_PAYPAL_CLIENT_ID);
+
+const MOCK_PAYMENT = [
   { id: "paypal", label: "PayPal", hint: "Serás redirigido para pagar de forma segura." },
   { id: "tarjeta", label: "Tarjeta de crédito o débito", hint: "Visa, Mastercard, AmEx." },
   { id: "transferencia", label: "Transferencia bancaria", hint: "BAC, Banpro o Lafise. Te enviamos los datos por WhatsApp." },
   { id: "contraentrega", label: "Efectivo contra entrega", hint: "Solo Managua. Pagas al recibir." },
 ];
+
+const REAL_PAYMENT = [
+  { id: "whatsapp", label: "Pagar por WhatsApp", hint: "Te escribimos para coordinar transferencia o efectivo. Reservamos tus productos." },
+  ...(PAYPAL_ENABLED ? [{ id: "paypal", label: "PayPal o tarjeta", hint: "Pago seguro en línea; el pedido se confirma al instante." }] : []),
+];
+
+export const PAYMENT = USE_MOCK ? MOCK_PAYMENT : REAL_PAYMENT;
+export const DEFAULT_PAYMENT = PAYMENT[0].id;
 
 export const PLANES = [
   { id: "anticipo", label: `Anticipo del ${ENCARGO.anticipo * 100}%`, hint: "Pagas la mitad del encargo hoy y el resto cuando lo recibas." },
@@ -24,7 +35,7 @@ export const validate = (v) => {
 
 /** Datos de contacto y entrega tomados del perfil del cliente. */
 export const contactFromProfile = (p) => ({
-  nombre: `${p.persona.nombres} ${p.persona.apellidos}`,
+  nombre: `${p.persona.nombres} ${p.persona.apellidos}`.trim(),
   correo: p.correo,
   telefono: p.telefono ?? "",
   direccion: p.persona.direccion ?? "",

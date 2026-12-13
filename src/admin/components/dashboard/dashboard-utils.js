@@ -28,11 +28,11 @@ export function pendingTasks({ encargos, orders, products }) {
   const t = [];
   const atrasados = encargos.filter((o) => o.etapa !== "entregado" && o.entregaHasta && dayjs(o.entregaHasta).isBefore(dayjs(), "day"));
   const listos = encargos.filter((o) => o.etapa === "listo");
-  const pendientes = (orders ?? []).filter((o) => o.estado === "Pendiente" || o.estado === "PENDING");
+  const pendientes = (orders ?? []).filter((o) => o.estado === "pending_payment");
   if (atrasados.length) t.push({ to: "/admin/custom-orders", tone: "bad", text: plural(atrasados.length, "encargo atrasado", "encargos atrasados"), meta: "Pasó la fecha prometida" });
   if (listos.length)
     t.push({ to: "/admin/custom-orders", tone: "info", text: plural(listos.length, "encargo listo para entregar", "encargos listos para entregar"), meta: `Saldo ${money(listos.reduce((s, o) => s + Number(o.saldo || 0), 0))}` });
-  if (pendientes.length) t.push({ to: "/admin/orders?status=Pendiente", tone: "warn", text: plural(pendientes.length, "orden con pago pendiente", "órdenes con pago pendiente"), meta: "Revisar pago" });
+  if (pendientes.length) t.push({ to: "/admin/orders?status=pending_payment", tone: "warn", text: plural(pendientes.length, "orden con pago pendiente", "órdenes con pago pendiente"), meta: "Revisar pago" });
   products
     .map((p) => ({ p, s: stockState(p), n: totalStock(p) }))
     .filter((x) => x.s.id === "agotado" || x.s.id === "bajo")

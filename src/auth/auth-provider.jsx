@@ -1,4 +1,4 @@
-import React, { useReducer } from "react";
+import { useReducer } from "react";
 import { AuthContext } from "./auth-context";
 import { authReducer } from "./auth-reducer";
 import { AUTH_ENABLED } from "../config/app";

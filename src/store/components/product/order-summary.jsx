@@ -4,9 +4,10 @@ import { Price } from "../ui/price";
 import styles from "./order-summary.module.css";
 
 import { totalsFor } from "../../lib/cart";
+import { USE_MOCK } from "../../../config/app";
 import { personalizacionLabel } from "../../lib/custom-order";
 
-const PAYMENTS = ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"];
+const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(import.meta.env.VITE_PAYPAL_CLIENT_ID ? ["PayPal"] : [])];
 
 export function OrderSummary({ items, total, children, showItems = false, title = "Resumen del pedido", split }) {
   const { extras } = useCart();
@@ -35,7 +36,7 @@ export function OrderSummary({ items, total, children, showItems = false, title 
 
       <dl className={styles.rows}>
         <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
-        <div><dt>Envío</dt><dd>{shipping === 0 ? <span className={styles.free}>Gratis</span> : <Price value={shipping} />}</dd></div>
+        <div><dt>Envío</dt><dd>{shipping === 0 ? <span className={styles.free}>{USE_MOCK ? "Gratis" : "A coordinar"}</span> : <Price value={shipping} />}</dd></div>
         {extras.gift && (
           <div><dt>Empaque de regalo</dt><dd className={styles.free}>Gratis</dd></div>
         )}

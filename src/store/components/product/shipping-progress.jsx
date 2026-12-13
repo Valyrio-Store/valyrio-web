@@ -1,8 +1,9 @@
-import { BRAND } from "../../../config/app";
+import { BRAND, USE_MOCK } from "../../../config/app";
 import { formatPrice } from "../../lib/format";
 import styles from "./shipping-progress.module.css";
 
 export function ShippingProgress({ total }) {
+  if (!USE_MOCK) return null;
   const goal = BRAND.freeShippingFrom;
   const pct = Math.min(100, (total / goal) * 100);
   const missing = goal - total;

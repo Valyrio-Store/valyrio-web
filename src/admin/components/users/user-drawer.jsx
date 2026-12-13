@@ -7,7 +7,7 @@ import { amountOf, fromNow } from "../../lib/format";
 import { isPaid } from "../../lib/orders";
 import UserOrdersList from "./user-orders-list";
 import UserStatus from "./user-status";
-import { avatarSrc, fullName, isActive, isAdmin, waLink } from "./user-utils";
+import { avatarSrc, fullName, isActive, roleLabel, waLink } from "./user-utils";
 
 const labelStyle = { fontSize: "0.75rem" };
 
@@ -32,7 +32,7 @@ export default function UserDrawer({ user, orders, onClose, onToggle }) {
                 <div style={{ fontSize: "1.0625rem", fontWeight: 600 }}>{fullName(user)}</div>
                 <div className="muted">{user.correo}</div>
                 <div className="adm-row" style={{ gap: "0.75rem", marginBlockStart: 2 }}>
-                  <span className="muted">{isAdmin(user) ? "Administrador" : "Cliente"}</span>
+                  <span className="muted">{roleLabel(user)}</span>
                   <UserStatus user={user} />
                 </div>
               </div>

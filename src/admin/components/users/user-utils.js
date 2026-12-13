@@ -9,6 +9,8 @@ export const avatarSrc = (u) =>
       : `${import.meta.env.VITE_API_URL}/user/file/${u.imagenPerfil}`
     : undefined;
 export const isAdmin = (u) => /admin/i.test(u.rol);
+export const isCourier = (u) => /courier/i.test(u.rol);
+export const roleLabel = (u) => (isAdmin(u) ? "Administrador" : isCourier(u) ? "Motorizado" : "Cliente");
 export const isActive = (u) => u.estado === "Activo";
 export const waLink = (tel) => `https://wa.me/${String(tel).replace(/\D/g, "").replace(/^(?!505)/, "505")}`;
 
@@ -21,10 +23,10 @@ export function spentByCustomer(orders) {
 
 export function userKpis(users, gasto) {
   const list = users ?? [];
-  const clientes = list.filter((u) => !isAdmin(u));
+  const clientes = list.filter((u) => !isAdmin(u) && !isCourier(u));
   return {
     clientes: clientes.length,
-    conCompra: clientes.filter((u) => gasto.get(fullName(u)) > 0).length,
+    conCompra: clientes.filter((u) => (u.montoTotalOrdenes ?? gasto.get(fullName(u))) > 0).length,
     activos: list.filter(isActive).length,
     semana: list.filter((u) => u.ultimoAcceso && Date.now() - new Date(u.ultimoAcceso) < 7 * 864e5).length,
   };

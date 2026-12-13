@@ -175,14 +175,15 @@
   justify-content: space-between;
   gap: var(--space-2);
   margin: 0;
-  padding: var(--space-2) 0 0;
+  padding: 60px 0 0;
   list-style: none;
 }
+/* La línea y el carril del motorizado van de centro a centro de las pelotitas */
 .trackRail {
   position: absolute;
-  top: calc(var(--space-2) + 15px);
-  left: 15px;
-  right: 15px;
+  top: calc(60px + 15px);
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
   height: 3px;
   border-radius: 999px;
   background: var(--c-line);
@@ -195,8 +196,8 @@
   border-radius: inherit;
   background: linear-gradient(90deg, var(--c-accent-deep), var(--c-accent), var(--c-accent-2));
   background-size: 200% 100%;
-  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-  animation: trackShine 3.2s linear infinite;
+  transition: width 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+  animation: fillIn 1.4s cubic-bezier(0.45, 0, 0.2, 1) both, trackShine 3.2s linear infinite;
 }
 .trackStep {
   position: relative;
@@ -268,23 +269,65 @@
   opacity: 0;
   animation: pulseRing 2.2s ease-out infinite;
 }
-/* Puntito que gira alrededor del paso actual */
-.orbit {
+/* Motorizado: recorre la línea de pelotita en pelotita */
+.riderLane {
   position: absolute;
-  inset: -9px;
-  border-radius: 50%;
-  animation: spinOrbit 2.4s linear infinite;
+  top: 0;
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  height: 60px;
+  pointer-events: none;
 }
-.orbitDot {
+.rider {
   position: absolute;
-  top: -3px;
-  left: 50%;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
+  bottom: 4px;
+  left: var(--progress);
+  width: 76px;
+  margin-left: -38px;
+  transition: left 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+  animation: ride 1.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.riderSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rBox { fill: var(--c-ink); stroke: var(--c-accent); stroke-width: 1.4; }
+.rBoxStripe { fill: var(--c-accent); }
+.rBody { fill: var(--c-ink); }
+.rFork { fill: none; stroke: var(--c-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rLimb { fill: none; stroke: var(--c-accent-deep); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.rShirt { fill: var(--c-accent); }
+.rHelmet { fill: var(--c-accent-2); stroke: var(--c-accent-deep); stroke-width: 1.4; }
+.rVisor { fill: var(--c-ink); }
+.rLight { fill: var(--c-accent-2); stroke: var(--c-accent-deep); stroke-width: 1; filter: drop-shadow(0 0 3px var(--c-accent)); }
+.rTire { fill: var(--c-white); stroke: var(--c-ink); stroke-width: 3.4; }
+.rHub { fill: var(--c-accent); }
+.rSpoke { stroke: var(--c-ink); stroke-width: 1.4; stroke-linecap: round; }
+.wheel { animation: wheelSpin 0.55s linear infinite; }
+.wheel.still { animation: none; }
+.bob { animation: bob 0.5s ease-in-out infinite alternate; }
+.speed line { stroke: var(--c-accent-deep); stroke-width: 1.8; stroke-linecap: round; opacity: 0; animation: speedLine 0.7s linear infinite; }
+.speed line:nth-child(2) { animation-delay: 0.23s; }
+.speed line:nth-child(3) { animation-delay: 0.46s; }
+.riderArrived .speed { display: none; }
+.delivered {
+  position: absolute;
+  top: -10px;
+  left: 88%;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
   border-radius: 50%;
-  background: var(--c-accent-deep);
-  box-shadow: 0 0 8px var(--c-accent);
+  background: var(--c-ink);
+  border: 1.5px solid var(--c-accent);
+  color: var(--c-accent-2);
+  font-size: 12px;
+  font-weight: 700;
+  animation: pop 0.6s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 .trackLabel {
   line-height: 1.3;
@@ -308,19 +351,46 @@
   0% { transform: scale(0.8); opacity: 0.7; }
   100% { transform: scale(1.5); opacity: 0; }
 }
-@keyframes spinOrbit {
+@keyframes fillIn {
+  from { width: 0; }
+}
+@keyframes ride {
+  from { left: 0%; }
+}
+@keyframes wheelSpin {
   to { transform: rotate(360deg); }
+}
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.6px); }
+}
+@keyframes speedLine {
+  0% { opacity: 0; transform: translateX(6px); }
+  30% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(-8px); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.2) translateY(6px); }
+  to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .trackFill,
   .trackStep,
   .node svg,
   .pulse,
-  .orbit {
+  .rider,
+  .wheel,
+  .bob,
+  .speed line,
+  .delivered {
     animation: none;
   }
-  .trackFill {
+  .trackFill,
+  .rider {
     transition: none;
+  }
+  .speed {
+    display: none;
   }
 }
 

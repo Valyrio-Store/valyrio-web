@@ -38,7 +38,7 @@ export default function EmailsPage() {
           {selected === "__brand" ? (
             <BrandingEditor branding={branding} onChanged={setBranding} />
           ) : (
-            current && <EmailEditor key={current.key} template={current} onChanged={replace} />
+            current && <EmailEditor key={current.key} template={current} branding={branding} onChanged={replace} onBrandingChanged={setBranding} />
           )}
         </div>
       )}

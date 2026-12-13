@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
-import { previewEmailTemplate, resetEmailTemplate, sendTestEmail, updateEmailTemplate } from "../../../api/emails";
+import { previewEmailTemplate, resetEmailTemplate, sendTestEmail, updateEmailBranding, updateEmailTemplate, uploadEmailLogo } from "../../../api/emails";
+import { makeEditable } from "./inline-editing";
 import { Panel } from "../ui";
 
 const FIELDS = [
@@ -16,7 +17,7 @@ const FIELDS = [
 const toDraft = (template) => Object.fromEntries(FIELDS.map((f) => [f.id, template.copy[f.id]]));
 
 /** Editor de un correo: textos, variables, vista previa en vivo, prueba y restauración. */
-export default function EmailEditor({ template, onChanged }) {
+export default function EmailEditor({ template, branding, onChanged, onBrandingChanged }) {
   const [draft, setDraft] = useState(() => toDraft(template));
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -24,6 +25,10 @@ export default function EmailEditor({ template, onChanged }) {
   const [previewError, setPreviewError] = useState("");
   const focused = useRef("subject");
   const inputs = useRef({});
+  const frame = useRef(null);
+  const logoInput = useRef(null);
+  const [inlineField, setInlineField] = useState(null); // campo que se está escribiendo dentro del correo
+  const [reload, setReload] = useState(0); // fuerza pedir de nuevo la vista previa (cambió el logo o un dato de la tienda)
 
   // Al cambiar de correo (o al guardar) el borrador vuelve a ser lo guardado.
   useEffect(() => {
@@ -35,12 +40,13 @@ export default function EmailEditor({ template, onChanged }) {
 
   // Vista previa en vivo: espera un momento tras escribir y pide el correo armado a la API.
   useEffect(() => {
+    if (inlineField) return undefined; // mientras escribe dentro del correo no se recarga: perdería el cursor
     let cancelled = false;
     const timer = setTimeout(async () => {
       try {
         const result = await previewEmailTemplate(template.key, draft);
         if (cancelled) return;
-        setPreview(result);
+        setPreview({ ...result, raw: { ...draft, tagline: branding.tagline, footerNote: branding.footerNote } });
         setPreviewError("");
       } catch (error) {
         if (!cancelled) setPreviewError(error.details?.[0]?.message || error.message);
@@ -50,11 +56,70 @@ export default function EmailEditor({ template, onChanged }) {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [draft, template.key]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- branding solo se lee para guardarlo junto a la vista; sus cambios ya disparan `reload`
+  }, [draft, template.key, inlineField, reload]);
 
   const set = (id) => (e) => setDraft((d) => ({ ...d, [id]: e.target.value }));
 
+  const saveBrandField = useCallback(
+    async (id, value) => {
+      try {
+        // Igual al valor original → null: sigue la configuración de la tienda.
+        const next = value.trim() === "" || value === branding.defaults[id] ? null : value;
+        onBrandingChanged(await updateEmailBranding({ [id]: next }));
+        toast.success("Guardado para todos los correos");
+      } catch (error) {
+        toast.error(error.details?.[0]?.message || error.message || "No se pudo guardar");
+      } finally {
+        setInlineField(null);
+        setReload((n) => n + 1);
+      }
+    },
+    [branding, onBrandingChanged],
+  );
+
+  const uploadLogo = async (file) => {
+    try {
+      onBrandingChanged(await uploadEmailLogo(file));
+      toast.success("Logo actualizado en todos los correos");
+      setReload((n) => n + 1);
+    } catch (error) {
+      toast.error(error.details?.[0]?.message || error.message || "No se pudo subir el logo");
+    }
+  };
+
+  // Mensajes de la vista editable (clic en un texto o en el logo del correo).
+  useEffect(() => {
+    const onMessage = (e) => {
+      const m = e.data;
+      if (!m || m.source !== "email-editor" || e.source !== frame.current?.contentWindow) return;
+      const isBrand = m.field === "tagline" || m.field === "footerNote";
+      if (m.type === "logo") logoInput.current?.click();
+      else if (m.type === "start") setInlineField(m.field);
+      else if (m.type === "input" && !isBrand) setDraft((d) => ({ ...d, [m.field]: m.value }));
+      else if (m.type === "end") {
+        if (!isBrand) setDraft((d) => ({ ...d, [m.field]: m.value }));
+        setInlineField(null);
+      } else if (m.type === "commit") {
+        if (isBrand) saveBrandField(m.field, m.value);
+        else {
+          setDraft((d) => ({ ...d, [m.field]: m.value }));
+          setInlineField(null);
+        }
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [saveBrandField]);
+
+  // El HTML editable solo cambia cuando llega una vista previa nueva: si cambiara con cada letra el iframe se recargaría y perdería el cursor.
+  const editableHtml = useMemo(() => (preview ? makeEditable(preview.html, preview.raw) : ""), [preview]);
+
   const insertVariable = (name) => {
+    if (inlineField) {
+      frame.current?.contentWindow?.postMessage({ type: "insert", text: `{{${name}}}` }, "*");
+      return;
+    }
     const id = focused.current;
     const el = inputs.current[id];
     const token = `{{${name}}}`;
@@ -125,6 +190,22 @@ export default function EmailEditor({ template, onChanged }) {
 
   const restoreField = useCallback((id) => setDraft((d) => ({ ...d, [id]: template.defaults[id] })), [template]);
 
+  const hiddenFields = FIELDS.filter((f) => ["intro", "message", "closing"].includes(f.id) && draft[f.id].trim() === "");
+  const actions = (
+    <div className="em-actions">
+      <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={busy || dirty.length === 0}>
+        Guardar cambios
+      </button>
+      <button type="button" className="adm-btn" onClick={test} disabled={busy}>
+        Enviarme una prueba
+      </button>
+      <button type="button" className="adm-btn adm-btn--ghost" onClick={restore} disabled={busy || template.customized.length === 0}>
+        Restaurar original
+      </button>
+      {dirty.length > 0 && <span className="em-hint">Tienes cambios sin guardar</span>}
+    </div>
+  );
+
   return (
     <div className="em-editor">
       <Panel
@@ -139,80 +220,93 @@ export default function EmailEditor({ template, onChanged }) {
           )
         }
       >
-        <p className="em-hint" style={{ margin: 0 }}>
+        <p className="em-hint" style={{ margin: "0 0 0.75rem" }}>
           <b>Cuándo se envía:</b> {template.trigger} {!template.enabled && <b>(Ahora está desactivado.)</b>}
         </p>
+        {actions}
       </Panel>
 
-      <Panel title="Textos">
-        <div className="em-form" style={{ padding: 0 }}>
+      <Panel title="Edita el correo directamente" flush>
+        <div className="em-canvas-tools">
+          <p className="em-hint" style={{ margin: 0 }}>
+            <b>Haz clic en cualquier texto del correo para cambiarlo</b>, o en el logo para subir otro. Lo que escribas se ve al instante.
+          </p>
           <div className="em-vars" aria-label="Variables disponibles">
-            <span className="em-hint">Insertar dato automático:</span>
+            <span className="em-hint">Dato automático (clic para insertarlo donde estás escribiendo):</span>
             {template.variables.map((v) => (
-              <button key={v.name} type="button" className="em-var" title={`${v.description}. Ej.: ${v.example}`} onClick={() => insertVariable(v.name)}>
+              <button key={v.name} type="button" className="em-var" title={`${v.description}. Ej.: ${v.example}`} onMouseDown={(e) => e.preventDefault()} onClick={() => insertVariable(v.name)}>
                 {`{{${v.name}}}`}
               </button>
             ))}
           </div>
-
-          {FIELDS.map((f) => (
-            <div key={f.id} className="em-label">
-              <div className="em-label__top">
-                <label htmlFor={`em-${f.id}`}>{f.label}</label>
-                {draft[f.id] !== template.defaults[f.id] && (
-                  <button type="button" className="em-link" onClick={() => restoreField(f.id)}>
-                    Usar texto original
-                  </button>
-                )}
-              </div>
-              {f.rows === 1 ? (
-                <input
-                  id={`em-${f.id}`}
-                  className="adm-input"
-                  ref={(el) => (inputs.current[f.id] = el)}
-                  value={draft[f.id]}
-                  onFocus={() => (focused.current = f.id)}
-                  onChange={set(f.id)}
-                />
-              ) : (
-                <textarea
-                  id={`em-${f.id}`}
-                  className="adm-input"
-                  rows={f.rows}
-                  ref={(el) => (inputs.current[f.id] = el)}
-                  value={draft[f.id]}
-                  onFocus={() => (focused.current = f.id)}
-                  onChange={set(f.id)}
-                />
+          <div className="em-label" style={{ margin: 0 }}>
+            <div className="em-label__top">
+              <label htmlFor="em-subject-inline">Asunto</label>
+              {draft.subject !== template.defaults.subject && (
+                <button type="button" className="em-link" onClick={() => restoreField("subject")}>Usar texto original</button>
               )}
-              <span className="em-hint">{f.hint}</span>
-              {errors[f.id] && <span className="em-error" role="alert">{errors[f.id]}</span>}
             </div>
-          ))}
-
-          <div className="em-actions">
-            <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={busy || dirty.length === 0}>
-              Guardar cambios
-            </button>
-            <button type="button" className="adm-btn" onClick={test} disabled={busy}>
-              Enviarme una prueba
-            </button>
-            <button type="button" className="adm-btn adm-btn--ghost" onClick={restore} disabled={busy || template.customized.length === 0}>
-              Restaurar original
-            </button>
+            <input
+              id="em-subject-inline"
+              className="adm-input"
+              ref={(el) => (inputs.current.subject = el)}
+              value={draft.subject}
+              onFocus={() => (focused.current = "subject")}
+              onChange={set("subject")}
+            />
+            {preview && <span className="em-hint">Se verá: {preview.subject}</span>}
+            {errors.subject && <span className="em-error" role="alert">{errors.subject}</span>}
           </div>
+          {hiddenFields.length > 0 && (
+            <div className="em-vars">
+              <span className="em-hint">Textos vacíos (no se muestran). Agregar:</span>
+              {hiddenFields.map((f) => (
+                <button key={f.id} type="button" className="em-var" onClick={() => setDraft((d) => ({ ...d, [f.id]: "Escribe aquí tu texto" }))}>
+                  + {f.label}
+                </button>
+              ))}
+            </div>
+          )}
+          {Object.entries(errors).filter(([id]) => id !== "subject").map(([id, msg]) => (
+            <span key={id} className="em-error" role="alert">{FIELDS.find((f) => f.id === id)?.label ?? id}: {msg}</span>
+          ))}
+          {previewError && <p className="em-error" role="alert" style={{ margin: 0 }}>{previewError}</p>}
         </div>
+        <div className="em-preview">
+          <input ref={logoInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) uploadLogo(f); }} />
+          {/* allow-scripts sin allow-same-origin: el script solo edita textos y no toca la sesión del panel */}
+          <iframe ref={frame} title={`Vista previa editable: ${template.name}`} srcDoc={editableHtml} sandbox="allow-scripts" />
+        </div>
+        <p className="em-hint" style={{ padding: "0.5rem 0.75rem" }}>
+          Con datos de ejemplo (Ana, VAL-000123…): los de verdad los pone la tienda al enviarlo. El lema y la nota al pie cambian en todos los correos y se guardan al instante.
+        </p>
       </Panel>
 
-      <Panel title="Así se ve" flush>
-        {previewError && <p className="em-error" role="alert" style={{ padding: "0.75rem" }}>{previewError}</p>}
-        {preview && <div className="em-subject"><b>Asunto:</b> {preview.subject}</div>}
-        <div className="em-preview">
-          {/* sandbox vacío: el HTML del correo no ejecuta nada ni navega */}
-          <iframe title={`Vista previa: ${template.name}`} srcDoc={preview?.html ?? ""} sandbox="" />
-        </div>
-        <p className="em-hint" style={{ padding: "0.5rem 0.75rem" }}>Con datos de ejemplo. Los de verdad (nombre, pedido, productos) los pone la tienda al enviarlo.</p>
-      </Panel>
+      <details className="em-details">
+        <summary>Ver todos los campos en formulario</summary>
+        <Panel title="Textos">
+          <div className="em-form" style={{ padding: 0 }}>
+            {FIELDS.filter((f) => f.id !== "subject").map((f) => (
+              <div key={f.id} className="em-label">
+                <div className="em-label__top">
+                  <label htmlFor={`em-${f.id}`}>{f.label}</label>
+                  {draft[f.id] !== template.defaults[f.id] && (
+                    <button type="button" className="em-link" onClick={() => restoreField(f.id)}>
+                      Usar texto original
+                    </button>
+                  )}
+                </div>
+                {f.rows === 1 ? (
+                  <input id={`em-${f.id}`} className="adm-input" ref={(el) => (inputs.current[f.id] = el)} value={draft[f.id]} onFocus={() => (focused.current = f.id)} onChange={set(f.id)} />
+                ) : (
+                  <textarea id={`em-${f.id}`} className="adm-input" rows={f.rows} ref={(el) => (inputs.current[f.id] = el)} value={draft[f.id]} onFocus={() => (focused.current = f.id)} onChange={set(f.id)} />
+                )}
+                <span className="em-hint">{f.hint}</span>
+              </div>
+            ))}
+          </div>
+        </Panel>
+      </details>
     </div>
   );
 }

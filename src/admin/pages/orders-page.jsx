@@ -6,19 +6,14 @@ import { getAllOrders } from "../../api/orders";
 import { OrderStatus, PageHeader, Stat, Stats } from "../components/ui";
 import DataTable from "../components/data-table/data-table";
 import FilterSelect from "../components/filter-select";
-import Segmented from "../components/segmented";
 import InvoiceDialog from "../components/invoice-dialog";
 import { amountOf, fmtDate, money } from "../lib/format";
-import { isPaid, statusOf } from "../lib/orders";
+import { ORDER_STATUS, PAYMENT_METHOD, isPaid, statusOf } from "../lib/orders";
+import OrderManageDialog from "../components/order-manage-dialog";
 import { downloadCsv } from "../lib/export";
 import { CountMoney } from "../components/count-up";
 
-const ESTADOS = [
-  ["all", "Todos"],
-  ["COMPLETED", "Completada"],
-  ["Pendiente", "Pendiente"],
-  ["FAILED", "Fallida"],
-];
+const ESTADOS = [["all", "Todos"], ...Object.entries(ORDER_STATUS).map(([id, s]) => [id, s.label])];
 const PERIODOS = [
   ["all", "Todo"],
   ["7", "Últimos 7 días"],
@@ -31,6 +26,7 @@ export default function OrdersPage() {
   const [params, setParams] = useSearchParams();
   const [orders, setOrders] = useState(null);
   const [factura, setFactura] = useState(null);
+  const [managing, setManaging] = useState(null);
 
   const get = (k, d) => params.get(k) ?? d;
   const set = (k, v, d) => {
@@ -41,15 +37,16 @@ export default function OrdersPage() {
   };
   const q = get("q", "");
   const estado = get("status", "all");
-  const tipo = get("type", "all");
   const periodo = get("period", "all");
   const desde = get("from", "");
   const hasta = get("to", "");
 
-  useEffect(() => {
+  const load = () =>
     getAllOrders()
       .then((r) => setOrders(r.data ?? []))
       .catch(() => setOrders([]));
+  useEffect(() => {
+    load();
   }, []);
 
   const rows = useMemo(() => {
@@ -66,11 +63,10 @@ export default function OrdersPage() {
       (o) =>
         (!needle || norm(`${o.codigo} ${o.cliente} ${o.productos}`).includes(needle)) &&
         (estado === "all" || o.estado === estado) &&
-        (tipo === "all" || (o.tipo ?? "tienda") === tipo) &&
         (!range[0] || !dayjs(o.fecha).isBefore(range[0])) &&
         (!range[1] || !dayjs(o.fecha).isAfter(range[1]))
     );
-  }, [orders, q, estado, tipo, periodo, desde, hasta]);
+  }, [orders, q, estado, periodo, desde, hasta]);
 
   const resumen = useMemo(() => {
     const pagadas = rows.filter(isPaid);
@@ -78,21 +74,21 @@ export default function OrdersPage() {
       total: rows.length,
       pagadas: pagadas.length,
       pendientes: rows.filter((o) => statusOf(o.estado).tone === "warn").length,
-      fallidas: rows.filter((o) => o.estado === "FAILED").length,
+      fallidas: rows.filter((o) => o.estado === "cancelled").length,
       ingresos: pagadas.reduce((s, o) => s + amountOf(o), 0),
     };
   }, [rows]);
 
   const exportar = () =>
     downloadCsv(`ordenes-${dayjs().format("YYYY-MM-DD")}.csv`, [
-      ["Orden", "Fecha", "Cliente", "Productos", "Unidades", "Tipo", "Estado", "Monto (C$)"],
+      ["Orden", "Fecha", "Cliente", "Productos", "Unidades", "Pago", "Estado", "Monto (C$)"],
       ...rows.map((o) => [
         o.codigo,
         fmtDate(o.fecha, "DD/MM/YYYY HH:mm"),
         o.cliente,
         o.productos,
         o.cantidad,
-        o.tipo === "encargo" ? "Encargo" : "Tienda",
+        PAYMENT_METHOD[o.metodoPago] ?? "",
         statusOf(o.estado).label,
         amountOf(o).toFixed(2),
       ]),
@@ -107,7 +103,7 @@ export default function OrdersPage() {
       cell: (o) => (
         <>
           <div className="mono adm-cell-main">{o.codigo}</div>
-          <div className="adm-cell-sub">{o.tipo === "encargo" ? "Encargo" : "Tienda"}</div>
+          <div className="adm-cell-sub">{PAYMENT_METHOD[o.metodoPago] ?? ""}</div>
         </>
       ),
     },
@@ -116,7 +112,18 @@ export default function OrdersPage() {
     { id: "productos", header: "Productos", cell: (o) => <span className="adm-clamp" title={o.productos}>{o.productos}</span> },
     { id: "cantidad", header: "Unid.", align: "end", sort: (o) => o.cantidad, cell: (o) => o.cantidad },
     { id: "estado", header: "Estado", sort: (o) => statusOf(o.estado).label, cell: (o) => <span className="adm-nowrap"><OrderStatus estado={o.estado} /></span> },
+    { id: "motorizado", header: "Motorizado", sort: (o) => o.motorizado?.name ?? "", cell: (o) => (o.motorizado ? <span className="adm-nowrap">{o.motorizado.name}</span> : <span className="faint">—</span>) },
     { id: "monto", header: "Monto", align: "end", sort: amountOf, cell: (o) => money(amountOf(o)) },
+    {
+      id: "gestionar",
+      header: "Pedido",
+      align: "end",
+      cell: (o) => (
+        <button type="button" className="adm-btn adm-btn--sm adm-btn--primary" onClick={() => setManaging(o.id)} aria-label={`Gestionar la orden ${o.codigo}`}>
+          Gestionar
+        </button>
+      ),
+    },
     {
       id: "factura",
       header: "Factura",
@@ -127,14 +134,14 @@ export default function OrdersPage() {
             Ver factura
           </button>
         ) : (
-          <span className="faint" title={o.estado === "FAILED" ? "El pago falló: no se emitió factura" : "Se emite cuando se completa el pago"}>
+          <span className="faint" title={o.estado === "cancelled" ? "Pedido cancelado: no se emitió factura" : "Se emite al confirmar el pago"}>
             —
           </span>
         ),
     },
   ];
 
-  const hayFiltros = q || estado !== "all" || tipo !== "all" || periodo !== "all";
+  const hayFiltros = q || estado !== "all" || periodo !== "all";
 
   return (
     <>
@@ -149,11 +156,11 @@ export default function OrdersPage() {
       />
 
       <Stats label="Resumen de órdenes">
-        <Stat label="Ingresos" loading={!orders} value={<CountMoney value={resumen.ingresos} />} hint="Órdenes completadas" />
+        <Stat label="Ingresos" loading={!orders} value={<CountMoney value={resumen.ingresos} />} hint="Órdenes pagadas" />
         <Stat label="Órdenes" loading={!orders} value={resumen.total} hint={hayFiltros ? "Con los filtros actuales" : "En total"} />
-        <Stat label="Completadas" loading={!orders} value={resumen.pagadas} />
+        <Stat label="Pagadas" loading={!orders} value={resumen.pagadas} />
         <Stat label="Pendientes" loading={!orders} value={resumen.pendientes} />
-        <Stat label="Fallidas" loading={!orders} value={resumen.fallidas} />
+        <Stat label="Canceladas" loading={!orders} value={resumen.fallidas} />
       </Stats>
 
       <DataTable
@@ -185,16 +192,6 @@ export default function OrdersPage() {
                 </label>
               </>
             )}
-            <Segmented
-              label="Tipo de pedido"
-              value={tipo}
-              onChange={(v) => set("type", v, "all")}
-              options={[
-                ["all", "Todas"],
-                ["tienda", "Tienda"],
-                ["encargo", "Encargo"],
-              ]}
-            />
           </>
         }
         toolbarEnd={
@@ -206,6 +203,7 @@ export default function OrdersPage() {
         }
       />
 
+      <OrderManageDialog orderId={managing} open={Boolean(managing)} onClose={() => setManaging(null)} onChanged={load} />
       <InvoiceDialog open={Boolean(factura)} facturaId={factura} onClose={() => setFactura(null)} />
     </>
   );

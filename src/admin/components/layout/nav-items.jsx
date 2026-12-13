@@ -5,6 +5,8 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 
+import { USE_MOCK } from "../../../config/app";
+
 /** Menú lateral del panel. `badge` apunta a un contador de useNavBadges. */
 export const NAV = [
   { group: null, items: [{ to: "/admin", label: "Resumen", icon: <SpaceDashboardOutlinedIcon />, end: true }] },
@@ -12,7 +14,8 @@ export const NAV = [
     group: "Ventas",
     items: [
       { to: "/admin/orders", label: "Órdenes", icon: <ReceiptLongOutlinedIcon /> },
-      { to: "/admin/custom-orders", label: "Encargos", icon: <CheckroomOutlinedIcon />, badge: "encargos" },
+      // Los encargos de camisetas aún no existen en la API real.
+      ...(USE_MOCK ? [{ to: "/admin/custom-orders", label: "Encargos", icon: <CheckroomOutlinedIcon />, badge: "encargos" }] : []),
     ],
   },
   { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },

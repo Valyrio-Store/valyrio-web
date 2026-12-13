@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { register } from "../../../api/auth";
+import { USE_MOCK } from "../../../config/app";
 import { useDocumentTitle } from "../../hooks/use-document-title";
 import { Button } from "../../components/ui/button";
 import { Field } from "../../components/ui/field";
@@ -27,6 +28,7 @@ export default function RegisterPage() {
     if (!values.nombres.trim()) errs.nombres = "Requerido.";
     if (!values.apellidos.trim()) errs.apellidos = "Requerido.";
     if (!/^\S+@\S+\.\S+$/.test(values.correo)) errs.correo = "Escribe un correo válido.";
+    if (!USE_MOCK && values.direccion.trim().length < 5) errs.direccion = "Escribe tu dirección de entrega.";
     if (values.contrasena.length < 8) errs.contrasena = "Mínimo 8 caracteres.";
     setErrors(errs);
     if (Object.keys(errs).length) return;
@@ -35,8 +37,8 @@ export default function RegisterPage() {
       await register(values.nombres, values.apellidos, values.correo, values.direccion, values.contrasena);
       toast.success("Cuenta creada. Ya puedes iniciar sesión.");
       navigate("/login");
-    } catch {
-      toast.error("No se pudo crear la cuenta.");
+    } catch (error) {
+      toast.error(error.message || "No se pudo crear la cuenta.");
     } finally {
       setLoading(false);
     }
@@ -54,7 +56,7 @@ export default function RegisterPage() {
           <Field label="Apellidos" autoComplete="family-name" value={values.apellidos} onChange={set("apellidos")} error={errors.apellidos} />
         </div>
         <Field label="Correo electrónico" type="email" autoComplete="email" value={values.correo} onChange={set("correo")} error={errors.correo} />
-        <Field label="Dirección (opcional)" autoComplete="street-address" value={values.direccion} onChange={set("direccion")} />
+        <Field label={USE_MOCK ? "Dirección (opcional)" : "Dirección de entrega"} autoComplete="street-address" value={values.direccion} error={errors.direccion} onChange={set("direccion")} />
         <PasswordField label="Contraseña" autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} error={errors.contrasena} hint="Mínimo 8 caracteres." />
         <Button type="submit" variant="gold" size="lg" full className={styles.submit} loading={loading}>Crear cuenta</Button>
       </form>

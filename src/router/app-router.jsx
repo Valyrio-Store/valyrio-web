@@ -18,6 +18,7 @@ const ProductPage = lazy(() => import("../store/pages/product-page"));
 const CartPage = lazy(() => import("../store/pages/cart-page"));
 const CheckoutPage = lazy(() => import("../store/pages/checkout-page"));
 const AccountPage = lazy(() => import("../store/pages/account-page"));
+const CourierPage = lazy(() => import("../courier/courier-page"));
 const AboutPage = lazy(() => import("../store/pages/about-page"));
 const NotFoundPage = lazy(() => import("../store/pages/not-found-page"));
 
@@ -51,6 +52,7 @@ export default function AppRouter() {
           <Route path="cart" element={<CartPage />} />
           <Route path="checkout" element={<CheckoutPage />} />
           <Route path="account" element={<PrivateRoute><AccountPage /></PrivateRoute>} />
+          <Route path="courier" element={<PrivateRoute requiredRole={3}><CourierPage /></PrivateRoute>} />
           <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -43,5 +43,5 @@ export function useUsers() {
     }
   };
 
-  return { users, orders, gasto, kpi, selected, setSelected, toggling, setToggling, busy, confirmToggle };
+  return { reload: load, users, orders, gasto, kpi, selected, setSelected, toggling, setToggling, busy, confirmToggle };
 }

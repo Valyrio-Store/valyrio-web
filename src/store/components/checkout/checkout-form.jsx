@@ -5,10 +5,12 @@ import { formatPrice } from "../../lib/format";
 import { deliveryWindow, formatWindow } from "../../lib/custom-order";
 import { RadioCards } from "./radio-cards";
 import { PAYMENT, PLANES } from "./checkout-rules";
+import { PaypalButtons } from "./paypal-buttons";
+import { USE_MOCK } from "../../../config/app";
 import styles from "./checkout.module.css";
 
 /** Formulario en tres pasos: contacto, entrega y pago. */
-export function CheckoutForm({ values, errors, set, onSubmit, submitting, hasEncargo, payToday }) {
+export function CheckoutForm({ values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
   return (
     <form onSubmit={onSubmit} noValidate className={styles.form} aria-describedby="checkout-note">
       <fieldset>
@@ -42,10 +44,21 @@ export function CheckoutForm({ values, errors, set, onSubmit, submitting, hasEnc
         <RadioCards name="pago" options={PAYMENT} value={values.pago} onChange={set("pago")} />
       </fieldset>
 
-      <Button type="submit" size="lg" full loading={submitting}>
-        <Icon name="lock" size={18} /> Pagar {formatPrice(payToday)}
-      </Button>
-      <p id="checkout-note" className={styles.note}>Modo demostración: no se realizará ningún cobro real.</p>
+      {!USE_MOCK && values.pago === "paypal" ? (
+        <PaypalButtons createOrder={startPaypal} onApprove={approvePaypal} disabled={submitting} />
+      ) : (
+        <Button type="submit" size="lg" full loading={submitting}>
+          <Icon name="lock" size={18} />{" "}
+          {USE_MOCK ? `Pagar ${formatPrice(payToday)}` : "Hacer pedido por WhatsApp"}
+        </Button>
+      )}
+      <p id="checkout-note" className={styles.note}>
+        {USE_MOCK
+          ? "Modo demostración: no se realizará ningún cobro real."
+          : values.pago === "paypal"
+            ? "Pago procesado por PayPal. Tu pedido se confirma al instante."
+            : "No pagas todavía: creamos tu pedido y te abrimos WhatsApp para coordinar el pago."}
+      </p>
     </form>
   );
 }

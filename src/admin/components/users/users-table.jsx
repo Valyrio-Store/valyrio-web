@@ -4,12 +4,13 @@ import FilterSelect from "../filter-select";
 import { Avatar } from "../ui";
 import { fromNow, money } from "../../lib/format";
 import UserStatus from "./user-status";
-import { avatarSrc, fullName, isAdmin } from "./user-utils";
+import { avatarSrc, fullName, isAdmin, isCourier, roleLabel } from "./user-utils";
 
 const ROL_OPTIONS = [
   ["todos", "Todos"],
   ["cliente", "Clientes"],
   ["admin", "Administradores"],
+  ["courier", "Motorizados"],
 ];
 const ESTADO_OPTIONS = [
   ["todos", "Todos"],
@@ -23,10 +24,10 @@ export default function UsersTable({ users, gasto, onSelect }) {
   const [estado, setEstado] = useState("Activo");
 
   const rows = useMemo(
-    () => (users ?? []).filter((u) => (rol === "todos" || (rol === "admin" ? isAdmin(u) : !isAdmin(u))) && (estado === "todos" || u.estado === estado)),
+    () => (users ?? []).filter((u) => (rol === "todos" || (rol === "admin" ? isAdmin(u) : rol === "courier" ? isCourier(u) : !isAdmin(u) && !isCourier(u))) && (estado === "todos" || u.estado === estado)),
     [users, rol, estado]
   );
-  const spent = (u) => gasto.get(fullName(u)) ?? 0;
+  const spent = (u) => u.montoTotalOrdenes ?? gasto.get(fullName(u)) ?? 0;
 
   const columns = [
     {
@@ -45,7 +46,7 @@ export default function UsersTable({ users, gasto, onSelect }) {
       ),
     },
     { id: "telefono", header: "Teléfono", cell: (u) => <span className="num">{u.telefono || "—"}</span> },
-    { id: "rol", header: "Rol", sort: (u) => (isAdmin(u) ? "Admin" : "Cliente"), cell: (u) => (isAdmin(u) ? "Administrador" : "Cliente") },
+    { id: "rol", header: "Rol", sort: roleLabel, cell: roleLabel },
     { id: "ordenes", header: "Órdenes", align: "end", sort: (u) => u.cantidadOrdenes ?? 0, cell: (u) => u.cantidadOrdenes ?? 0 },
     { id: "total", header: "Total comprado", align: "end", sort: spent, cell: (u) => money(spent(u)) },
     {

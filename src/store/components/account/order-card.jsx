@@ -9,17 +9,16 @@ import styles from "./account.module.css";
 /** Un pedido: fecha y total, estado con su nota, seguimiento, productos y acción. */
 export function OrderCard({ order: o, busy, onBuyAgain }) {
   const stage = orderStage(o);
-  const steps = stage.steps ?? STEPS;
+  const steps = STEPS;
   const units = o.ordenItem.reduce((s, i) => s + i.cantidad, 0);
   return (
     <li className={styles.order}>
       <div className={styles.orderHead}>
         <p className={styles.meta}>
           <span>{formatDate(o.createdAt)}</span>
-          <span>Pedido {o.orderId.slice(0, 8)}</span>
+          <span>Pedido {o.orderId}</span>
           <span>{units} {units === 1 ? "artículo" : "artículos"}</span>
-          {o.tipo === "encargo" && <span>Por encargo</span>}
-        </p>
+                  </p>
         <Price value={o.total} className={styles.total} />
       </div>
 
@@ -38,11 +37,15 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
             {busy ? "Agregando…" : "Volver a comprar"}
           </button>
         ) : (
-          <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero saber de mi pedido ${o.orderId.slice(0, 8)}`)} target="_blank" rel="noreferrer noopener">
+          <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero saber de mi pedido ${o.orderId}`)} target="_blank" rel="noreferrer noopener">
             Preguntar por WhatsApp
           </a>
         )}
-        {o.factura && <span className={styles.muted}>Factura F-{1000 + o.factura.factura_pk}</span>}
+        {o.status === "pending_payment" && o.paymentMethod === "whatsapp" && (
+          <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero pagar mi pedido ${o.orderId}`)} target="_blank" rel="noreferrer noopener">
+            Pagar por WhatsApp
+          </a>
+        )}
       </div>
     </li>
   );

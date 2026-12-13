@@ -1,30 +1,51 @@
-import { Api } from "./base-api";
+import { Api, unwrap } from "./base-api";
 
-export const getUsers = async () => {
-  try {
-    const response = await Api.get(`/user/AllUsers`);
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
+const ROLE = { 1: "Admin", 2: "User", 3: "Courier" };
 
-    throw error;
+/** Usuario de la API → forma que consume el admin (`nombres`, `rol`, `estado`, compras…). */
+const toUser = (u) => ({
+  usuario_fk: u.id,
+  nombres: u.firstName ?? "",
+  apellidos: u.lastName ?? "",
+  direccion: u.address ?? "",
+  imagenPerfil: u.avatarUrl ?? null,
+  correo: u.email,
+  telefono: u.phone ?? "",
+  rol: ROLE[u.roleId] ?? u.role,
+  roleId: u.roleId,
+  estado: u.status === "active" ? "Activo" : "Inactivo",
+  ultimoAcceso: u.lastLoginAt,
+  cantidadOrdenes: u.orderCount ?? 0,
+  montoTotalOrdenes: Number(u.totalSpentNio ?? 0),
+});
+
+export const getUsers = async (filters = {}) => {
+  const users = [];
+  for (let page = 1; page <= 50; page++) {
+    const { data } = await Api.get("/users", { params: { ...filters, page, limit: 100 } });
+    users.push(...data.data);
+    if (users.length >= data.meta.total || data.data.length === 0) break;
   }
+  return { usuarios: users.map(toUser) };
 };
 
 export const updateUserStatus = async (estado, userId) => {
-  try {
-    const response = await Api.put("user/State", {
-      estado: estado,
-      usuario_pk: userId,
-    });
-    return response.data;
-  } catch (error) {
-    if (error.response) {
-      console.error("Error:", error.response);
-    }
-
-    throw error;
-  }
+  await Api.patch(`/users/${userId}/status`, { status: estado === "Activo" ? "active" : "inactive" });
+  return { message: "Estado actualizado correctamente" };
 };
+
+/** Alta de administradores y motorizados (solo admin). `role`: "admin" | "courier". */
+export const createUser = async ({ nombres, apellidos, correo, direccion, telefono, contrasena, role }) =>
+  toUser(
+    unwrap(
+      await Api.post("/users", {
+        firstName: nombres,
+        lastName: apellidos,
+        email: correo,
+        address: direccion || undefined,
+        phone: telefono || undefined,
+        password: contrasena,
+        role,
+      })
+    )
+  );

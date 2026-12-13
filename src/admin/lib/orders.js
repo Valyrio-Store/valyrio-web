@@ -1,11 +1,16 @@
 export const ORDER_STATUS = {
-  COMPLETED: { label: "Completada", tone: "ok" },
-  Pendiente: { label: "Pendiente", tone: "warn" },
-  PENDING: { label: "Pendiente", tone: "warn" },
-  FAILED: { label: "Fallida", tone: "bad" },
+  pending_payment: { label: "Pago pendiente", tone: "warn" },
+  confirmed: { label: "Confirmado", tone: "ok" },
+  preparing: { label: "Preparando", tone: "ok" },
+  out_for_delivery: { label: "En camino", tone: "ok" },
+  delivered: { label: "Entregado", tone: "ok" },
+  cancelled: { label: "Cancelado", tone: "bad" },
 };
+export const ORDER_FLOW = ["pending_payment", "confirmed", "preparing", "out_for_delivery", "delivered"];
+export const PAYMENT_METHOD = { whatsapp: "WhatsApp", paypal: "PayPal" };
 export const statusOf = (estado) => ORDER_STATUS[estado] ?? { label: estado ?? "—", tone: "" };
-export const isPaid = (orden) => orden?.estado === "COMPLETED";
+/** Cuenta como venta todo pedido pagado que no se canceló. */
+export const isPaid = (orden) => ["confirmed", "preparing", "out_for_delivery", "delivered"].includes(orden?.estado);
 
 /** Etapas de un encargo de camisetas, en orden. */
 export const ETAPAS = [

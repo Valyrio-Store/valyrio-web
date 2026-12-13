@@ -1,38 +1,37 @@
-import { formatDate, formatPrice } from "../../lib/format";
-import { formatWindow } from "../../lib/custom-order";
+import { formatDate } from "../../lib/format";
 
-export const STEPS = ["Confirmado", "Preparando", "En camino", "Entregado"];
-export const STEPS_ENCARGO = ["Confirmado", "En producción", "Listo para entregar", "Entregado"];
+export const STEPS = ["Pedido recibido", "Confirmado", "Preparando", "En camino", "Entregado"];
+const LAST = STEPS.length - 1;
 
-/** Encargos de camisetas: la etapa la marca la tienda (confirmado → producción → listo → entregado). */
-function encargoStage(o) {
-  const llega = formatWindow([new Date(o.entregaDesde), new Date(o.entregaHasta)]);
-  const saldo = o.saldo > 0 ? ` Saldo al recibir: ${formatPrice(o.saldo)}.` : "";
-  switch (o.etapa) {
-    case "entregado":
-      return { step: 3, steps: STEPS_ENCARGO, label: "Entregado", tone: "success", note: "Tu encargo ya está contigo. ¡Que la disfrutes!" };
-    case "listo":
-      return { step: 2, steps: STEPS_ENCARGO, label: "Listo para entregar", tone: "accent", note: `Tu camiseta ya llegó. Te escribimos por WhatsApp para coordinar la entrega.${saldo}` };
-    case "produccion":
-      return { step: 1, steps: STEPS_ENCARGO, label: "En producción", tone: "accent", note: `Estamos preparando tu encargo. Llega ${llega}.${saldo}` };
-    default:
-      return { step: 0, steps: STEPS_ENCARGO, label: "Encargo confirmado", tone: "accent", note: `Recibimos tu pago y enviamos el pedido a producción. Llega ${llega}.${saldo}` };
-  }
-}
+const byStatus = {
+  pending_payment: (o) => ({
+    step: 0,
+    label: o.paymentMethod === "whatsapp" ? "Esperando tu pago" : "Pago pendiente",
+    tone: "warn",
+    note:
+      o.paymentMethod === "whatsapp"
+        ? "Coordina el pago con nosotros por WhatsApp. Reservamos tus productos mientras tanto."
+        : "Estamos esperando la confirmación de tu pago.",
+  }),
+  confirmed: () => ({ step: 1, label: "Pedido confirmado", tone: "accent", note: "Recibimos tu pago. En breve empezamos a prepararlo." }),
+  preparing: () => ({ step: 2, label: "Preparando", tone: "accent", note: "Estamos empacando tu pedido con su estuche." }),
+  out_for_delivery: (o) => ({
+    step: 3,
+    label: "En camino",
+    tone: "accent",
+    note: o.courier ? `${o.courier.name} lleva tu pedido. Llega hoy.` : "Tu pedido va en camino.",
+  }),
+  delivered: (o) => {
+    const at = o.timeline?.findLast?.((t) => t.status === "delivered")?.createdAt;
+    return { step: LAST, label: "Entregado", tone: "success", note: at ? `Entregado el ${formatDate(at)}. ¡Que lo disfrutes!` : "Tu pedido ya está contigo. ¡Que lo disfrutes!" };
+  },
+  cancelled: () => ({ step: -1, label: "Cancelado", tone: "danger", note: "El pedido se canceló y no se hizo ningún cargo pendiente." }),
+};
 
-/**
- * La API solo guarda el estado del pago; la etapa del envío se deriva de la fecha
- * (mock) hasta que el backend tenga seguimiento real.
- */
+/** Etapa visible de un pedido según su estado en la API (con la nota que explica qué sigue). */
 export function orderStage(o) {
-  if (o.tipo === "encargo" && o.estado !== "FAILED") return encargoStage(o);
-  if (o.estado === "FAILED") return { step: -1, label: "Cancelado", tone: "danger", note: "El pago no se completó. No se hizo ningún cargo." };
-  if (o.estado === "Pendiente") return { step: 0, label: "Pago en revisión", tone: "warn", note: "Estamos confirmando tu pago. Te avisamos por WhatsApp." };
-  const days = (Date.now() - new Date(o.createdAt).getTime()) / 864e5;
-  if (days < 1.5) return { step: 1, label: "Preparando", tone: "accent", note: "Estamos empacando tu pedido con su estuche." };
-  if (days < 4) return { step: 2, label: "En camino", tone: "accent", note: "Tu pedido va en camino. Llega en las próximas 24 h." };
-  return { step: 3, label: "Entregado", tone: "success", note: `Entregado el ${formatDate(new Date(new Date(o.createdAt).getTime() + 2 * 864e5))}.` };
+  return (byStatus[o.status] ?? byStatus.pending_payment)(o);
 }
 
 /** Un pedido terminado (entregado o cancelado) se puede volver a comprar; si no, se pregunta por él. */
-export const isClosed = (stage) => stage.step === 3 || stage.step === -1;
+export const isClosed = (stage) => stage.step === LAST || stage.step === -1;

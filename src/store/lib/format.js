@@ -79,7 +79,10 @@ export const isNew = (product, days = 21) =>
   Date.now() - new Date(product.fecha_de_publicacion).getTime() < days * 864e5;
 
 export const ORDER_STATUS = {
-  COMPLETED: { label: "Completada", tone: "success" },
-  Pendiente: { label: "Pendiente", tone: "warn" },
-  FAILED: { label: "Fallida", tone: "danger" },
+  pending_payment: { label: "Pago pendiente", tone: "warn" },
+  confirmed: { label: "Confirmado", tone: "accent" },
+  preparing: { label: "Preparando", tone: "accent" },
+  out_for_delivery: { label: "En camino", tone: "accent" },
+  delivered: { label: "Entregado", tone: "success" },
+  cancelled: { label: "Cancelado", tone: "danger" },
 };

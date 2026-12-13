@@ -1,114 +1,33 @@
-import { toast } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { Api } from "./base-api";
+import { Api, unwrap } from "./base-api";
 
-
-export const getInvoiceById = async (facturaId) => {
-  try {
-    const response = await Api.get(`invoices/factura/${facturaId}`)
-    return response.data[0];
-  } catch (error) {
-    throw error
-  }
-}
-
-export const createInvoice = async (products, cliente) => {
-  try {
-    const invoiceData = {
-      nombreCliente: `${cliente.nombre} ${cliente.apellido}`,
-      productos: products,
-    };
-
-    const response = await fetch("http://localhost:3000/api/invoices/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
+/** Factura de la API → forma que muestra el diálogo de facturas del admin. */
+export const getInvoiceById = async (id) => {
+  const f = unwrap(await Api.get(`/invoices/${id}`));
+  return {
+    factura_pk: f.id,
+    folio: f.folio,
+    fecha: f.issuedAt,
+    nombreCliente: f.customerName,
+    telefono: f.phone,
+    direccion: f.address,
+    metodoPago: f.paymentMethod === "whatsapp" ? "WhatsApp" : f.paymentMethod === "paypal" ? "PayPal" : f.paymentMethod,
+    total: Number(f.total),
+    orden_fk: { orderId: `#${f.orderId}`, estado: "confirmed", payerEmail: "" },
+    facItems: f.items.map((it) => ({
+      orden_item_fk: {
+        cantidad: it.quantity,
+        precio_unitario_usd: Number(it.unitPrice),
+        subtotal_usd: Number(it.subtotal),
+        producto: { nombre: it.productName, path: it.imageUrl ?? "" },
+        talla: it.size ? { nombre: it.size } : null,
       },
-      body: JSON.stringify(invoiceData),
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      toast.error(`${errorText}`, {
-        position: "top-right",
-        autoClose: 3500,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "dark",
-        style: { backgroundColor: "black", color: "#fff" },
-      });
-      throw new Error(`Error al crear la factura: ${errorText}`);
-    }
-
-    toast.info("Factura creada correctamente", {
-      position: "top-right",
-      autoClose: 3500,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-      theme: "dark",
-      style: { backgroundColor: "black", color: "#fff" },
-    });
-
-    return await response.json();
-  } catch (error) {
-    throw error;
-  }
+    })),
+  };
 };
 
-export const getInvoices = async () => {
-  try {
-    const response = await fetch("http://localhost:3000/api/invoices/All", {
-      method: "GET",
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      toast.error(`${errorText}`, {
-        position: "top-right",
-        autoClose: 3500,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "dark",
-        style: { backgroundColor: "black", color: "#fff" },
-      });
-      throw new Error(`Error al obtener las facturas: ${errorText}`);
-    }
-
-    return response.json();
-  } catch (error) {
-    throw error;
-  }
+// Las facturas las emite la API sola al confirmar el pedido; ya no se crean desde el front.
+export const createInvoice = async () => {
+  throw new Error("Las facturas se emiten automáticamente al confirmar el pedido");
 };
-
-export const getSales = async () => {
-  try {
-    const response = await fetch("http://localhost:3000/api/invoices/", {
-      method: "GET",
-    });
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      toast.error(`${errorText}`, {
-        position: "top-right",
-        autoClose: 3500,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "dark",
-        style: { backgroundColor: "black", color: "#fff" },
-      });
-      throw new Error(`Error al obtener las ventas: ${errorText}`);
-    }
-
-    return response.json();
-  } catch (error) {
-    throw error;
-  }
-};
+export const getInvoices = async () => [];
+export const getSales = async () => [];

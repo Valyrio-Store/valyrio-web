@@ -3,6 +3,7 @@ import ReceiptLongOutlinedIcon from "@mui/icons-material/ReceiptLongOutlined";
 import CheckroomOutlinedIcon from "@mui/icons-material/CheckroomOutlined";
 import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 
 import { USE_MOCK } from "../../../config/app";
@@ -19,6 +20,8 @@ export const NAV = [
     ],
   },
   { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
+  // Los correos se editan en la API real; en modo mock no existen.
+  ...(USE_MOCK ? [] : [{ group: "Comunicación", items: [{ to: "/admin/emails", label: "Correos", icon: <MailOutlineIcon /> }] }]),
   {
     group: "Cuenta",
     items: [

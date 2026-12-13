@@ -168,28 +168,230 @@
 .warn { color: var(--c-warn); }
 .danger { color: var(--c-danger-ink); }
 
-/* Seguimiento: cuatro tramos de una línea fina, sin íconos */
+/* Seguimiento animado: nodos unidos por una línea que se llena hasta el paso actual */
 .track {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
-  grid-auto-flow: column;
-  gap: 4px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
   margin: 0;
-  padding: 0;
+  padding: 60px 0 0;
   list-style: none;
 }
-.track li {
-  padding-top: var(--space-2);
-  border-top: 2px solid var(--c-line);
+/* La línea y el carril del motorizado van de centro a centro de las pelotitas */
+.trackRail {
+  position: absolute;
+  top: calc(60px + 15px);
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  height: 3px;
+  border-radius: 999px;
+  background: var(--c-line);
+  overflow: hidden;
+}
+.trackFill {
+  position: absolute;
+  inset: 0;
+  width: var(--progress);
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--c-accent-deep), var(--c-accent), var(--c-accent-2));
+  background-size: 200% 100%;
+  transition: width 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+  animation: fillIn 1.4s cubic-bezier(0.45, 0, 0.2, 1) both, trackShine 3.2s linear infinite;
+}
+.trackStep {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
   color: var(--c-gray-400);
   font-size: var(--fs-xs);
+  text-align: center;
+  animation: stepIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i) * 110ms);
 }
-.track li.reached {
+.node {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--c-white);
+  border: 2px solid var(--c-line);
+  color: var(--c-gray-400);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.4s, border-color 0.4s, color 0.4s, transform 0.4s;
+}
+.node svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  animation: checkDraw 0.5s ease-out both;
+  animation-delay: calc(var(--i, 0) * 110ms + 0.2s);
+}
+.trackStep.reached .node {
+  background: var(--c-ink);
   border-color: var(--c-ink);
+  color: var(--c-accent-2);
+}
+.trackStep.reached .trackLabel {
   color: var(--c-ink);
 }
-.track li[aria-current="step"] {
-  font-weight: 600;
+.trackStep[aria-current="step"] .node {
+  background: linear-gradient(135deg, var(--c-accent-2), var(--c-accent));
+  border-color: var(--c-accent-deep);
+  color: var(--c-ink);
+  transform: scale(1.12);
+}
+.trackStep[aria-current="step"] .trackLabel {
+  font-weight: 700;
+}
+.nodeNum {
+  line-height: 1;
+}
+/* Anillo que late detrás del paso actual */
+.pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid var(--c-accent);
+  opacity: 0;
+  animation: pulseRing 2.2s ease-out infinite;
+}
+/* Motorizado: recorre la línea de pelotita en pelotita */
+.riderLane {
+  position: absolute;
+  top: 0;
+  left: calc(50% / var(--n));
+  right: calc(50% / var(--n));
+  height: 60px;
+  pointer-events: none;
+}
+.rider {
+  position: absolute;
+  bottom: 4px;
+  left: var(--progress);
+  width: 76px;
+  margin-left: -38px;
+  transition: left 1.4s cubic-bezier(0.45, 0, 0.2, 1);
+  animation: ride 1.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+.riderSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.rBox { fill: var(--c-ink); stroke: var(--c-accent); stroke-width: 1.4; }
+.rBoxStripe { fill: var(--c-accent); }
+.rBody { fill: var(--c-ink); }
+.rFork { fill: none; stroke: var(--c-ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.rLimb { fill: none; stroke: var(--c-accent-deep); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.rShirt { fill: var(--c-accent); }
+.rHelmet { fill: var(--c-accent-2); stroke: var(--c-accent-deep); stroke-width: 1.4; }
+.rVisor { fill: var(--c-ink); }
+.rLight { fill: var(--c-accent-2); stroke: var(--c-accent-deep); stroke-width: 1; filter: drop-shadow(0 0 3px var(--c-accent)); }
+.rTire { fill: var(--c-white); stroke: var(--c-ink); stroke-width: 3.4; }
+.rHub { fill: var(--c-accent); }
+.rSpoke { stroke: var(--c-ink); stroke-width: 1.4; stroke-linecap: round; }
+.wheel { animation: wheelSpin 0.55s linear infinite; }
+.wheel.still { animation: none; }
+.bob { animation: bob 0.5s ease-in-out infinite alternate; }
+.speed line { stroke: var(--c-accent-deep); stroke-width: 1.8; stroke-linecap: round; opacity: 0; animation: speedLine 0.7s linear infinite; }
+.speed line:nth-child(2) { animation-delay: 0.23s; }
+.speed line:nth-child(3) { animation-delay: 0.46s; }
+.riderArrived .speed { display: none; }
+.delivered {
+  position: absolute;
+  top: -10px;
+  left: 88%;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  border: 1.5px solid var(--c-accent);
+  color: var(--c-accent-2);
+  font-size: 12px;
+  font-weight: 700;
+  animation: pop 0.6s 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.trackLabel {
+  line-height: 1.3;
+  max-width: 9ch;
+  transition: color 0.4s;
+}
+
+@keyframes trackShine {
+  from { background-position: 0% 0; }
+  to { background-position: -200% 0; }
+}
+@keyframes stepIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes checkDraw {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+@keyframes fillIn {
+  from { width: 0; }
+}
+@keyframes ride {
+  from { left: 0%; }
+}
+@keyframes wheelSpin {
+  to { transform: rotate(360deg); }
+}
+@keyframes bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-1.6px); }
+}
+@keyframes speedLine {
+  0% { opacity: 0; transform: translateX(6px); }
+  30% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(-8px); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.2) translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trackFill,
+  .trackStep,
+  .node svg,
+  .pulse,
+  .rider,
+  .wheel,
+  .bob,
+  .speed line,
+  .delivered {
+    animation: none;
+  }
+  .trackFill,
+  .rider {
+    transition: none;
+  }
+  .speed {
+    display: none;
+  }
 }
 
 .items {

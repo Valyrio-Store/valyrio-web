@@ -12,6 +12,7 @@ function NavItem({ item, count }) {
       <NavLink to={item.to} end={item.end}>
         {item.icon}
         {item.label}
+        {item.soon && <span className="adm-nav__soon">Pronto</span>}
         {item.badge && count > 0 && (
           <span className="adm-nav__count" aria-label={`${count} pendientes`}>
             {count}

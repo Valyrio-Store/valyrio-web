@@ -77,6 +77,17 @@
   border-radius: 999px;
   font-variant-numeric: tabular-nums;
 }
+.adm-nav__soon {
+  margin-inline-start: auto;
+  padding: 0.0625rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--a-text-3);
+  background: var(--a-surface);
+  border: 1px dashed var(--a-border);
+  border-radius: 999px;
+}
 .adm-side__foot {
   padding: 0.625rem;
   border-block-start: 1px solid var(--a-border);

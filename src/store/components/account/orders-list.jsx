@@ -6,9 +6,16 @@ import { useBuyAgain } from "./use-buy-again";
 import styles from "./account.module.css";
 
 /** Pestaña "Pedidos": skeleton, estado vacío o la lista de pedidos. */
-export function OrdersList({ loading, list }) {
+export function OrdersList({ loading, error, onRetry, list }) {
   const { busy, buyAgain } = useBuyAgain();
   if (loading) return <OrdersSkeleton />;
+  if (error) {
+    return (
+      <EmptyState icon="package" title="No pudimos cargar tus pedidos" action={<Button onClick={onRetry}>Reintentar</Button>}>
+        {error.message}
+      </EmptyState>
+    );
+  }
   if (list.length === 0) {
     return <EmptyState icon="package" title="Aún no tienes pedidos" action={<Button to="/shop">Ir a la tienda</Button>} />;
   }

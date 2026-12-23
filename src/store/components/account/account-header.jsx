@@ -1,8 +1,9 @@
+import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
 import styles from "./account.module.css";
 
-/** Saludo, correo y cerrar sesión (o su skeleton mientras carga el perfil). */
-export function AccountHeader({ profile, onLogout }) {
+/** Saludo, correo y cerrar sesión (o su skeleton mientras carga el perfil, o el error si falla). */
+export function AccountHeader({ profile, error, onRetry, onLogout }) {
   return (
     <header className={styles.head}>
       <p className="eyebrow">Mi cuenta</p>
@@ -17,6 +18,14 @@ export function AccountHeader({ profile, onLogout }) {
             </button>
           </p>
         </>
+      ) : error ? (
+        <div role="alert">
+          <h1>No pudimos cargar tu cuenta</h1>
+          <p className={styles.mail}>{error.message}</p>
+          <Button variant="secondary" size="sm" onClick={onRetry}>
+            Reintentar
+          </Button>
+        </div>
       ) : (
         <div className={styles.headSk} aria-busy="true" aria-label="Cargando tu cuenta">
           <Skeleton width={260} height={48} />

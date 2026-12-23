@@ -8,6 +8,11 @@
  */
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
 export const AUTH_ENABLED = import.meta.env.VITE_AUTH_ENABLED === "true";
+/**
+ * Edición de correos en el panel. Está construida, pero apagada mientras el hosting del API no permita enviar
+ * correo (el plan gratis de Render bloquea SMTP). Con VITE_EMAILS_ENABLED=true vuelve a funcionar entera.
+ */
+export const EMAILS_ENABLED = import.meta.env.VITE_EMAILS_ENABLED === "true";
 
 export const BRAND = {
   name: "Valyrio Plus",

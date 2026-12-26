@@ -1,0 +1,40 @@
+/* Alta de cuentas: avatar protagonista, rol en tarjetas y campos suaves con detalle dorado de marca. */
+.paper { --gold: #b98f35; --gold-soft: color-mix(in srgb, #d4ad57 16%, transparent); }
+.form { display: grid; gap: 1.25rem; }
+
+.head { display: grid; justify-items: center; gap: 0.35rem; text-align: center; }
+.eyebrow { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.head h2 { margin: 0; font-size: 1.4rem; letter-spacing: -0.01em; }
+.head p { margin: 0; color: var(--a-text-2); font-size: 0.875rem; }
+
+.avatarBox { display: grid; justify-items: center; gap: 0.5rem; }
+.avatarWrap { position: relative; inline-size: 92px; block-size: 92px; }
+.avatarWrap > img { inline-size: 100%; block-size: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--a-surface), 0 0 0 5px var(--gold), 0 10px 24px rgb(0 0 0 / 0.18); }
+.cam { position: absolute; inset-inline-end: -2px; inset-block-end: -2px; display: grid; place-items: center; inline-size: 32px; block-size: 32px; padding: 0; border: 2px solid var(--a-surface); border-radius: 50%; background: var(--a-primary); color: var(--a-surface); cursor: pointer; transition: transform 0.15s; }
+.cam:hover { transform: scale(1.08); }
+.cam svg { font-size: 16px; }
+.avatarNote { margin: 0; color: var(--a-text-2); font-size: 0.78rem; text-align: center; }
+.linkBtn { padding: 0; border: 0; background: none; color: var(--a-text-2); font: inherit; font-size: 0.78rem; text-decoration: underline; cursor: pointer; }
+
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+.roleCard { display: grid; justify-items: start; gap: 0.2rem; padding: 0.8rem; text-align: start; font: inherit; color: inherit; background: var(--a-surface); border: 1px solid var(--a-border); border-radius: 14px; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s; }
+.roleCard:hover { border-color: var(--a-border-strong); }
+.roleCard[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold); }
+.roleCard img { inline-size: 34px; block-size: 34px; border-radius: 50%; margin-block-end: 0.25rem; }
+.roleCard b { font-size: 0.9rem; font-weight: 600; }
+.roleCard span { color: var(--a-text-2); font-size: 0.76rem; line-height: 1.35; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.field { display: grid; gap: 0.4rem; min-inline-size: 0; }
+.field > span { font-size: 0.78rem; font-weight: 500; color: var(--a-text-2); }
+.field input { inline-size: 100%; min-block-size: 2.6rem; box-sizing: border-box; padding-inline: 0.85rem; border-radius: 10px; transition: border-color 0.15s, box-shadow 0.15s; }
+.field input:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+.hint { color: var(--a-text-2); font-size: 0.74rem; }
+.full { grid-column: 1 / -1; }
+
+.actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+.actions button { min-block-size: 2.5rem; padding-inline: 1.1rem; border-radius: 10px; }
+
+@media (max-width: 520px) {
+  .grid, .roles { grid-template-columns: 1fr; }
+}

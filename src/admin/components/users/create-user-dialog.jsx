@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Dialog, DialogActions, DialogContent } from "@mui/material";
+import { Dialog, DialogContent } from "@mui/material";
 import { toast } from "sonner";
 import { createUser } from "../../../api/users";
 import { defaultAvatar } from "../../../lib/default-avatar";
+import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
+import styles from "./create-user-dialog.module.css";
 
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
 const PHOTO_MAX = 5 * 1024 * 1024;
@@ -48,42 +50,60 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
     }
   };
 
+  const isAdminRole = values.role === "admin";
+  const roleCard = (role, title, text) => (
+    <button type="button" className={styles.roleCard} aria-pressed={values.role === role} onClick={() => setValues((v) => ({ ...v, role }))}>
+      <img src={defaultAvatar(role === "admin" ? 1 : 3)} alt="" />
+      <b>{title}</b>
+      <span>{text}</span>
+    </button>
+  );
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth aria-label="Nueva cuenta">
+    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth aria-label="Nueva cuenta" PaperProps={{ className: styles.paper, sx: { borderRadius: "20px" } }}>
       <form onSubmit={submit}>
-        <DialogContent className="adm-portal" sx={{ display: "grid", gap: 1.5, p: 3 }}>
-          <h2>Nueva cuenta</h2>
-          <div className="adm-field" style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <img src={preview || defaultAvatar(values.role === "admin" ? 1 : 3)} alt="" width={56} height={56} style={{ borderRadius: "50%", objectFit: "cover" }} />
-            <div style={{ display: "grid", gap: 4, justifyItems: "start" }}>
-              <span>Foto (opcional)</span>
-              <input ref={input} type="file" accept={PHOTO_TYPES.join(",")} hidden onChange={pickPhoto} />
-              <span style={{ display: "flex", gap: 8 }}>
-                <button type="button" className="adm-btn" onClick={() => input.current?.click()}>{values.imagen ? "Cambiar" : "Elegir foto"}</button>
-                {values.imagen && <button type="button" className="adm-btn" onClick={() => setValues((v) => ({ ...v, imagen: null }))}>Quitar</button>}
-              </span>
-            </div>
+        <DialogContent className={`adm-portal ${styles.form}`} sx={{ p: 3.5 }}>
+          <div className={styles.head}>
+            <span className={styles.eyebrow}>Equipo Valyrio</span>
+            <h2>Nueva cuenta</h2>
+            <p>Suma a alguien al equipo de la tienda.</p>
           </div>
-          <label className="adm-field">
-            Rol
-            <select className="adm-input" value={values.role} onChange={set("role")}>
-              <option value="courier">Motorizado</option>
-              <option value="admin">Administrador</option>
-            </select>
-          </label>
-          <label className="adm-field">Nombres<input className="adm-input" required value={values.nombres} onChange={set("nombres")} /></label>
-          <label className="adm-field">Apellidos<input className="adm-input" required value={values.apellidos} onChange={set("apellidos")} /></label>
-          <label className="adm-field">Correo<input className="adm-input" type="email" required value={values.correo} onChange={set("correo")} /></label>
-          <label className="adm-field">Teléfono<input className="adm-input" type="tel" value={values.telefono} onChange={set("telefono")} /></label>
-          <label className="adm-field">
-            Contraseña temporal (mínimo 8 caracteres)
-            <input className="adm-input" type="password" required minLength={8} autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} />
-          </label>
+
+          <div className={styles.avatarBox}>
+            <div className={styles.avatarWrap}>
+              <img src={preview || defaultAvatar(isAdminRole ? 1 : 3)} alt="" />
+              <input ref={input} type="file" accept={PHOTO_TYPES.join(",")} hidden onChange={pickPhoto} />
+              <button type="button" className={styles.cam} onClick={() => input.current?.click()} aria-label={values.imagen ? "Cambiar foto" : "Elegir foto"}>
+                <PhotoCameraIcon />
+              </button>
+            </div>
+            <p className={styles.avatarNote}>
+              {values.imagen ? values.imagen.name : "Foto opcional; sin ella se usa una genérica."}
+              {values.imagen && <> · <button type="button" className={styles.linkBtn} onClick={() => setValues((v) => ({ ...v, imagen: null }))}>Quitar</button></>}
+            </p>
+          </div>
+
+          <div className={styles.roles} role="group" aria-label="Rol">
+            {roleCard("courier", "Motorizado", "Entrega pedidos y actualiza su estado.")}
+            {roleCard("admin", "Administrador", "Gestiona catálogo, pedidos y usuarios.")}
+          </div>
+
+          <div className={styles.grid}>
+            <label className={styles.field}><span>Nombres</span><input className="adm-input" required autoComplete="off" value={values.nombres} onChange={set("nombres")} /></label>
+            <label className={styles.field}><span>Apellidos</span><input className="adm-input" required autoComplete="off" value={values.apellidos} onChange={set("apellidos")} /></label>
+            <label className={styles.field}><span>Correo</span><input className="adm-input" type="email" required autoComplete="off" value={values.correo} onChange={set("correo")} /></label>
+            <label className={styles.field}><span>Teléfono</span><input className="adm-input" type="tel" autoComplete="off" value={values.telefono} onChange={set("telefono")} /></label>
+            <label className={`${styles.field} ${styles.full}`}>
+              <span>Contraseña temporal</span>
+              <input className="adm-input" type="password" required minLength={8} autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} />
+              <small className={styles.hint}>Mínimo 8 caracteres. La persona podrá cambiarla después.</small>
+            </label>
+          </div>
+
+          <div className={`adm-portal ${styles.actions}`}>
+            <button type="button" className="adm-btn" onClick={onClose}>Cancelar</button>
+            <button type="submit" className="adm-btn adm-btn--primary" disabled={busy}>{busy ? "Creando…" : "Crear cuenta"}</button>
+          </div>
         </DialogContent>
-        <DialogActions className="adm-portal" sx={{ px: 3, pb: 2.5, gap: 1 }}>
-          <button type="button" className="adm-btn" onClick={onClose}>Cancelar</button>
-          <button type="submit" className="adm-btn adm-btn--primary" disabled={busy}>Crear cuenta</button>
-        </DialogActions>
       </form>
     </Dialog>
   );

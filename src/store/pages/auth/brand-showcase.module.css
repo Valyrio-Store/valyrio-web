@@ -9,8 +9,9 @@
   padding: var(--space-6) var(--gutter);
   overflow: hidden;
   isolation: isolate;
-  background: var(--c-ink);
-  color: var(--c-white);
+  /* Siempre oscuro: con el tema oscuro de la tienda --c-ink y --c-white se invierten y el panel quedaba crema. */
+  background: #0b0a09;
+  color: #f3ede2;
   text-align: center;
   transition: background-color 900ms var(--ease-out);
 }

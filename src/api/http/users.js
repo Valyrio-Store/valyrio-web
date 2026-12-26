@@ -35,17 +35,20 @@ export const updateUserStatus = async (estado, userId) => {
 };
 
 /** Alta de administradores y motorizados (solo admin). `role`: "admin" | "courier". */
-export const createUser = async ({ nombres, apellidos, correo, direccion, telefono, contrasena, role }) =>
-  toUser(
-    unwrap(
-      await Api.post("/users", {
-        firstName: nombres,
-        lastName: apellidos,
-        email: correo,
-        address: direccion || undefined,
-        phone: telefono || undefined,
-        password: contrasena,
-        role,
-      })
-    )
-  );
+export const createUser = async ({ nombres, apellidos, correo, direccion, telefono, contrasena, role, imagen }) => {
+  const body = {
+    firstName: nombres,
+    lastName: apellidos,
+    email: correo,
+    address: direccion || undefined,
+    phone: telefono || undefined,
+    password: contrasena,
+    role,
+  };
+  if (!(imagen instanceof File)) return toUser(unwrap(await Api.post("/users", body)));
+  // Con foto opcional: multipart, igual que la edición del perfil
+  const form = new FormData();
+  Object.entries(body).forEach(([k, v]) => v !== undefined && form.append(k, v));
+  form.append("avatar", imagen);
+  return toUser(unwrap(await Api.post("/users", form, { headers: { "Content-Type": "multipart/form-data" } })));
+};

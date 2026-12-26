@@ -1,15 +1,36 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogActions, DialogContent } from "@mui/material";
 import { toast } from "sonner";
 import { createUser } from "../../../api/users";
+import { defaultAvatar } from "../../../lib/default-avatar";
 
-const EMPTY = { nombres: "", apellidos: "", correo: "", telefono: "", contrasena: "", role: "courier" };
+const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
+const PHOTO_MAX = 5 * 1024 * 1024;
+
+const EMPTY = { nombres: "", apellidos: "", correo: "", telefono: "", contrasena: "", role: "courier", imagen: null };
 
 /** Alta de cuentas internas: administradores y motorizados (solo las crea un administrador). */
 export default function CreateUserDialog({ open, onClose, onCreated }) {
   const [values, setValues] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
+  const input = useRef(null);
+  const [preview, setPreview] = useState(null);
+  useEffect(() => {
+    if (!values.imagen) return setPreview(null);
+    const url = URL.createObjectURL(values.imagen);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [values.imagen]);
+
+  const pickPhoto = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (!PHOTO_TYPES.includes(file.type)) return toast.error("Usa una imagen JPG, PNG, WebP o GIF");
+    if (file.size > PHOTO_MAX) return toast.error("La imagen pesa más de 5 MB");
+    setValues((v) => ({ ...v, imagen: file }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -32,6 +53,17 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
       <form onSubmit={submit}>
         <DialogContent className="adm-portal" sx={{ display: "grid", gap: 1.5, p: 3 }}>
           <h2>Nueva cuenta</h2>
+          <div className="adm-field" style={{ display: "flex", alignItems: "center", gap: 12 }}>
+            <img src={preview || defaultAvatar(values.role === "admin" ? 1 : 3)} alt="" width={56} height={56} style={{ borderRadius: "50%", objectFit: "cover" }} />
+            <div style={{ display: "grid", gap: 4, justifyItems: "start" }}>
+              <span>Foto (opcional)</span>
+              <input ref={input} type="file" accept={PHOTO_TYPES.join(",")} hidden onChange={pickPhoto} />
+              <span style={{ display: "flex", gap: 8 }}>
+                <button type="button" className="adm-btn" onClick={() => input.current?.click()}>{values.imagen ? "Cambiar" : "Elegir foto"}</button>
+                {values.imagen && <button type="button" className="adm-btn" onClick={() => setValues((v) => ({ ...v, imagen: null }))}>Quitar</button>}
+              </span>
+            </div>
+          </div>
           <label className="adm-field">
             Rol
             <select className="adm-input" value={values.role} onChange={set("role")}>

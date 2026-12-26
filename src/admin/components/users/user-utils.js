@@ -1,3 +1,4 @@
+import { defaultAvatar } from "../../../lib/default-avatar";
 import { amountOf } from "../../lib/format";
 import { isPaid } from "../../lib/orders";
 
@@ -7,7 +8,7 @@ export const avatarSrc = (u) =>
     ? u.imagenPerfil.startsWith("http") || u.imagenPerfil.startsWith("/")
       ? u.imagenPerfil
       : `${import.meta.env.VITE_API_URL}/user/file/${u.imagenPerfil}`
-    : undefined;
+    : defaultAvatar(u.roleId);
 export const isAdmin = (u) => /admin/i.test(u.rol);
 export const isCourier = (u) => /courier/i.test(u.rol);
 export const roleLabel = (u) => (isAdmin(u) ? "Administrador" : isCourier(u) ? "Motorizado" : "Cliente");

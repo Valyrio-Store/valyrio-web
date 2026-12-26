@@ -2,6 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import StorefrontOutlinedIcon from "@mui/icons-material/StorefrontOutlined";
 import HelpOutlineRoundedIcon from "@mui/icons-material/HelpOutlineRounded";
 import LogoutRoundedIcon from "@mui/icons-material/LogoutRounded";
+import { defaultAvatar } from "../../../lib/default-avatar";
 import { Avatar, Brand } from "../ui";
 import ModeButton from "./mode-button";
 import { NAV } from "./nav-items";
@@ -26,7 +27,7 @@ function NavItem({ item, count }) {
 function UserCard({ user, name, onLogout }) {
   return (
     <div className="adm-user">
-      <Avatar src={user?.persona?.imagenPerfil} name={name} />
+      <Avatar src={user?.persona?.imagenPerfil || defaultAvatar(user?.roleId)} name={name} />
       <div>
         <b>{name || "…"}</b>
         <span>{user?.correo}</span>

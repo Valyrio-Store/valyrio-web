@@ -1,10 +1,11 @@
 import { useMemo, useState } from "react";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import DataTable from "../data-table/data-table";
 import FilterSelect from "../filter-select";
 import { Avatar } from "../ui";
 import { fromNow, money } from "../../lib/format";
 import UserStatus from "./user-status";
-import { avatarSrc, fullName, isAdmin, isCourier, roleLabel } from "./user-utils";
+import { avatarSrc, fullName, isAdmin, isCourier, roleLabel, waLink } from "./user-utils";
 
 const ROL_OPTIONS = [
   ["todos", "Todos"],
@@ -45,7 +46,28 @@ export default function UsersTable({ users, gasto, onSelect }) {
         </div>
       ),
     },
-    { id: "telefono", header: "Teléfono", cell: (u) => <span className="num">{u.telefono || "—"}</span> },
+    {
+      id: "telefono",
+      header: "Teléfono",
+      cell: (u) =>
+        u.telefono ? (
+          <span className="num">
+            {u.telefono}{" "}
+            <a
+              href={waLink(u.telefono, u.nombres)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Escribir por WhatsApp a ${fullName(u)}`}
+              title="Escribir por WhatsApp"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <WhatsAppIcon fontSize="inherit" />
+            </a>
+          </span>
+        ) : (
+          <span className="num">—</span>
+        ),
+    },
     { id: "rol", header: "Rol", sort: roleLabel, cell: roleLabel },
     { id: "ordenes", header: "Órdenes", align: "end", sort: (u) => u.cantidadOrdenes ?? 0, cell: (u) => u.cantidadOrdenes ?? 0 },
     { id: "total", header: "Total comprado", align: "end", sort: spent, cell: (u) => money(spent(u)) },

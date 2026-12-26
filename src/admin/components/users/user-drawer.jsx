@@ -43,7 +43,7 @@ export default function UserDrawer({ user, orders, onClose, onToggle }) {
                 Escribir correo
               </a>
               {user.telefono && (
-                <a className="adm-btn adm-btn--sm" href={waLink(user.telefono)} target="_blank" rel="noreferrer">
+                <a className="adm-btn adm-btn--sm" href={waLink(user.telefono, user.nombres)} target="_blank" rel="noreferrer">
                   WhatsApp
                 </a>
               )}

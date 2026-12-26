@@ -12,7 +12,12 @@ export const isAdmin = (u) => /admin/i.test(u.rol);
 export const isCourier = (u) => /courier/i.test(u.rol);
 export const roleLabel = (u) => (isAdmin(u) ? "Administrador" : isCourier(u) ? "Motorizado" : "Cliente");
 export const isActive = (u) => u.estado === "Activo";
-export const waLink = (tel) => `https://wa.me/${String(tel).replace(/\D/g, "").replace(/^(?!505)/, "505")}`;
+/** Link de WhatsApp al cliente (asume Nicaragua, +505, si el número no trae código) con un saludo ya escrito. */
+export const waLink = (tel, nombre) => {
+  const number = String(tel).replace(/\D/g, "").replace(/^(?!505)/, "505");
+  const saludo = `Hola${nombre ? ` ${String(nombre).split(" ")[0]}` : ""}, te escribimos de Valyrio Plus. `;
+  return `https://wa.me/${number}?text=${encodeURIComponent(saludo)}`;
+};
 
 /** Total comprado por cliente (nombre → monto), solo con órdenes completadas. */
 export function spentByCustomer(orders) {

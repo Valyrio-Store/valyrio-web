@@ -4,6 +4,7 @@ import PrivateRoute from "./private-route";
 import PublicRoute from "./public-route";
 import LegacyRedirect from "./legacy-redirect";
 import { LEGACY_ROUTES } from "./legacy-routes";
+import { PASSWORD_RESET_ENABLED } from "../config/app";
 
 /*
  * Todas las páginas se cargan con React.lazy: el admin (MUI, charts, jsPDF…)
@@ -61,8 +62,9 @@ export default function AppRouter() {
         <Route element={<AuthLayout />}>
           <Route path="login" element={<PublicRoute><LoginPage /></PublicRoute>} />
           <Route path="register" element={<PublicRoute><RegisterPage /></PublicRoute>} />
-          <Route path="forgot-password" element={<ForgotPasswordPage />} />
-          <Route path="reset-password/:token" element={<ResetPasswordPage />} />
+          {/* Apagado mientras el API no pueda enviar correo: las URLs mandan al login. */}
+          <Route path="forgot-password" element={PASSWORD_RESET_ENABLED ? <ForgotPasswordPage /> : <Navigate to="/login" replace />} />
+          <Route path="reset-password/:token" element={PASSWORD_RESET_ENABLED ? <ResetPasswordPage /> : <Navigate to="/login" replace />} />
         </Route>
 
         <Route path="/admin" element={<PrivateRoute requiredRole={1}><AdminLayout /></PrivateRoute>}>

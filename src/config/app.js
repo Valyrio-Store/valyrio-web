@@ -13,6 +13,11 @@ export const AUTH_ENABLED = !USE_MOCK || import.meta.env.VITE_AUTH_ENABLED === "
  * Edición de correos en el panel. Está construida, pero apagada mientras el hosting del API no permita enviar
  * correo (el plan gratis de Render bloquea SMTP). Con VITE_EMAILS_ENABLED=true vuelve a funcionar entera.
  */
+/**
+ * Recuperar contraseña por correo. Construida pero apagada: depende de poder enviar correo (el plan gratis de
+ * Render bloquea SMTP). Con VITE_PASSWORD_RESET_ENABLED=true reaparecen el enlace y las dos páginas.
+ */
+export const PASSWORD_RESET_ENABLED = import.meta.env.VITE_PASSWORD_RESET_ENABLED === "true";
 export const EMAILS_ENABLED = import.meta.env.VITE_EMAILS_ENABLED === "true";
 
 export const BRAND = {

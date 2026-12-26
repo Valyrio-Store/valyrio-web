@@ -49,6 +49,7 @@ const PATHS = {
   chevronRight: <path d="m9 6 6 6-6 6" />,
   edit: <><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><path d="m13 7 4 4" /></>,
   perfume: <><rect x="6" y="9" width="12" height="12" rx="2" /><path d="M10 9V6h4v3M11 6V3h2v3M9 14h6" /></>,
+  camera: <><path d="M4 8h3l2-3h6l2 3h3v11H4V8Z" /><circle cx="12" cy="13" r="3.5" /></>,
   admin: <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8M7 14l3-3 2 2 5-5" /></>,
 };
 

@@ -485,16 +485,34 @@
   font-weight: 400;
 }
 
-.avatarBox {
+.profileRow {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin-block: var(--space-3);
-  font-size: var(--fs-sm);
+  gap: var(--space-5);
+}
+.who {
+  min-inline-size: 0;
+}
+.who h1 {
+  margin-block: var(--space-1) var(--space-1);
+}
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.avatarWrap {
+  position: relative;
+  flex: none;
+}
+.avatarWrap[data-busy] .avatar {
+  opacity: 0.5;
 }
 .avatar {
-  inline-size: 72px;
-  block-size: 72px;
+  display: block;
+  inline-size: 104px;
+  block-size: 104px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--c-ink);
@@ -503,7 +521,39 @@
   display: grid;
   place-items: center;
   background: var(--c-ink);
-  color: var(--c-bg, #fff);
-  font-size: var(--fs-xl, 1.75rem);
+  color: var(--c-white);
+  font-size: 2.5rem;
   font-weight: 600;
+}
+.avatarEdit {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 2px;
+  display: grid;
+  place-items: center;
+  inline-size: 34px;
+  block-size: 34px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-white);
+  border: 2px solid var(--c-white);
+  cursor: pointer;
+}
+.avatarEdit:hover {
+  background: var(--c-accent-ink, var(--c-ink));
+}
+.avatarEdit:disabled {
+  cursor: progress;
+}
+@media (max-width: 520px) {
+  .profileRow {
+    gap: var(--space-4);
+  }
+  .avatar {
+    inline-size: 80px;
+    block-size: 80px;
+  }
+  .avatarInitial {
+    font-size: 2rem;
+  }
 }

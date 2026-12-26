@@ -22,7 +22,7 @@ const TABS = [
 export default function AccountPage() {
   useDocumentTitle("Mi cuenta");
   const navigate = useNavigate();
-  const { logoutUser } = useContext(AuthContext);
+  const { logoutUser, rol } = useContext(AuthContext);
   const [tab, setTab] = useState("pedidos");
   const baseId = useId();
   const profile = useAsync(getProfile, []);
@@ -46,7 +46,7 @@ export default function AccountPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <AccountHeader profile={p} error={profile.error} onRetry={profile.reload} onLogout={logout} />
+      <AccountHeader profile={p} error={profile.error} onRetry={profile.reload} onLogout={logout} isAdmin={Number(rol) === 1} />
 
       <div className={styles.layout}>
         <AccountTabs tabs={TABS} active={tab} onChange={setTab} baseId={baseId} badges={{ pedidos: orders.loading ? null : list.length }} />

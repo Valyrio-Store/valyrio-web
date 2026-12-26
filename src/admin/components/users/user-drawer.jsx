@@ -42,10 +42,14 @@ export default function UserDrawer({ user, orders, onClose, onToggle }) {
               <a className="adm-btn adm-btn--sm" href={`mailto:${user.correo}`}>
                 Escribir correo
               </a>
-              {user.telefono && (
+              {user.telefono ? (
                 <a className="adm-btn adm-btn--sm" href={waLink(user.telefono, user.nombres)} target="_blank" rel="noreferrer">
-                  WhatsApp
+                  Mandar mensaje
                 </a>
+              ) : (
+                <button type="button" className="adm-btn adm-btn--sm" disabled title="Este usuario no tiene teléfono registrado">
+                  Mandar mensaje
+                </button>
               )}
             </div>
 

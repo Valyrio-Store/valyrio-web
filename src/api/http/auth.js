@@ -21,7 +21,7 @@ export const register = async (nombres, apellidos, correo, direccion, contrasena
 
 /** `credential` es el ID token que entrega Google Identity Services. */
 export const loginWithGoogle = async (credential) =>
-  toSession(unwrap(await Api.post("/auth/google", { token: credential })));
+  toSession(unwrap(await Api.post("/auth/google", { idToken: credential })));
 
 export const forgotPassword = async (correo) => {
   await Api.post("/auth/forgot-password", { email: correo });

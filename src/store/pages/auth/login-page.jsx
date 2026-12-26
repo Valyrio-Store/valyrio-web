@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { AuthContext } from "../../../auth/auth-context";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { login, loginWithGoogle } from "../../../api/auth";
-import { USE_MOCK } from "../../../config/app";
+import { PASSWORD_RESET_ENABLED, USE_MOCK } from "../../../config/app";
 import { homeFor } from "../../../auth/home-for";
 import { useDocumentTitle } from "../../hooks/use-document-title";
 import { Button } from "../../components/ui/button";
@@ -66,10 +66,12 @@ export default function LoginPage() {
           onChange={set("correo")} />
         <PasswordField label="Contraseña" autoComplete="current-password" value={values.contrasena} error={errors.contrasena}
           onChange={set("contrasena")} />
-        <div className={styles.row}>
-          <span />
-          <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
-        </div>
+        {PASSWORD_RESET_ENABLED && (
+          <div className={styles.row}>
+            <span />
+            <Link to="/forgot-password">¿Olvidaste tu contraseña?</Link>
+          </div>
+        )}
         <Button type="submit" variant="gold" size="lg" full className={styles.submit} loading={loading}>Entrar</Button>
       </form>
       {(USE_MOCK || GOOGLE_CLIENT_ID) && <p className={styles.divider}>o</p>}

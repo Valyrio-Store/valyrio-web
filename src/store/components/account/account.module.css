@@ -484,3 +484,26 @@
   font-size: var(--fs-xs);
   font-weight: 400;
 }
+
+.avatarBox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+  font-size: var(--fs-sm);
+}
+.avatar {
+  inline-size: 72px;
+  block-size: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--c-ink);
+}
+.avatarInitial {
+  display: grid;
+  place-items: center;
+  background: var(--c-ink);
+  color: var(--c-bg, #fff);
+  font-size: var(--fs-xl, 1.75rem);
+  font-weight: 600;
+}

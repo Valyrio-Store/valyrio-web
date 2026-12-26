@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import ImageOutlinedIcon from "@mui/icons-material/ImageOutlined";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import FormError from "./form-error";
 import { MAX_MB, urlOf } from "./product-form";
 

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { updateProfile } from "../../../api/profile";
 import { Button } from "../ui/button";
 import { Icon } from "../ui/icon";

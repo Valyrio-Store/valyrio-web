@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { register } from "../../../api/auth";
 import { USE_MOCK } from "../../../config/app";
 import { useDocumentTitle } from "../../hooks/use-document-title";

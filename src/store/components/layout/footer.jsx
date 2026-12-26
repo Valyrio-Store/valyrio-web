@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { BRAND } from "../../../config/app";
 import { Icon } from "../ui/icon";
 import { Logo } from "./logo";

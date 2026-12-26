@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { getUsers, updateUserStatus } from "../../../api/users";
 import { getAllOrders } from "../../../api/orders";
 import { fullName, spentByCustomer, userKpis } from "./user-utils";

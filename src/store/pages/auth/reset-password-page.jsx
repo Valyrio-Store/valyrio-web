@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { resetPassword } from "../../../api/auth";
 import { useDocumentTitle } from "../../hooks/use-document-title";
 import { Button } from "../../components/ui/button";

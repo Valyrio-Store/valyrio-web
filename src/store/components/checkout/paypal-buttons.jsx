@@ -1,5 +1,5 @@
 import { PayPalButtons, PayPalScriptProvider } from "@paypal/react-paypal-js";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 
 const CLIENT_ID = import.meta.env.VITE_PAYPAL_CLIENT_ID;
 

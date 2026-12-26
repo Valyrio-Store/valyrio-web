@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { createProduct, getProductById, updateProduct } from "../../../api/products";
 import { EMPTY, snap, stockStatus, toForm, toTallas, validate } from "./product-form";
 

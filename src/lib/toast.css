@@ -30,6 +30,3 @@
   background: #131211;
   border-color: rgba(212, 173, 87, 0.3);
 }
-@media (max-width: 520px) {
-  [data-sonner-toaster] { --mobile-offset: 12px; }
-}

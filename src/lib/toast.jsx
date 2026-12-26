@@ -5,7 +5,9 @@ import "./toast.css";
 export default function Toasts() {
   return (
     <Toaster
-      position="bottom-right"
+      position="top-right"
+      offset={{ top: 112, right: 16 }}
+      mobileOffset={{ top: 128, right: 12, left: 12 }}
       theme="dark"
       closeButton
       visibleToasts={4}

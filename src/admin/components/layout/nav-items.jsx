@@ -6,7 +6,7 @@ import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
 
-import { EMAILS_ENABLED, USE_MOCK } from "../../../config/app";
+import { USE_MOCK } from "../../../config/app";
 
 /** Menú lateral del panel. `badge` apunta a un contador de useNavBadges. */
 export const NAV = [
@@ -21,7 +21,7 @@ export const NAV = [
   },
   { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
   // Los correos se editan en la API real; en modo mock no existen.
-  ...(USE_MOCK ? [] : [{ group: "Comunicación", items: [{ to: "/admin/emails", label: "Correos", icon: <MailOutlineIcon />, soon: !EMAILS_ENABLED }] }]),
+  ...(USE_MOCK ? [] : [{ group: "Comunicación", items: [{ to: "/admin/emails", label: "Correos", icon: <MailOutlineIcon /> }] }]),
   {
     group: "Cuenta",
     items: [

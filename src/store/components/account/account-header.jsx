@@ -27,8 +27,8 @@ function AvatarPicker({ profile, onChanged }) {
       await updateProfile({ imagen: file });
       toast.success("Foto actualizada");
       onChanged?.();
-    } catch {
-      toast.error("No se pudo cambiar la foto");
+    } catch (error) {
+      toast.error("No se pudo cambiar la foto", { description: error?.message });
     } finally {
       setBusy(false);
     }

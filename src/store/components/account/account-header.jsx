@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
+import { defaultAvatar } from "../../../lib/default-avatar";
 import { updateProfile } from "../../../api/profile";
 import { Button } from "../ui/button";
 import { Icon } from "../ui/icon";
@@ -13,7 +14,7 @@ const PHOTO_MAX = 5 * 1024 * 1024;
 function AvatarPicker({ profile, onChanged }) {
   const input = useRef(null);
   const [busy, setBusy] = useState(false);
-  const src = profile.persona.imagenPerfil;
+  const src = profile.persona.imagenPerfil || defaultAvatar(profile.roleId);
   const initial = (profile.persona.nombres || profile.correo || "?").trim().charAt(0).toUpperCase();
 
   const pick = async (e) => {
@@ -47,7 +48,7 @@ function AvatarPicker({ profile, onChanged }) {
         className={styles.avatarEdit}
         onClick={() => input.current?.click()}
         disabled={busy}
-        aria-label={src ? "Cambiar foto de perfil" : "Subir foto de perfil"}
+        aria-label={profile.persona.imagenPerfil ? "Cambiar foto de perfil" : "Subir foto de perfil"}
         title={src ? "Cambiar foto" : "Subir foto"}
       >
         <Icon name="camera" size={16} />

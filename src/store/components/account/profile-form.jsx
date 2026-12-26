@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { compact, emailError, nameError, phoneError } from "../../../lib/validators";
 import { updateProfile } from "../../../api/profile";
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
@@ -31,6 +32,7 @@ function ProfileFormSkeleton() {
 export function ProfileForm({ profile, onSaved }) {
   const [values, setValues] = useState(null);
   const [saving, setSaving] = useState(false);
+  const [errors, setErrors] = useState({});
 
   useEffect(() => {
     if (profile) setValues(toValues(profile));
@@ -41,6 +43,14 @@ export function ProfileForm({ profile, onSaved }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    const errs = compact({
+      nombres: nameError(values.nombres, "El nombre"),
+      apellidos: nameError(values.apellidos, "El apellido"),
+      correo: emailError(values.correo),
+      telefono: phoneError(values.telefono),
+    });
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
     setSaving(true);
     try {
       await updateProfile(values);
@@ -56,10 +66,10 @@ export function ProfileForm({ profile, onSaved }) {
   return (
     <form onSubmit={submit} className={styles.form}>
       <div className={styles.grid2}>
-        <Field label="Nombres" value={values.nombres} onChange={set("nombres")} autoComplete="given-name" required />
-        <Field label="Apellidos" value={values.apellidos} onChange={set("apellidos")} autoComplete="family-name" required />
-        <Field label="Correo" type="email" value={values.correo} onChange={set("correo")} autoComplete="email" required />
-        <Field label="Teléfono" type="tel" value={values.telefono} onChange={set("telefono")} autoComplete="tel" />
+        <Field label="Nombres" error={errors.nombres} value={values.nombres} onChange={set("nombres")} autoComplete="given-name" required />
+        <Field label="Apellidos" error={errors.apellidos} value={values.apellidos} onChange={set("apellidos")} autoComplete="family-name" required />
+        <Field label="Correo" error={errors.correo} type="email" value={values.correo} onChange={set("correo")} autoComplete="email" required />
+        <Field label="Teléfono" type="tel" inputMode="tel" maxLength={25} error={errors.telefono} hint="Opcional. Ejemplo: 8888 1234." value={values.telefono} onChange={set("telefono")} autoComplete="tel" />
       </div>
       <Field label="Dirección de entrega" value={values.direccion} onChange={set("direccion")} autoComplete="street-address" />
       <div>

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { passwordError } from "../../../lib/validators";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { resetPassword } from "../../../api/auth";
@@ -18,7 +19,8 @@ export default function ResetPasswordPage() {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (pass.length < 8) return setError("Mínimo 8 caracteres.");
+    const passErr = passwordError(pass);
+    if (passErr) return setError(passErr);
     if (pass !== confirm) return setError("Las contraseñas no coinciden.");
     setError("");
     setLoading(true);

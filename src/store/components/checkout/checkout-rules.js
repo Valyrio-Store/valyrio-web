@@ -1,4 +1,5 @@
 import { ENCARGO } from "../../lib/custom-order";
+import { emailError, phoneError } from "../../../lib/validators";
 import { USE_MOCK } from "../../../config/app";
 
 const PAYPAL_ENABLED = Boolean(import.meta.env.VITE_PAYPAL_CLIENT_ID);
@@ -26,8 +27,10 @@ export const PLANES = [
 export const validate = (v) => {
   const e = {};
   if (!v.nombre.trim()) e.nombre = "Escribe tu nombre completo.";
-  if (!/^\S+@\S+\.\S+$/.test(v.correo)) e.correo = "Escribe un correo válido.";
-  if (v.telefono.replace(/\D/g, "").length < 8) e.telefono = "El teléfono debe tener al menos 8 dígitos.";
+  const mail = emailError(v.correo);
+  if (mail) e.correo = mail;
+  const phone = phoneError(v.telefono, { required: true });
+  if (phone) e.telefono = phone;
   if (!v.direccion.trim()) e.direccion = "Necesitamos la dirección de entrega.";
   if (!v.ciudad.trim()) e.ciudad = "Indica la ciudad.";
   return e;

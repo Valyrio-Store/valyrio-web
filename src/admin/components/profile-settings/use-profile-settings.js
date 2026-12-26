@@ -1,4 +1,5 @@
 import { useContext, useEffect, useRef, useState } from "react";
+import { phoneError } from "../../../lib/validators";
 import { useNavigate } from "react-router-dom";
 import { getProfile, updateProfile } from "../../../api/profile";
 import { forgotPassword } from "../../../api/auth";
@@ -88,8 +89,9 @@ export function useProfileSettings() {
 
   const save = async (e) => {
     e.preventDefault();
-    if (!/^\d{8}$/.test(formData.telefono)) {
-      showMessage("El teléfono debe tener exactamente 8 números.", "error");
+    const phoneMsg = phoneError(formData.telefono);
+    if (phoneMsg) {
+      showMessage(phoneMsg, "error");
       return;
     }
     try {

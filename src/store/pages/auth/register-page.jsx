@@ -6,6 +6,7 @@ import { USE_MOCK } from "../../../config/app";
 import { useDocumentTitle } from "../../hooks/use-document-title";
 import { Button } from "../../components/ui/button";
 import { Field } from "../../components/ui/field";
+import { PASSWORD_HINT, emailError, nameError, passwordError } from "../../../lib/validators";
 import { PasswordField } from "./password-field";
 import styles from "./auth.module.css";
 
@@ -25,11 +26,15 @@ export default function RegisterPage() {
   const submit = async (e) => {
     e.preventDefault();
     const errs = {};
-    if (!values.nombres.trim()) errs.nombres = "Requerido.";
-    if (!values.apellidos.trim()) errs.apellidos = "Requerido.";
-    if (!/^\S+@\S+\.\S+$/.test(values.correo)) errs.correo = "Escribe un correo válido.";
+    const nameErr = nameError(values.nombres, "El nombre");
+    if (nameErr) errs.nombres = nameErr;
+    const lastErr = nameError(values.apellidos, "El apellido");
+    if (lastErr) errs.apellidos = lastErr;
+    const mailErr = emailError(values.correo);
+    if (mailErr) errs.correo = mailErr;
     if (!USE_MOCK && values.direccion.trim().length < 5) errs.direccion = "Escribe tu dirección de entrega.";
-    if (values.contrasena.length < 8) errs.contrasena = "Mínimo 8 caracteres.";
+    const passErr = passwordError(values.contrasena);
+    if (passErr) errs.contrasena = passErr;
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setLoading(true);
@@ -57,7 +62,7 @@ export default function RegisterPage() {
         </div>
         <Field label="Correo electrónico" type="email" autoComplete="email" value={values.correo} onChange={set("correo")} error={errors.correo} />
         <Field label={USE_MOCK ? "Dirección (opcional)" : "Dirección de entrega"} autoComplete="street-address" value={values.direccion} error={errors.direccion} onChange={set("direccion")} />
-        <PasswordField label="Contraseña" autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} error={errors.contrasena} hint="Mínimo 8 caracteres." />
+        <PasswordField label="Contraseña" autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} error={errors.contrasena} hint={PASSWORD_HINT} />
         <Button type="submit" variant="gold" size="lg" full className={styles.submit} loading={loading}>Crear cuenta</Button>
       </form>
       <p className={styles.alt}>¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link></p>

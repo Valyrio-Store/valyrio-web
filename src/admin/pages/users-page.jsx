@@ -18,7 +18,6 @@ export default function UsersPage() {
       <PageHeader
         title="Usuarios"
         subtitle="Clientes registrados, administradores y motorizados."
-        actions={!USE_MOCK && <button type="button" className="adm-btn adm-btn--primary" onClick={() => setCreating(true)}>Nuevo administrador o motorizado</button>}
       />
 
       <Stats label="Resumen de usuarios">
@@ -27,7 +26,7 @@ export default function UsersPage() {
         <Stat label="Activos esta semana" loading={!users} value={kpi.semana} hint="Iniciaron sesión en 7 días" />
       </Stats>
 
-      <UsersTable users={users} gasto={gasto} onSelect={setSelected} />
+      <UsersTable users={users} gasto={gasto} onSelect={setSelected} onAdd={USE_MOCK ? undefined : () => setCreating(true)} />
 
       <UserDrawer user={selected} orders={orders} onClose={() => setSelected(null)} onToggle={setToggling} />
       <CreateUserDialog open={creating} onClose={() => setCreating(false)} onCreated={reload} />

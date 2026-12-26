@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { createUser } from "../../../api/users";
 import { defaultAvatar } from "../../../lib/default-avatar";
 import PhotoCameraIcon from "@mui/icons-material/PhotoCamera";
+import { LIMITS, PASSWORD_HINT, compact, emailError, nameError, passwordError, phoneError } from "../../../lib/validators";
 import styles from "./create-user-dialog.module.css";
 
 const PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif"];
@@ -11,11 +12,35 @@ const PHOTO_MAX = 5 * 1024 * 1024;
 
 const EMPTY = { nombres: "", apellidos: "", correo: "", telefono: "", contrasena: "", role: "courier", imagen: null };
 
+/** Campo con etiqueta arriba, ayuda y mensaje de error. */
+function Field({ label, error, hint, full, children }) {
+  return (
+    <label className={`${styles.field} ${full ? styles.full : ""}`} data-invalid={error ? true : undefined}>
+      <span>{label}</span>
+      {children}
+      {error ? <small className={styles.error} role="alert">{error}</small> : hint && <small className={styles.hint}>{hint}</small>}
+    </label>
+  );
+}
+
 /** Alta de cuentas internas: administradores y motorizados (solo las crea un administrador). */
 export default function CreateUserDialog({ open, onClose, onCreated }) {
   const [values, setValues] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
-  const set = (k) => (e) => setValues((v) => ({ ...v, [k]: e.target.value }));
+  const [errors, setErrors] = useState({});
+  const set = (k) => (e) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    if (errors[k]) setErrors((x) => ({ ...x, [k]: "" }));
+  };
+  const check = (v) =>
+    compact({
+      nombres: nameError(v.nombres, "El nombre"),
+      apellidos: nameError(v.apellidos, "El apellido"),
+      correo: emailError(v.correo),
+      telefono: phoneError(v.telefono),
+      contrasena: passwordError(v.contrasena),
+    });
+  const blur = (k) => () => setErrors((x) => ({ ...x, [k]: check(values)[k] ?? "" }));
   const input = useRef(null);
   const [preview, setPreview] = useState(null);
   useEffect(() => {
@@ -36,11 +61,15 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
 
   const submit = async (e) => {
     e.preventDefault();
+    const errs = check(values);
+    setErrors(errs);
+    if (Object.keys(errs).length) return toast.error("Revisa los campos marcados");
     setBusy(true);
     try {
       await createUser(values);
       toast.success(values.role === "admin" ? "Administrador creado" : "Motorizado creado");
       setValues(EMPTY);
+      setErrors({});
       onCreated?.();
       onClose();
     } catch (error) {
@@ -60,7 +89,7 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
   );
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth aria-label="Nueva cuenta" PaperProps={{ className: styles.paper, sx: { borderRadius: "20px" } }}>
-      <form onSubmit={submit}>
+      <form onSubmit={submit} noValidate>
         <DialogContent className={`adm-portal ${styles.form}`} sx={{ p: 3.5 }}>
           <div className={styles.head}>
             <span className={styles.eyebrow}>Equipo Valyrio</span>
@@ -88,15 +117,13 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
           </div>
 
           <div className={styles.grid}>
-            <label className={styles.field}><span>Nombres</span><input className="adm-input" required autoComplete="off" value={values.nombres} onChange={set("nombres")} /></label>
-            <label className={styles.field}><span>Apellidos</span><input className="adm-input" required autoComplete="off" value={values.apellidos} onChange={set("apellidos")} /></label>
-            <label className={styles.field}><span>Correo</span><input className="adm-input" type="email" required autoComplete="off" value={values.correo} onChange={set("correo")} /></label>
-            <label className={styles.field}><span>Teléfono</span><input className="adm-input" type="tel" autoComplete="off" value={values.telefono} onChange={set("telefono")} /></label>
-            <label className={`${styles.field} ${styles.full}`}>
-              <span>Contraseña temporal</span>
-              <input className="adm-input" type="password" required minLength={8} autoComplete="new-password" value={values.contrasena} onChange={set("contrasena")} />
-              <small className={styles.hint}>Mínimo 8 caracteres. La persona podrá cambiarla después.</small>
-            </label>
+            <Field label="Nombres" error={errors.nombres}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.nombres} onChange={set("nombres")} onBlur={blur("nombres")} aria-invalid={Boolean(errors.nombres)} /></Field>
+            <Field label="Apellidos" error={errors.apellidos}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.apellidos} onChange={set("apellidos")} onBlur={blur("apellidos")} aria-invalid={Boolean(errors.apellidos)} /></Field>
+            <Field label="Correo" error={errors.correo}><input className="adm-input" type="email" autoComplete="off" maxLength={LIMITS.email} value={values.correo} onChange={set("correo")} onBlur={blur("correo")} aria-invalid={Boolean(errors.correo)} /></Field>
+            <Field label="Teléfono (opcional)" error={errors.telefono}><input className="adm-input" type="tel" inputMode="tel" autoComplete="off" placeholder="8888 1234" maxLength={LIMITS.phone} value={values.telefono} onChange={set("telefono")} onBlur={blur("telefono")} aria-invalid={Boolean(errors.telefono)} /></Field>
+            <Field label="Contraseña temporal" error={errors.contrasena} hint={PASSWORD_HINT} full>
+              <input className="adm-input" type="password" autoComplete="new-password" maxLength={LIMITS.passwordMax} value={values.contrasena} onChange={set("contrasena")} onBlur={blur("contrasena")} aria-invalid={Boolean(errors.contrasena)} />
+            </Field>
           </div>
 
           <div className={`adm-portal ${styles.actions}`}>

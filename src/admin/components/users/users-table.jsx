@@ -20,7 +20,7 @@ const ESTADO_OPTIONS = [
 ];
 
 /** Tabla de usuarios con filtros por rol y estado. */
-export default function UsersTable({ users, gasto, onSelect }) {
+export default function UsersTable({ users, gasto, onSelect, onAdd }) {
   const [rol, setRol] = useState("todos");
   const [estado, setEstado] = useState("Activo");
 
@@ -92,6 +92,7 @@ export default function UsersTable({ users, gasto, onSelect }) {
       initialSort={{ id: "total", dir: "descending" }}
       searchText={(u) => `${fullName(u)} ${u.correo} ${u.telefono ?? ""}`}
       searchPlaceholder="Buscar por nombre, correo o teléfono"
+      toolbarEnd={onAdd && <button type="button" className="adm-btn adm-btn--primary" onClick={onAdd}>Agregar usuario</button>}
       onRowClick={onSelect}
       rowLabel={(u) => `Ver detalles de ${fullName(u)}`}
       filters={

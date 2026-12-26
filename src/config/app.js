@@ -2,12 +2,13 @@
  * Configuración global de la app.
  *
  * - VITE_USE_MOCK=false   → la capa src/api/*.js usa la API real (src/api/http)
- * - VITE_AUTH_ENABLED=true → se reactivan los guards de rutas (PrivateRoute/PublicRoute)
+ * - VITE_AUTH_ENABLED=true → se reactivan los guards de rutas (PrivateRoute/PublicRoute); con VITE_USE_MOCK=false siempre están activos
  *
  * Por defecto (sin .env) la app corre 100% con datos mock y sin autenticación.
  */
 export const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
-export const AUTH_ENABLED = import.meta.env.VITE_AUTH_ENABLED === "true";
+/** Con la API real los guards siempre están activos; solo en modo demo se pueden apagar. */
+export const AUTH_ENABLED = !USE_MOCK || import.meta.env.VITE_AUTH_ENABLED === "true";
 /**
  * Edición de correos en el panel. Está construida, pero apagada mientras el hosting del API no permita enviar
  * correo (el plan gratis de Render bloquea SMTP). Con VITE_EMAILS_ENABLED=true vuelve a funcionar entera.

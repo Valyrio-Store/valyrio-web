@@ -46,7 +46,7 @@ export default function AccountPage() {
 
   return (
     <div className={`container ${styles.page}`}>
-      <AccountHeader profile={p} error={profile.error} onRetry={profile.reload} onLogout={logout} isAdmin={Number(rol) === 1} />
+      <AccountHeader profile={p} error={profile.error} onRetry={profile.reload} onLogout={logout} onPhotoChanged={profile.reload} isAdmin={Number(rol) === 1} />
 
       <div className={styles.layout}>
         <AccountTabs tabs={TABS} active={tab} onChange={setTab} baseId={baseId} badges={{ pedidos: orders.loading ? null : list.length }} />

@@ -5,8 +5,6 @@ import { PageHeader } from "../components/ui";
 import EmailList from "../components/emails/email-list";
 import EmailEditor from "../components/emails/email-editor";
 import BrandingEditor from "../components/emails/branding-editor";
-import EmailsComingSoon from "../components/emails/emails-coming-soon";
-import { EMAILS_ENABLED } from "../../config/app";
 
 /** Correos a clientes: el admin cambia textos, logo y datos de la tienda sin tocar código. */
 function EmailsManager() {
@@ -50,5 +48,5 @@ function EmailsManager() {
 
 /** Mientras el envío de correo no esté disponible se muestra el aviso; el gestor completo queda intacto debajo. */
 export default function EmailsPage() {
-  return EMAILS_ENABLED ? <EmailsManager /> : <EmailsComingSoon />;
+  return <EmailsManager />;
 }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Dialog, DialogActions, DialogContent } from "@mui/material";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { assignCourier, getOrderDetail, updateOrderStatus } from "../../api/orders";
 import { getUsers } from "../../api/users";
 import { OrderStatus } from "./ui";

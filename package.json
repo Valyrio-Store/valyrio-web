@@ -39,7 +39,7 @@
     "react-slideshow-image": "^4.3.2",
     "react-spinners": "^0.16.1",
     "react-to-pdf": "^2.0.0",
-    "react-toastify": "^11.0.5",
+    "sonner": "^2.0.8",
     "three": "^0.150.1"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Dialog, DialogActions, DialogContent } from "@mui/material";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { createUser } from "../../../api/users";
 
 const EMPTY = { nombres: "", apellidos: "", correo: "", telefono: "", contrasena: "", role: "courier" };

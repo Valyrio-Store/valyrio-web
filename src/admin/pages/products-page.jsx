@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { deleteProduct, getProducts } from "../../api/products";
 import { CATEGORY_LABELS } from "../../store/lib/format";
 import ProductDialog from "../components/product-dialog/product-dialog";

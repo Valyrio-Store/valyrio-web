@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { previewEmailTemplate, resetEmailTemplate, sendTestEmail, updateEmailBranding, updateEmailTemplate, uploadEmailLogo } from "../../../api/emails";
 import { makeEditable } from "./inline-editing";
 import { Panel } from "../ui";

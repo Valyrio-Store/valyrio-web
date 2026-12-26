@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { updateEmailBranding, uploadEmailLogo } from "../../../api/emails";
 import { Panel } from "../ui";
 

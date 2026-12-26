@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { useCart } from "../../context/cart-context";
 
 /** Agrega al carrito los productos de un pedido anterior (lo que siga disponible). */

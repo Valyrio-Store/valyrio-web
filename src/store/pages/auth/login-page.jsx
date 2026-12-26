@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { AuthContext } from "../../../auth/auth-context";
 import { GoogleLogin, GoogleOAuthProvider } from "@react-oauth/google";
 import { login, loginWithGoogle } from "../../../api/auth";

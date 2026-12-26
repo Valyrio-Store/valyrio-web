@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useCart } from "../../context/cart-context";
 import { getProfile } from "../../../api/profile";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { capturePaypalOrder, createOrder, createPaypalOrder } from "../../../api/orders";
 import { USE_MOCK } from "../../../config/app";
 import { totalsFor } from "../../lib/cart";

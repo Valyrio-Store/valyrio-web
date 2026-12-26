@@ -1,6 +1,6 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { AuthContext } from "../auth/auth-context";
 import { getMyDeliveries, updateOrderStatus } from "../api/orders";
 import { useAsync } from "../store/hooks/use-async";

@@ -1,7 +1,8 @@
-import { useReducer } from "react";
+import { useEffect, useReducer, useState } from "react";
 import { AuthContext } from "./auth-context";
 import { authReducer } from "./auth-reducer";
-import { AUTH_ENABLED } from "../config/app";
+import { AUTH_ENABLED, USE_MOCK } from "../config/app";
+import { getProfile } from "../api/profile";
 
 export const AuthProvider = ({ children }) => {
   const initialState = () => {
@@ -19,11 +20,37 @@ export const AuthProvider = ({ children }) => {
 
   const [state, dispatch] = useReducer(authReducer, {}, initialState);
 
+  // Con la API real el rol no se cree de localStorage: se confirma con GET /me (JWT + base de datos).
+  const mustVerify = !USE_MOCK && AUTH_ENABLED;
+  const [verified, setVerified] = useState(!(mustVerify && state.isAuthenticated));
+
+  useEffect(() => {
+    if (verified) return;
+    let alive = true;
+    getProfile()
+      .then((p) => {
+        if (!alive) return;
+        const rol = String(p.roleId);
+        dispatch({ type: "ChangeRol", payload: rol });
+        localStorage.setItem("rol", rol);
+      })
+      .catch((e) => {
+        if (!alive || e?.status !== 401) return; // sin red: se conserva la sesión, la API igual valida cada petición
+        dispatch({ type: "Logout" });
+        ["token", "user", "cart", "rol", "hasVisitedDashboard"].forEach((k) => localStorage.removeItem(k));
+      })
+      .finally(() => alive && setVerified(true));
+    return () => {
+      alive = false;
+    };
+  }, [verified]);
+
   const loginUser = (token, userId, rol) => {
     dispatch({
       type: "Login",
       payload: { token, userId, rol },
     });
+    setVerified(true); // el rol viene de la respuesta del login
 
     localStorage.setItem("token", token);
     localStorage.setItem("rol", rol);
@@ -46,7 +73,7 @@ export const AuthProvider = ({ children }) => {
 
   return (
     <AuthContext.Provider
-      value={{ ...state, loginUser: loginUser, logoutUser: logoutUser, changeRole: changeRole }}
+      value={{ ...state, checking: !verified, loginUser: loginUser, logoutUser: logoutUser, changeRole: changeRole }}
     >
       {children}
     </AuthContext.Provider>

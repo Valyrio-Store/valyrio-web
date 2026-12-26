@@ -13,9 +13,9 @@ import { Addresses } from "../components/account/addresses";
 import styles from "../components/account/account.module.css";
 
 const TABS = [
-  { id: "pedidos", label: "Pedidos" },
-  { id: "datos", label: "Mis datos" },
-  { id: "direcciones", label: "Direcciones" },
+  { id: "pedidos", label: "Pedidos", icon: "package" },
+  { id: "datos", label: "Mis datos", icon: "user" },
+  { id: "direcciones", label: "Direcciones", icon: "pin" },
 ];
 
 /** Mi cuenta: pedidos con seguimiento, datos personales y direcciones. */

@@ -1,0 +1,7 @@
+.form { display: grid; gap: 16px; }
+.form h2 { margin: 0; font-size: 1.25rem; }
+.field { display: grid; gap: 6px; font-size: 0.875rem; font-weight: 600; }
+.field small { font-weight: 400; color: var(--adm-muted, #7a736a); }
+.field[data-invalid] small { color: #c0392b; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }

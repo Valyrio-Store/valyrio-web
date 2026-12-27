@@ -36,6 +36,7 @@ const AdminOrders = lazy(() => import("../admin/pages/orders-page"));
 const AdminCustomOrders = lazy(() => import("../admin/pages/custom-orders-page"));
 const AdminProducts = lazy(() => import("../admin/pages/products-page"));
 const AdminUsers = lazy(() => import("../admin/pages/users-page"));
+const AdminShipping = lazy(() => import("../admin/pages/shipping-page"));
 const AdminEmails = lazy(() => import("../admin/pages/emails-page"));
 const AdminSettings = lazy(() => import("../admin/pages/settings-page"));
 
@@ -71,6 +72,7 @@ export default function AppRouter() {
           <Route path="custom-orders" element={<AdminCustomOrders />} />
           <Route path="products" element={<AdminProducts />} />
           <Route path="users" element={<AdminUsers />} />
+          <Route path="shipping" element={<AdminShipping />} />
           <Route path="emails" element={<AdminEmails />} />
           <Route path="settings" element={<AdminSettings />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />

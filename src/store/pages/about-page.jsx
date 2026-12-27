@@ -5,8 +5,6 @@ import { Button } from "../components/ui/button";
 import { Icon } from "../components/ui/icon";
 import { Reveal } from "../components/ui/reveal";
 import { BRAND, whatsappLink } from "../../config/app";
-import { formatPrice } from "../lib/format";
-import { SHIPPING_COST } from "../lib/cart";
 import styles from "./about-page.module.css";
 
 const STEPS = [
@@ -38,8 +36,8 @@ const FAQ = [
     id: "shipping",
     title: "Envíos y cambios",
     items: [
-      ["¿Cuánto tarda mi pedido?", "En Managua entregamos en 24 h. A departamentos, entre 2 y 3 días hábiles por encomienda."],
-      ["¿Cuánto cuesta el envío?", `Es gratis en compras desde ${formatPrice(BRAND.freeShippingFrom)}. Para montos menores cuesta ${formatPrice(SHIPPING_COST)} a todo el país.`],
+      ["¿Cuánto tarda mi pedido?", "En Managua entregamos en 24 h. Aún no enviamos a otros departamentos."],
+      ["¿Cuánto cuesta el envío?", "Depende del barrio donde vivas en Managua y alrededores. Eliges tu zona al pagar y ves el costo antes de confirmar. Por ahora no hacemos envíos a otros departamentos."],
       ["¿Puedo hacer un cambio?", "Sí, tienes 7 días para cambiar tu producto siempre que esté sin uso y en su empaque original."],
     ],
   },

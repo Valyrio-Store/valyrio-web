@@ -8,7 +8,6 @@ import { ColorModeToggle } from "../ui/color-mode-toggle";
 import { MobileMenu } from "./mobile-menu";
 import { SearchDialog } from "./search-dialog";
 import { COLLECTION_LINKS, NAV_LINKS } from "./nav";
-import { formatPrice } from "../../lib/format";
 import { BRAND } from "../../../config/app";
 import styles from "./header.module.css";
 
@@ -69,7 +68,7 @@ export function Header() {
     <>
       <div className={styles.announce}>
         <p>
-          Envíos a toda Nicaragua · <strong>gratis desde {formatPrice(BRAND.freeShippingFrom)}</strong> · Visítanos en {BRAND.store}
+          Entregas en Managua y alrededores · Visítanos en {BRAND.store}
         </p>
       </div>
       <header ref={headerRef} className={`${styles.header} ${overHero ? styles.overlay : ""} ${scrolled ? styles.scrolled : ""}`}>

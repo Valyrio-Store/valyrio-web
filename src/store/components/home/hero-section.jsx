@@ -67,7 +67,7 @@ export function HeroSection({ products }) {
           <dl className={styles.heroStats}>
             <div><dt>Seguidores</dt><dd>+5.9K</dd></div>
             <div><dt>Plata</dt><dd>925</dd></div>
-            <div><dt>Envíos</dt><dd>17 dptos.</dd></div>
+            <div><dt>Entrega</dt><dd>Managua</dd></div>
           </dl>
         </div>
 

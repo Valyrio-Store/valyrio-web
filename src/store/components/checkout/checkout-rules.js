@@ -32,7 +32,7 @@ export const validate = (v) => {
   const phone = phoneError(v.telefono, { required: true });
   if (phone) e.telefono = phone;
   if (!v.direccion.trim()) e.direccion = "Necesitamos la dirección de entrega.";
-  if (!v.ciudad.trim()) e.ciudad = "Indica la ciudad.";
+  if (!v.zonaId) e.zonaId = "Elige la zona donde vives.";
   return e;
 };
 

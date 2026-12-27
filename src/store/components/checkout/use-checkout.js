@@ -4,6 +4,7 @@ import { getProfile } from "../../../api/profile";
 import { toast } from "sonner";
 import { capturePaypalOrder, createOrder, createPaypalOrder } from "../../../api/orders";
 import { USE_MOCK } from "../../../config/app";
+import { getShippingZones } from "../../../api/shipping";
 import { totalsFor } from "../../lib/cart";
 import { paymentSplit } from "../../lib/custom-order";
 import { DEFAULT_PAYMENT, contactFromProfile, validate } from "./checkout-rules";
@@ -11,13 +12,21 @@ import { DEFAULT_PAYMENT, contactFromProfile, validate } from "./checkout-rules"
 /** Formulario de checkout: valores (prellenados con el perfil), validación, montos y creación del pedido. */
 export function useCheckout() {
   const { items, total, clear, extras, setExtras } = useCart();
-  const { grand } = totalsFor(total);
-  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", ciudad: "Managua", notas: extras.message || "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
+  const [zonas, setZonas] = useState([]);
+  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: extras.message || "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
+  const zona = zonas.find((z) => String(z.id) === String(values.zonaId)) ?? null;
+  const { shipping, grand } = totalsFor(total, zona?.priceNio ?? 0);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(null);
   const hasEncargo = items.some((i) => i.encargo);
   const split = paymentSplit(items, grand, hasEncargo ? values.plan : "completo");
+
+  useEffect(() => {
+    getShippingZones()
+      .then(setZonas)
+      .catch(() => toast.error("No se pudieron cargar las zonas de entrega"));
+  }, []);
 
   // Prellenar con el perfil del cliente
   useEffect(() => {
@@ -54,7 +63,7 @@ export function useCheckout() {
     if (!USE_MOCK && values.pago === "paypal") return;
     setSubmitting(true);
     try {
-      const orden = await createOrder({ items, cliente: values, plan: hasEncargo ? values.plan : undefined });
+      const orden = await createOrder({ items, cliente: { ...values, zona }, plan: hasEncargo ? values.plan : undefined });
       await finish(orden);
     } catch (error) {
       toast.error(error.message || "No se pudo crear el pedido");
@@ -66,7 +75,7 @@ export function useCheckout() {
   /** PayPal paso 1: la API arma el cobro desde el carrito (el front no manda montos). */
   const startPaypal = async () => {
     if (!isValid()) throw new Error("Revisa los datos del formulario");
-    return createPaypalOrder(values);
+    return createPaypalOrder({ ...values, zona });
   };
 
   /** PayPal paso 2: la API verifica el pago con PayPal y crea el pedido. */
@@ -81,5 +90,5 @@ export function useCheckout() {
     }
   };
 
-  return { items, total, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
+  return { items, total, zonas, zona, shipping, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
 }

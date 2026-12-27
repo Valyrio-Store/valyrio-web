@@ -1,5 +1,4 @@
 import { BRAND } from "../../../config/app";
-import { formatPrice } from "../../lib/format";
 
 /*
  * Textos del hero. Para cambiar de propuesta basta con cambiar HERO_COPY.
@@ -22,7 +21,7 @@ const HERO_OPTIONS = {
         en cada <em>detalle.</em>
       </>
     ),
-    text: "Piezas que combinan con todo y regalos que se recuerdan. Envíos a todo el país y entrega en 24 h en Managua.",
+    text: "Piezas que combinan con todo y regalos que se recuerdan. Entrega en 24 h en Managua y alrededores.",
   },
   C: {
     title: (
@@ -43,7 +42,7 @@ export const GIFT_PRODUCTS = ["anillo-infinito-plata-925", "anillo-cruzado-con-c
 
 export const MARQUEE = [
   "Plata 925 certificada",
-  "Envíos a toda Nicaragua",
+  "Entregas en Managua y alrededores",
   "Lentes con filtro de luz azul",
   "Empaque de regalo con dedicatoria",
   "Relojes con garantía",
@@ -53,12 +52,12 @@ export const MARQUEE = [
 export const STEPS = [
   { title: "Elige", text: "Explora la tienda o pregúntanos por WhatsApp. Te asesoramos con medidas y estilos." },
   { title: "Paga", text: "Tarjeta, transferencia bancaria o efectivo contra entrega en Managua." },
-  { title: "Recibe", text: `Entrega en 24 h en Managua, 2–3 días a departamentos, o retira en ${BRAND.store}.` },
+  { title: "Recibe", text: `Entrega en 24 h en Managua y alrededores, o retira en ${BRAND.store}.` },
 ];
 
 export const BENEFITS = [
   { title: "Calidad garantizada", text: "Plata certificada y relojes con 6 meses de garantía." },
   { title: "Listo para regalar", text: "Estuche y tarjeta con tu dedicatoria, sin costo." },
-  { title: "Envío gratis", text: `En compras desde ${formatPrice(BRAND.freeShippingFrom)} a todo el país.` },
+  { title: "Entrega en Managua", text: "Elige tu barrio y ve el costo del envío antes de pagar." },
   { title: "Tienda física", text: `${BRAND.store}, ${BRAND.city.split(",")[0]}.` },
 ];

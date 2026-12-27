@@ -8,7 +8,6 @@ import { Skeleton } from "../ui/skeleton";
 import { CartLine } from "../product/cart-line";
 import { CartUpsell } from "../product/cart-upsell";
 import { GiftOptions } from "../product/gift-options";
-import { ShippingProgress } from "../product/shipping-progress";
 import { totalsFor } from "../../lib/cart";
 import drawer from "./drawer.module.css";
 import styles from "./cart-drawer.module.css";
@@ -16,7 +15,7 @@ import styles from "./cart-drawer.module.css";
 export function CartDrawer() {
   const { items, total, count, isOpen, close, loading } = useCart();
   const dialog = useDialog(isOpen, close);
-  const { shipping, grand } = totalsFor(total);
+  const { grand } = totalsFor(total);
 
   return (
     <dialog {...dialog} className={drawer.drawer} aria-labelledby="cart-title">
@@ -50,7 +49,6 @@ export function CartDrawer() {
       ) : (
         <>
           <div className={`${drawer.body} ${styles.body}`}>
-            <ShippingProgress total={total} />
             <ul role="list" className={styles.lines}>
               {items.map((item) => (
                 <CartLine key={item.carritoItem_Id} item={item} onNavigate={close} />
@@ -62,7 +60,7 @@ export function CartDrawer() {
           <div className={drawer.foot}>
             <dl className={styles.rows}>
               <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
-              <div><dt>Envío</dt><dd>{shipping === 0 ? "Gratis" : <Price value={shipping} />}</dd></div>
+              <div><dt>Envío</dt><dd>Se calcula al pagar</dd></div>
               <div className={styles.total}><dt>Total</dt><dd><Price value={grand} /></dd></div>
             </dl>
             <Button to="/checkout" onClick={close} full size="lg">

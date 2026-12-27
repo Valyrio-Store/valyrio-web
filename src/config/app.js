@@ -20,7 +20,6 @@ export const BRAND = {
   store: "Shopping Holic, Altamira",
   city: "Managua, Nicaragua",
   currency: "NIO",
-  freeShippingFrom: 1500,
   social: {
     instagram: "https://www.instagram.com/valyrio_plus/",
     whatsapp: "https://wa.me/50581450473",

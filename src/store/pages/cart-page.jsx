@@ -8,7 +8,6 @@ import { Skeleton } from "../components/ui/skeleton";
 import { CartLine } from "../components/product/cart-line";
 import { CartUpsell } from "../components/product/cart-upsell";
 import { GiftOptions } from "../components/product/gift-options";
-import { ShippingProgress } from "../components/product/shipping-progress";
 import { OrderSummary } from "../components/product/order-summary";
 import { totalsFor } from "../lib/cart";
 import styles from "./cart-page.module.css";
@@ -70,7 +69,6 @@ export default function CartPage() {
         <div className={styles.layout}>
           <div className={styles.main}>
             <section aria-label="Productos en el carrito">
-              <ShippingProgress total={total} />
               <ul role="list" className={styles.list}>
                 {items.map((item) => (
                   <CartLine key={item.carritoItem_Id} item={item} size="lg" />

@@ -12,7 +12,7 @@ import styles from "../components/checkout/checkout.module.css";
 /** Checkout: formulario + resumen; al pagar muestra la confirmación. */
 export default function CheckoutPage() {
   useDocumentTitle("Checkout");
-  const { items, total, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal } = useCheckout();
+  const { items, total, zonas, zona, shipping, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal } = useCheckout();
 
   if (order) return <OrderSuccess order={order} email={values.correo} />;
 
@@ -33,8 +33,8 @@ export default function CheckoutPage() {
         <h1>Checkout</h1>
       </header>
       <div className={styles.layout}>
-        <CheckoutForm values={values} errors={errors} set={set} onSubmit={submit} submitting={submitting} hasEncargo={hasEncargo} payToday={split.hoy} startPaypal={startPaypal} approvePaypal={approvePaypal} />
-        <OrderSummary items={items} total={total} showItems split={split} />
+        <CheckoutForm zonas={zonas} values={values} errors={errors} set={set} onSubmit={submit} submitting={submitting} hasEncargo={hasEncargo} payToday={split.hoy} startPaypal={startPaypal} approvePaypal={approvePaypal} />
+        <OrderSummary items={items} total={total} shipping={shipping} zoneName={zona?.name} showItems split={split} />
       </div>
     </div>
   );

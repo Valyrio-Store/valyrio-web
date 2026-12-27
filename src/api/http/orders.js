@@ -95,8 +95,9 @@ export const updateCustomOrder = async () => {
   throw new Error("Encargos: la API todavía no guarda la etapa de producción");
 };
 
-const deliveryFrom = ({ direccion, ciudad, telefono, notas }) => ({
-  address: [direccion, ciudad].filter(Boolean).join(", "),
+const deliveryFrom = ({ direccion, zona, telefono, notas }) => ({
+  address: [direccion, zona?.name].filter(Boolean).join(", "),
+  zoneId: Number(zona?.id),
   phone: telefono,
   ...(notas ? { notes: notas } : {}),
 });

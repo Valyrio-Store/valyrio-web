@@ -9,9 +9,9 @@ import { personalizacionLabel } from "../../lib/custom-order";
 
 const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(import.meta.env.VITE_PAYPAL_CLIENT_ID ? ["PayPal"] : [])];
 
-export function OrderSummary({ items, total, children, showItems = false, title = "Resumen del pedido", split }) {
+export function OrderSummary({ items, total, children, showItems = false, shipping = 0, zoneName, title = "Resumen del pedido", split }) {
   const { extras } = useCart();
-  const { shipping, grand } = totalsFor(total);
+  const { grand } = totalsFor(total, shipping);
   const titleId = useId();
   return (
     <aside className={styles.box} aria-labelledby={titleId}>
@@ -36,7 +36,7 @@ export function OrderSummary({ items, total, children, showItems = false, title 
 
       <dl className={styles.rows}>
         <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
-        <div><dt>Envío</dt><dd>{shipping === 0 ? <span className={styles.free}>{USE_MOCK ? "Gratis" : "A coordinar"}</span> : <Price value={shipping} />}</dd></div>
+        <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>Según tu zona</span>}</dd></div>
         {extras.gift && (
           <div><dt>Empaque de regalo</dt><dd className={styles.free}>Gratis</dd></div>
         )}

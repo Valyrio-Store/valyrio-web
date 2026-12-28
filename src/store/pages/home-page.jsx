@@ -16,12 +16,12 @@ import { BRAND } from "../../config/app";
 /** Portada de la tienda: cada sección vive en components/home. */
 export default function HomePage() {
   useDocumentTitle(null, `${BRAND.name}: lentes, joyería de plata 925, relojes y perfumes en Managua, Nicaragua.`);
-  const { loading, bySlug, featured, newest, categories, jerseys } = useHomeProducts();
-  const [giftA, giftB] = GIFT_PRODUCTS.map((slug) => bySlug[slug]);
+  const { loading, pick, featured, newest, categories, jerseys } = useHomeProducts();
+  const [giftA, giftB] = pick(GIFT_PRODUCTS);
 
   return (
     <>
-      <HeroSection products={HERO_PRODUCTS.map((slug) => bySlug[slug])} />
+      <HeroSection products={pick(HERO_PRODUCTS)} />
       <Marquee />
       <CollectionsIndex categories={categories} loading={loading} />
       <ProductShelf id="featured-title" eyebrow="Selección de la casa" title="Los favoritos" link="/shop" linkLabel="Ver toda la tienda" products={featured} loading={loading} />

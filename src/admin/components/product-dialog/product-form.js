@@ -27,7 +27,8 @@ export function validate(f) {
   const e = {};
   if (!f.name.trim()) e.name = "Escribe el nombre del producto.";
   else if (f.name.trim().length < 3) e.name = "El nombre es muy corto.";
-  if (f.description.length > MAX_DESC) e.description = `Máximo ${MAX_DESC} caracteres.`;
+  if (!f.description.trim()) e.description = "Escribe una descripción.";
+  else if (f.description.length > MAX_DESC) e.description = `Máximo ${MAX_DESC} caracteres.`;
   const price = Number(f.price);
   if (f.price === "" || !(price > 0)) e.price = "Indica un precio mayor que 0.";
   const cost = Number(f.cost);

@@ -131,7 +131,7 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                     ))}
                   </select>
                 </FormField>
-                <FormField id={id("desc")} label="Descripción" optional error={show("description")} count={form.description.length} max={MAX_DESC} hint="Materiales, medidas, qué incluye.">
+                <FormField id={id("desc")} label="Descripción" error={show("description")} count={form.description.length} max={MAX_DESC} hint="Materiales, medidas, qué incluye.">
                   <textarea
                     id={id("desc")}
                     className="adm-input pd-textarea"

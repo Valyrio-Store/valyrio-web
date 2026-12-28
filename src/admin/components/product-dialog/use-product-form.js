@@ -94,8 +94,8 @@ export function useProductForm({ open, product, onSaved, onDone }) {
       }
       onSaved?.();
       onDone();
-    } catch {
-      toast.error("No se pudo guardar el producto");
+    } catch (error) {
+      toast.error(error.details?.[0]?.message || error.message || "No se pudo guardar el producto");
     } finally {
       setSaving(false);
     }

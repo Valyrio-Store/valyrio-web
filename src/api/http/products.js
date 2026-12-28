@@ -1,9 +1,6 @@
 import { Api, unwrap } from "./base-api";
 
-/**
- * La API todavía no maneja categorías: se deducen del nombre para que los filtros de la tienda
- * sigan funcionando. Cuando exista `category` en la API basta con leerlo aquí.
- */
+/** Respaldo para respuestas sin `category`: se deduce del nombre. */
 const CATEGORY_RULES = [
   ["lentes", /lente|gafa|blue block|fotocrom/i],
   ["relojes", /reloj|watch/i],
@@ -21,7 +18,8 @@ const toProduct = (p) => ({
   id: p.id,
   slug: String(p.id),
   name: p.name,
-  categoria: inferCategory(p.name),
+  // Productos viejos sin categoría guardada: se deduce del nombre.
+  categoria: p.category ?? inferCategory(p.name),
   description: p.description,
   price: Number(p.price),
   precioFabricacion: Number(p.manufacturingCost ?? 0),
@@ -62,6 +60,7 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
   const form = new FormData();
   form.append("name", nombre);
   form.append("description", descripcion);
+  if (extra.categoria) form.append("category", extra.categoria);
   form.append("price", String(precioVenta));
   form.append("manufacturingCost", String(extra.precioFabricacion ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
@@ -72,11 +71,12 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
 };
 
 export const updateProduct = async (id, updatedData) => {
-  const { name, description, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
+  const { name, description, categoria, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
   const images = [path, hoverPath].filter(Boolean);
   const form = new FormData();
   form.append("name", name);
   form.append("description", description);
+  if (categoria) form.append("category", categoria);
   form.append("price", String(price));
   form.append("manufacturingCost", String(precioFabricacion ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);

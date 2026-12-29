@@ -59,16 +59,16 @@ export function CartDrawer() {
             <GiftOptions compact />
             <CartUpsell limit={2} onNavigate={close} />
           </div>
-          <div className={drawer.foot}>
+          <div className={`${drawer.foot} ${styles.foot}`}>
             <dl className={styles.rows}>
               <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
               <div><dt>Envío</dt><dd>Se calcula al pagar</dd></div>
               <div className={styles.total}><dt>Total</dt><dd><Price value={grand} /></dd></div>
             </dl>
-            <Button to="/checkout" onClick={close} full size="lg">
+            <Button to="/checkout" onClick={close} full>
               <Icon name="lock" size={18} /> Finalizar compra
             </Button>
-            <Button to="/cart" onClick={close} variant="ghost" full>
+            <Button to="/cart" onClick={close} variant="ghost" size="sm" full>
               Ver carrito
             </Button>
           </div>

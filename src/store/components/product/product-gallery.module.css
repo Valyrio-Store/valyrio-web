@@ -35,7 +35,8 @@
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--c-paper-2);
 }
 
 /* Controles sobre la imagen */
@@ -148,7 +149,8 @@
   width: 100%;
   height: auto;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--c-paper-2);
 }
 /* En escritorio la foto + miniaturas caben en la pantalla sin hacer scroll */
 @media (min-width: 900px) {

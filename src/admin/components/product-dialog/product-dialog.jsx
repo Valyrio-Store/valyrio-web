@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Dialog, useMediaQuery } from "@mui/material";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import ErrorOutlineRoundedIcon from "@mui/icons-material/ErrorOutlineRounded";
@@ -20,6 +20,14 @@ import { MAX_DESC, MAX_NAME } from "./product-form";
  * Secciones: información básica, precio y margen, variantes con stock, imágenes y estado.
  * A la derecha, una vista previa en vivo de cómo se verá la tarjeta en la tienda.
  */
+
+const TABS = [
+  { id: "info", label: "Información", fields: ["name", "description"] },
+  { id: "precio", label: "Precio", fields: ["price", "cost"] },
+  { id: "stock", label: "Stock", fields: ["variants"] },
+  { id: "fotos", label: "Fotos", fields: ["main"] },
+];
+const tabOfError = (errors) => TABS.find((t) => t.fields.some((f) => errors[f]))?.id;
 
 /** Lleva el foco (y el scroll del cuerpo del diálogo) al primer campo con error. */
 function focusFirstInvalid(body) {
@@ -61,6 +69,8 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
   const uid = useId().replace(/:/g, "");
   const [confirmClose, setConfirmClose] = useState(false);
   const bodyRef = useRef();
+  const [tab, setTab] = useState("info");
+  const [failedSaves, setFailedSaves] = useState(0);
   const { editing, form, loading, saving, submitted, errors, errorCount, status, dirty, show, set, onInput, blur, addVariant, updateVariant, removeVariant, save } =
     useProductForm({ open, product, onSaved, onDone: onClose });
 
@@ -73,8 +83,23 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
   const submit = async (e) => {
     e.preventDefault();
     const ok = await save();
-    if (!ok) requestAnimationFrame(() => focusFirstInvalid(bodyRef.current));
+    if (!ok) setFailedSaves((n) => n + 1);
   };
+
+  // Tras un guardado fallido se abre la primera pestaña con errores y se enfoca su primer campo.
+  useEffect(() => {
+    if (!failedSaves) return;
+    const bad = tabOfError(errors);
+    if (bad) setTab(bad);
+    const raf = requestAnimationFrame(() => requestAnimationFrame(() => focusFirstInvalid(bodyRef.current)));
+    return () => cancelAnimationFrame(raf);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [failedSaves]);
+
+  // Al abrir otro producto se vuelve a la primera pestaña.
+  useEffect(() => {
+    if (open) setTab("info");
+  }, [open, product]);
 
   const id = (k) => `${uid}-${k}`;
   const vLabel = variantLabel(form.categoria);
@@ -110,6 +135,21 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
             <LoadingSkeleton />
           ) : (
             <div className="pd-main">
+              <div className="pd-tabs" role="tablist" aria-label="Secciones del producto">
+                {TABS.map((t) => {
+                  const bad = submitted && t.fields.some((f) => errors[f]);
+                  const count = t.id === "fotos" ? [form.main, form.second].filter(Boolean).length : t.id === "stock" ? form.variants.length : null;
+                  return (
+                    <button key={t.id} type="button" role="tab" id={id(`tab-${t.id}`)} aria-selected={tab === t.id} aria-controls={id(`panel-${t.id}`)} className="pd-tab" onClick={() => setTab(t.id)}>
+                      {t.label}
+                      {count ? <small>{count}</small> : null}
+                      {bad && <span className="pd-tab__bad" role="img" aria-label="Falta un dato" />}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div role="tabpanel" id={id("panel-info")} aria-labelledby={id("tab-info")} hidden={tab !== "info"}>
               <FormSection n={1} title="Información básica" hint="Lo que el cliente lee primero.">
                 <FormField id={id("name")} label="Nombre" error={show("name")} count={form.name.length} max={MAX_NAME}>
                   <input
@@ -146,7 +186,9 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                   />
                 </FormField>
               </FormSection>
+              </div>
 
+              <div role="tabpanel" id={id("panel-precio")} aria-labelledby={id("tab-precio")} hidden={tab !== "precio"}>
               <FormSection n={2} title="Precio y margen" hint="El costo es solo para ti; no se muestra en la tienda.">
                 <div className="pd-grid-2">
                   <FormField id={id("price")} label="Precio de venta" error={show("price")}>
@@ -158,7 +200,9 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                 </div>
                 <MarginMeter price={form.price} cost={form.cost} />
               </FormSection>
+              </div>
 
+              <div role="tabpanel" id={id("panel-stock")} aria-labelledby={id("tab-stock")} hidden={tab !== "stock"}>
               <FormSection
                 n={3}
                 title={`${vLabel}s y stock`}
@@ -179,13 +223,16 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                   onRemove={removeVariant}
                 />
               </FormSection>
+              </div>
 
+              <div role="tabpanel" id={id("panel-fotos")} aria-labelledby={id("tab-fotos")} hidden={tab !== "fotos"}>
               <FormSection n={4} title="Imágenes" hint="La principal se ve en el catálogo; la segunda aparece al pasar el mouse.">
                 <div className="pd-images">
-                  <ImageDropZone id={id("main")} big label="Foto principal" value={form.main} onChange={set("main")} error={show("main")} />
+                  <ImageDropZone id={id("main")} label="Foto principal" value={form.main} onChange={set("main")} error={show("main")} />
                   <ImageDropZone id={id("second")} label="Segunda foto (opcional)" value={form.second} onChange={set("second")} />
                 </div>
               </FormSection>
+              </div>
             </div>
           )}
 

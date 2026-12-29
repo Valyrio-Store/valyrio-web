@@ -50,10 +50,15 @@ function WelcomeReplay() {
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title="Ajustes" subtitle="Tu perfil de administrador, la apariencia y la seguridad de la cuenta." />
-      <Appearance />
-      <WelcomeReplay />
-      <ProfileSettings />
+      <PageHeader title="Ajustes" subtitle="Tu perfil, la seguridad de la cuenta y la apariencia del panel." />
+      <ProfileSettings
+        preferences={
+          <>
+            <Appearance />
+            <WelcomeReplay />
+          </>
+        }
+      />
     </>
   );
 }

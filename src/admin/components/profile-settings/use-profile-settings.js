@@ -1,9 +1,8 @@
-import { useContext, useEffect, useRef, useState } from "react";
-import { phoneError } from "../../../lib/validators";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
+import { emailError, nameError, phoneError } from "../../../lib/validators";
 import { getProfile, updateProfile } from "../../../api/profile";
 import { forgotPassword } from "../../../api/auth";
-import { AuthContext } from "../../../auth/auth-context";
 
 const EMPTY_PROFILE = { nombres: "", apellidos: "", correo: "", direccion: "", imagen: "", telefono: "", rol: "" };
 
@@ -19,8 +18,7 @@ const toForm = (data) => ({
 });
 
 /** Foto de perfil: vista previa local, URL completa o archivo servido por la API. */
-export const avatarSrc = (preview, imagen) =>
-  preview ? preview : imagen ? (imagen.startsWith("https://") ? imagen : `http://localhost:3000/api/user/file/${imagen}`) : undefined;
+export const avatarSrc = (preview, imagen) => preview || imagen || undefined; // la API ya devuelve la URL completa
 
 /** Datos, edición, foto, recuperación de contraseña y mensajes del perfil del administrador. */
 export function useProfileSettings() {
@@ -29,27 +27,43 @@ export function useProfileSettings() {
   const [loading, setLoading] = useState(true);
   const [imageUrl, setImageUrl] = useState(null);
   const [selectedFile, setSelectedFile] = useState(null);
-  const [notice, setNotice] = useState({ open: false, message: "", type: "success" });
-  const { changeRole } = useContext(AuthContext);
-  const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
+  const [sendingReset, setSendingReset] = useState(false);
+  const [errors, setErrors] = useState({});
   const fileInputRef = useRef(null);
 
-  const showMessage = (message, type = "success") => setNotice({ open: true, message, type });
-  const closeMessage = () => setNotice((n) => ({ ...n, open: false }));
+  const showMessage = (message, type = "success") => (type === "error" ? toast.error(message) : toast.success(message));
 
   const getUser = async () => {
-    const data = await getProfile();
-    setFormData(toForm(data));
-    setLoading(false);
+    try {
+      setFormData(toForm(await getProfile()));
+    } catch (error) {
+      showMessage(error.message, "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
     getUser();
   }, []);
 
-  const setField = (key) => (e) => setFormData({ ...formData, [key]: e.target.value });
+  const setField = (key) => (e) => {
+    setFormData({ ...formData, [key]: e.target.value });
+    if (errors[key]) setErrors({ ...errors, [key]: "" });
+  };
 
-  const pickImage = () => fileInputRef.current.click();
+  const validate = () => {
+    const found = {
+      nombres: nameError(formData.nombres, "Nombres"),
+      apellidos: nameError(formData.apellidos, "Apellidos"),
+      correo: emailError(formData.correo),
+      telefono: phoneError(formData.telefono),
+      direccion: formData.direccion.length > 255 ? "La dirección admite hasta 255 caracteres." : "",
+    };
+    setErrors(found);
+    return !Object.values(found).some(Boolean);
+  };
 
   const handleImageChange = (event) => {
     const file = event.target.files[0];
@@ -61,57 +75,61 @@ export function useProfileSettings() {
 
   const uploadImage = async () => {
     if (!selectedFile) return;
-    const { nombres, apellidos, correo, direccion, rol, telefono } = formData;
+    const { nombres, apellidos, correo, direccion, telefono } = formData;
+    setSaving(true);
     try {
-      await updateProfile({ nombres, apellidos, correo, direccion, rol, telefono, imagen: selectedFile });
+      await updateProfile({ nombres, apellidos, correo, direccion, telefono, imagen: selectedFile });
       setSelectedFile(null);
       setImageUrl(null);
-      showMessage("Imagen actualizada correctamente", "success");
-      await getUser(); // Refresca datos
+      showMessage("Foto actualizada correctamente");
+      await getUser();
     } catch (error) {
-      console.error("Error al subir imagen", error);
+      showMessage(error.message, "error");
+    } finally {
+      setSaving(false);
     }
   };
 
   const sendRecoveryEmail = async () => {
-    if (!formData.correo) {
-      showMessage("Por favor ingresa tu correo", "error");
-      return;
-    }
+    if (!formData.correo) return showMessage("Tu cuenta no tiene correo.", "error");
+    setSendingReset(true);
     try {
       // Pasa por la fachada: con VITE_USE_MOCK usa el mock, si no la API real.
       await forgotPassword(formData.correo);
-      showMessage("Se te ha enviado un correo electrónico para cambiar la contraseña", "success");
+      showMessage("Te enviamos un correo para cambiar la contraseña.");
     } catch (error) {
       showMessage(error.message, "error");
+    } finally {
+      setSendingReset(false);
     }
   };
 
   const save = async (e) => {
-    e.preventDefault();
-    const phoneMsg = phoneError(formData.telefono);
-    if (phoneMsg) {
-      showMessage(phoneMsg, "error");
-      return;
-    }
+    e?.preventDefault();
+    if (!validate()) return;
+    setSaving(true);
     try {
       await updateProfile(formData);
-      showMessage("Usuario actualizado correctamente", "success");
+      showMessage("Datos actualizados correctamente");
       setEditable(false);
+      await getUser();
     } catch (error) {
       showMessage(error.message, "error");
-      console.error("Error al actualizar:", error.message);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const goToStore = () => {
-    changeRole(2);
-    navigate("/");
+  const toggleEditable = () => {
+    if (editable) {
+      setErrors({});
+      getUser(); // descarta lo escrito y vuelve a los datos guardados
+    }
+    setEditable(!editable);
   };
 
   return {
-    formData, loading, editable, toggleEditable: () => setEditable(!editable), setField,
-    fileInputRef, imageUrl, selectedFile, pickImage, handleImageChange, uploadImage,
-    sendRecoveryEmail, save, goToStore, notice, closeMessage,
+    formData, loading, editable, saving, sendingReset, errors, toggleEditable, setField,
+    fileInputRef, imageUrl, selectedFile, handleImageChange, uploadImage, sendRecoveryEmail, save,
   };
 }

@@ -29,7 +29,7 @@ const toProduct = (p) => ({
   images: p.images ?? [],
   fecha_de_publicacion: p.publishedAt,
   tallas: (p.sizes ?? []).map((s) => ({ id: s.id, name: s.name, stock: Number(s.stock) })),
-  destacado: false,
+  destacado: Boolean(p.featured),
   etiqueta: null,
 });
 
@@ -61,6 +61,7 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
   form.append("name", nombre);
   form.append("description", descripcion);
   if (extra.categoria) form.append("category", extra.categoria);
+  form.append("featured", String(Boolean(extra.destacado)));
   form.append("price", String(precioVenta));
   form.append("manufacturingCost", String(extra.precioFabricacion ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
@@ -71,12 +72,13 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
 };
 
 export const updateProduct = async (id, updatedData) => {
-  const { name, description, categoria, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
+  const { name, description, categoria, destacado, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
   const images = [path, hoverPath].filter(Boolean);
   const form = new FormData();
   form.append("name", name);
   form.append("description", description);
   if (categoria) form.append("category", categoria);
+  form.append("featured", String(Boolean(destacado)));
   form.append("price", String(price));
   form.append("manufacturingCost", String(precioFabricacion ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);

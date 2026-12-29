@@ -131,6 +131,10 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                     ))}
                   </select>
                 </FormField>
+                <label className="pd-check" style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "0.9rem" }}>
+                  <input type="checkbox" checked={Boolean(form.destacado)} onChange={(e) => onInput("destacado")({ target: { value: e.target.checked } })} />
+                  Añadir como favorito (aparece en «Los favoritos» del inicio)
+                </label>
                 <FormField id={id("desc")} label="Descripción" error={show("description")} count={form.description.length} max={MAX_DESC} hint="Materiales, medidas, qué incluye.">
                   <textarea
                     id={id("desc")}

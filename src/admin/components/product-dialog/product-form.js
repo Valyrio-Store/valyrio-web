@@ -16,7 +16,7 @@ export const SUGGESTED = {
   billeteras: ["Negro", "Café"],
 };
 
-export const EMPTY = { name: "", categoria: "joyeria", description: "", price: "", cost: "", variants: [], main: null, second: null };
+export const EMPTY = { name: "", categoria: "joyeria", destacado: false, description: "", price: "", cost: "", variants: [], main: null, second: null };
 
 /** Huella del formulario para saber si hay cambios sin guardar. */
 export const snap = (f) => JSON.stringify({ ...f, main: f.main instanceof File ? `${f.main.name}:${f.main.size}` : f.main, second: f.second instanceof File ? `${f.second.name}:${f.second.size}` : f.second });
@@ -55,6 +55,7 @@ export function stockStatus(variants) {
 export const toForm = (p) => ({
   name: p.name ?? "",
   categoria: p.categoria ?? "joyeria",
+  destacado: Boolean(p.destacado),
   description: p.description ?? "",
   price: p.price != null ? String(p.price) : "",
   cost: Number(p.precioFabricacion) ? String(p.precioFabricacion) : "",

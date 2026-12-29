@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { Price } from "../ui/price";
 import { Icon } from "../ui/icon";
 import { Button } from "../ui/button";
 import { formatDate } from "../../lib/format";
 import { whatsappLink } from "../../../config/app";
+import { InvoiceModal } from "./invoice-modal";
 import { OrderTracker } from "./order-tracker";
 import { OrderItems } from "./order-items";
 import { STEPS, isClosed, orderStage } from "./order-stage";
@@ -10,6 +12,8 @@ import styles from "./account.module.css";
 
 /** Un pedido: fecha y total, estado con su nota, seguimiento, productos y acción. */
 export function OrderCard({ order: o, busy, onBuyAgain }) {
+  const [invoiceOpen, setInvoiceOpen] = useState(false);
+  const invoiceId = o.factura?.factura_pk ?? null;
   const stage = orderStage(o);
   const steps = STEPS;
   const units = o.ordenItem.reduce((s, i) => s + i.cantidad, 0);
@@ -41,6 +45,11 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
             <Button onClick={() => onBuyAgain(o)} disabled={busy}>
               {busy ? "Agregando…" : "Volver a comprar"}
             </Button>
+            {invoiceId && (
+              <Button variant="secondary" onClick={() => setInvoiceOpen(true)}>
+                Ver factura
+              </Button>
+            )}
           </div>
         </div>
       ) : (
@@ -64,6 +73,11 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
             Preguntar por WhatsApp
           </a>
         )}
+        {invoiceId && o.status !== "delivered" && (
+          <button type="button" className={styles.textBtn} onClick={() => setInvoiceOpen(true)}>
+            Ver factura
+          </button>
+        )}
         {o.status === "pending_payment" && o.paymentMethod === "whatsapp" && (
           <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero pagar mi pedido ${o.orderId}`)} target="_blank" rel="noreferrer noopener">
             Pagar por WhatsApp
@@ -72,6 +86,7 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
       </div>
         </>
       )}
+      <InvoiceModal invoiceId={invoiceOpen ? invoiceId : null} onClose={() => setInvoiceOpen(false)} />
     </li>
   );
 }

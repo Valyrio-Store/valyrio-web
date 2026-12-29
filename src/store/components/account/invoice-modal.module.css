@@ -1,0 +1,63 @@
+.dialog {
+  width: min(640px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: rise 320ms var(--ease-out);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--c-line-soft);
+}
+.bar h2 { font-size: var(--fs-md); }
+.close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.close:hover { background: var(--c-paper-2); }
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5);
+}
+.foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--c-line-soft);
+}
+.msg { color: var(--c-gray-700); text-align: center; padding-block: var(--space-6); }
+.doc { display: grid; gap: var(--space-5); font-size: var(--fs-sm); }
+.head { display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; }
+.right { text-align: end; }
+.muted { color: var(--c-gray-700); }
+.facts { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); margin: 0; }
+.facts dt { color: var(--c-gray-500); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; }
+.facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: var(--space-3) 0; border-bottom: 1px solid var(--c-line-soft); text-align: start; vertical-align: top; }
+.table thead th { color: var(--c-gray-500); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; }
+.table tfoot th, .table tfoot td { font-size: var(--fs-md); font-weight: 700; border-bottom: 0; }
+.num { text-align: end !important; font-variant-numeric: tabular-nums; white-space: nowrap; padding-inline-start: var(--space-3); }
+.quote { color: var(--c-gray-700); white-space: pre-wrap; overflow-wrap: anywhere; }

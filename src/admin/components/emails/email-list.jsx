@@ -5,12 +5,11 @@ const GROUPS = ["Cuenta", "Carrito", "Pedidos", "Seguridad"];
 /** Lista de correos agrupados, más el acceso a la identidad de la tienda. */
 export default function EmailList({ templates, selected, onSelect }) {
   return (
-    <Panel flush title="Correos">
+    <Panel flush className="em-listpanel" aria-label="Lista de correos">
       <ul className="em-list" role="list">
         <li>
-          <button type="button" className="em-item" aria-current={selected === "__brand"} onClick={() => onSelect("__brand")}>
+          <button type="button" className="em-item" aria-current={selected === "__brand"} title="Logo, nombre, lema y pie. Se usan en todos los correos." onClick={() => onSelect("__brand")}>
             <span className="em-item__name">Logo y datos de la tienda</span>
-            <span className="em-item__sub">Logo, nombre, lema y pie. Se usan en todos los correos.</span>
           </button>
         </li>
         {GROUPS.map((group) => {
@@ -22,13 +21,12 @@ export default function EmailList({ templates, selected, onSelect }) {
               <ul role="list" style={{ display: "grid", gap: "0.25rem", padding: 0, margin: 0, listStyle: "none" }}>
                 {items.map((t) => (
                   <li key={t.key}>
-                    <button type="button" className="em-item" aria-current={selected === t.key} onClick={() => onSelect(t.key)}>
+                    <button type="button" className="em-item" aria-current={selected === t.key} title={t.trigger} onClick={() => onSelect(t.key)}>
                       <span className="em-item__name">
                         <span className="em-dot" data-off={t.enabled ? undefined : ""} title={t.enabled ? "Se envía" : "Desactivado"} />
                         {t.name}
                         {t.customized.length > 0 && <span className="em-badge">Editado</span>}
                       </span>
-                      <span className="em-item__sub">{t.trigger}</span>
                     </button>
                   </li>
                 ))}

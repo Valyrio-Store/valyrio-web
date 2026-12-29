@@ -37,7 +37,7 @@ export default function BrandingEditor({ branding, onChanged }) {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
 
   return (
-    <div className="em-editor">
+    <div className="em-editor em-brand">
       <Panel title="Logo">
         <div className="em-logo">
           <div className="em-logo__img">

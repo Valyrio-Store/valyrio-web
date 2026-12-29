@@ -1,4 +1,6 @@
 import { Price } from "../ui/price";
+import { Icon } from "../ui/icon";
+import { Button } from "../ui/button";
 import { formatDate } from "../../lib/format";
 import { whatsappLink } from "../../../config/app";
 import { OrderTracker } from "./order-tracker";
@@ -11,6 +13,7 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
   const stage = orderStage(o);
   const steps = STEPS;
   const units = o.ordenItem.reduce((s, i) => s + i.cantidad, 0);
+  const delivered = o.status === "delivered";
   return (
     <li className={styles.order}>
       <div className={styles.orderHead}>
@@ -22,6 +25,26 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
         <Price value={o.total} className={styles.total} />
       </div>
 
+      {delivered ? (
+        <div className={styles.arrived}>
+          <div className={styles.arrivedHead}>
+            <span className={styles.arrivedCheck} aria-hidden="true">
+              <Icon name="check" size={22} strokeWidth={2.4} />
+            </span>
+            <div>
+              <h3 className={styles.arrivedTitle}>¡Tu pedido llegó!</h3>
+              <p>{stage.note}</p>
+            </div>
+          </div>
+          <OrderItems items={o.ordenItem} />
+          <div className={styles.arrivedFoot}>
+            <Button onClick={() => onBuyAgain(o)} disabled={busy}>
+              {busy ? "Agregando…" : "Volver a comprar"}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <>
       <div className={styles.status}>
         <h3 className={`${styles.stage} ${styles[stage.tone]}`}>{stage.label}</h3>
         <p>{stage.note}</p>
@@ -47,6 +70,8 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
           </a>
         )}
       </div>
+        </>
+      )}
     </li>
   );
 }

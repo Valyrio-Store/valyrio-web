@@ -9,4 +9,5 @@ const api = USE_MOCK ? mock : http;
 export const getUsers = (...args) => api.getUsers(...args);
 export const updateUserStatus = (...args) => api.updateUserStatus(...args);
 
+export const updateUserRole = (...args) => http.updateUserRole(...args);
 export const createUser = (...args) => http.createUser(...args);

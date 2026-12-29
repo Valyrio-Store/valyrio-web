@@ -62,11 +62,16 @@
   background: var(--c-paper-2);
 }
 
-/* Escritorio: una sola línea por colección y la foto aparece al pasar el cursor */
+/* La miniatura fija solo se usa en escritorio; en móvil ya se ve `.rowImg` */
+.rowThumb {
+  display: none;
+}
+
+/* Escritorio: una sola línea por colección, con miniatura fija y foto grande al pasar el cursor */
 @media (min-width: 900px) {
   .row {
-    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 20rem) 7rem;
-    grid-template-areas: "num title text count";
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 20rem) 7rem 64px;
+    grid-template-areas: "num title text count thumb";
     column-gap: var(--space-5);
     padding-block: var(--space-5);
   }
@@ -76,6 +81,16 @@
   }
   .rowCount {
     text-align: right;
+  }
+  .rowThumb {
+    display: block;
+    grid-area: thumb;
+    width: 64px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--c-paper-2);
   }
   .rowImg {
     position: absolute;

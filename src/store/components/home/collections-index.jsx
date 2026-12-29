@@ -18,6 +18,7 @@ export function CollectionsIndex({ categories, loading }) {
               <span className={styles.rowTitle}>{c.label}</span>
               <span className={styles.rowText}>{c.blurb}</span>
               <span className={styles.rowCount}>{countLabel(c, loading)}</span>
+              {c.cover && <img className={styles.rowThumb} src={c.cover} alt="" loading="lazy" decoding="async" width="64" height="80" />}
               {c.cover && <img className={styles.rowImg} src={c.cover} alt="" loading="lazy" decoding="async" width="800" height="1000" />}
             </Link>
           </Reveal>

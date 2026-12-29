@@ -79,6 +79,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
           price,
           precioFabricacion: cost,
           categoria: form.categoria,
+          destacado: form.destacado,
           tallas,
           path: form.main,
           hoverPath: form.second,
@@ -88,6 +89,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
       } else {
         await createProduct(form.name.trim(), form.description.trim(), price, estado, tallas, [form.main, form.second].filter(Boolean), {
           categoria: form.categoria,
+          destacado: form.destacado,
           precioFabricacion: cost,
         });
         toast.success(`«${form.name.trim()}» agregado al catálogo`);

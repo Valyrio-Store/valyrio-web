@@ -1,123 +1,126 @@
-import { Alert, Box, Button, Divider, Snackbar, Typography } from "@mui/material";
-import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
-import LocalPhoneOutlinedIcon from "@mui/icons-material/LocalPhoneOutlined";
-import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
-import { PulseLoader } from "react-spinners";
-import ProfileHeader from "./profile-header";
-import AvatarPicker from "./avatar-picker";
-import ProfileField from "./profile-field";
-import SecurityCard from "./security-card";
+import { useId } from "react";
+import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined";
+import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
+import MarkEmailReadOutlinedIcon from "@mui/icons-material/MarkEmailReadOutlined";
+import TimerOutlinedIcon from "@mui/icons-material/TimerOutlined";
+import { Panel } from "../ui";
 import { avatarSrc, useProfileSettings } from "./use-profile-settings";
-import { cardSx } from "./styles";
+import "./profile-settings.css";
 
-/** Perfil del administrador: datos personales, foto, contacto y seguridad. */
+function Field({ label, error, children }) {
+  return (
+    <label className="ps-field" data-invalid={error ? "" : undefined}>
+      <span>{label}</span>
+      {children}
+      {error && <small role="alert">{error}</small>}
+    </label>
+  );
+}
+
+/** Perfil del administrador: foto, datos personales, contacto y seguridad. */
 export const ProfileSettings = () => {
   const p = useProfileSettings();
   const { formData, editable } = p;
+  const avatarId = useId();
+  const src = avatarSrc(p.imageUrl, formData.imagen);
 
   return (
-    <Box flex={1} display="flex" flexDirection="column" sx={{ width: "auto" }}>
-      <Box width="100%">
-        <Box sx={cardSx}>
-          <ProfileHeader editable={editable} onToggleEdit={p.toggleEditable} onGoToStore={p.goToStore} />
+    <>
+      <Panel
+        title="Información personal"
+        action={
+          <div className="ps-actions">
+            {editable && (
+              <button type="button" className="adm-btn adm-btn--primary adm-btn--sm" onClick={p.save} disabled={p.saving}>
+                {p.saving ? "Guardando…" : "Guardar cambios"}
+              </button>
+            )}
+            <button type="button" className="adm-btn adm-btn--sm" onClick={p.toggleEditable} disabled={p.saving}>
+              <EditOutlinedIcon /> {editable ? "Cancelar" : "Editar"}
+            </button>
+          </div>
+        }
+        style={{ marginBlockEnd: "1.25rem" }}
+        aria-busy={p.loading || undefined}
+      >
+        {p.loading ? (
+          <div className="ps-grid" aria-label="Cargando perfil">
+            <span className="adm-skel" style={{ blockSize: 120, inlineSize: 120, borderRadius: "50%" }} />
+            <span className="adm-skel" style={{ blockSize: 160 }} />
+          </div>
+        ) : (
+          <form className="ps-grid" onSubmit={p.save} noValidate>
+            <div className="ps-avatar">
+              <label className="ps-avatar__pic" htmlFor={avatarId} title="Cambiar foto">
+                {src ? <img src={src} alt="" /> : <span aria-hidden="true">{formData.nombres?.[0]?.toUpperCase() || "?"}</span>}
+                <span className="ps-avatar__cam">
+                  <PhotoCameraOutlinedIcon />
+                </span>
+              </label>
+              <input id={avatarId} ref={p.fileInputRef} type="file" accept="image/*" className="sr-only" onChange={p.handleImageChange} />
+              {p.selectedFile ? (
+                <button type="button" className="adm-btn adm-btn--primary adm-btn--sm" onClick={p.uploadImage} disabled={p.saving}>
+                  Guardar foto
+                </button>
+              ) : (
+                <span className="faint">JPG, PNG o WebP</span>
+              )}
+            </div>
 
-          <Divider sx={{ mt: 2 }} />
+            <div className="ps-fields">
+              <Field label="Nombres" error={p.errors.nombres}>
+                <input className="adm-input" value={formData.nombres} onChange={p.setField("nombres")} disabled={!editable} autoComplete="given-name" />
+              </Field>
+              <Field label="Apellidos" error={p.errors.apellidos}>
+                <input className="adm-input" value={formData.apellidos} onChange={p.setField("apellidos")} disabled={!editable} autoComplete="family-name" />
+              </Field>
+              <Field label="Correo" error={p.errors.correo}>
+                <input className="adm-input" type="email" value={formData.correo} onChange={p.setField("correo")} disabled={!editable} autoComplete="email" />
+              </Field>
+              <Field label="Teléfono" error={p.errors.telefono}>
+                <input className="adm-input" type="tel" value={formData.telefono} onChange={p.setField("telefono")} disabled={!editable} autoComplete="tel" />
+              </Field>
+              <Field label="Dirección" error={p.errors.direccion}>
+                <textarea className="adm-input ps-wide" rows={3} value={formData.direccion} onChange={p.setField("direccion")} disabled={!editable} autoComplete="street-address" />
+              </Field>
+              <Field label="Rol">
+                <input className="adm-input" value={formData.rol} disabled />
+              </Field>
+            </div>
+          </form>
+        )}
+      </Panel>
 
-          {p.loading ? (
-            <Box display="flex" flexDirection="column" alignItems="center" py={4}>
-              <PulseLoader color="var(--a-text)" />
-              <Typography variant="body2" mt={2}>
-                Cargando usuario...
-              </Typography>
-            </Box>
-          ) : (
-            <>
-              <Box display="flex" gap={3} mt={4} flexDirection={{ xs: "column", sm: "row" }} alignItems={{ xs: "center", sm: "flex-start" }}>
-                {" "}
-                <AvatarPicker
-                  src={avatarSrc(p.imageUrl, formData?.imagen)}
-                  initial={formData?.nombres?.[0]}
-                  inputRef={p.fileInputRef}
-                  onPick={p.pickImage}
-                  onChange={p.handleImageChange}
-                  showSave={Boolean(p.selectedFile)}
-                  onSave={p.uploadImage}
-                />
-                {/* Datos personales */}
-                <Box display="flex" flexDirection="column" gap={2} flex={1} width={{ xs: "100%", sm: "auto" }}>
-                  <Box display="flex" gap={2}>
-                    <Box flex={1}>
-                      <ProfileField label="Nombres" value={formData?.nombres} onChange={p.setField("nombres")} disabled={!editable} />
-                    </Box>
-                    <Box flex={1}>
-                      <ProfileField label="Apellidos" value={formData?.apellidos} onChange={p.setField("apellidos")} disabled={!editable} />
-                    </Box>
-                  </Box>
-                  <Box>
-                    <ProfileField label="Rol" value={formData?.rol} disabled />
-                  </Box>
-                </Box>
-              </Box>
-
-              <Divider sx={{ mt: 2 }} />
-
-              {/* Contacto y dirección */}
-              <Box mt={2}>
-                <Box display="flex" gap={3}>
-                  <Box flex={1}>
-                    <ProfileField
-                      label="Email"
-                      icon={<EmailOutlinedIcon sx={{ color: "var(--a-text)", mr: 1 }} />}
-                      value={formData?.correo}
-                      onChange={p.setField("correo")}
-                      disabled={!editable}
-                      sx={{ mb: 2 }}
-                    />
-                  </Box>
-                  <Box flex={1}>
-                    <ProfileField
-                      label="Teléfono"
-                      icon={<LocalPhoneOutlinedIcon sx={{ mr: 1 }} />}
-                      value={formData?.telefono}
-                      onChange={p.setField("telefono")}
-                      disabled={!editable}
-                      sx={{ mb: 2 }}
-                    />
-                  </Box>
-                </Box>
-
-                <ProfileField
-                  label="Dirección"
-                  icon={<LocationOnOutlinedIcon sx={{ mr: 1 }} />}
-                  value={formData?.direccion}
-                  onChange={p.setField("direccion")}
-                  disabled={!editable}
-                  multiline
-                  name="direccion"
-                  minRows={3}
-                  sx={{ mb: 2 }}
-                />
-                {editable && (
-                  <Box display="flex" justifyContent="flex-end" mt={2}>
-                    <Button variant="contained" type="submit" onClick={p.save} sx={{ backgroundColor: "var(--a-primary)", textTransform: "none" }}>
-                      Guardar cambios
-                    </Button>
-                  </Box>
-                )}
-              </Box>
-            </>
-          )}
-        </Box>
-
-        <SecurityCard onSendRecoveryEmail={p.sendRecoveryEmail} />
-      </Box>
-
-      <Snackbar sx={{ mt: 8 }} open={p.notice.open} autoHideDuration={6000} onClose={p.closeMessage} anchorOrigin={{ vertical: "top", horizontal: "right" }}>
-        <Alert onClose={p.closeMessage} severity={p.notice.type} sx={{ width: "100%" }}>
-          {p.notice.message}
-        </Alert>
-      </Snackbar>
-    </Box>
+      <Panel title="Seguridad" style={{ marginBlockEnd: "1.25rem" }}>
+        <ul className="ps-sec">
+          <li>
+            <span className="ps-sec__icon">
+              <MarkEmailReadOutlinedIcon />
+            </span>
+            <div>
+              <b>Contraseña</b>
+              <p className="muted">Te enviamos un enlace a {formData.correo || "tu correo"} para que elijas una nueva.</p>
+            </div>
+            <button type="button" className="adm-btn" onClick={p.sendRecoveryEmail} disabled={p.sendingReset}>
+              {p.sendingReset ? "Enviando…" : "Cambiar contraseña"}
+            </button>
+          </li>
+          <li>
+            <span className="ps-sec__icon">
+              <TimerOutlinedIcon />
+            </span>
+            <div>
+              <b>Sesión</b>
+              <p className="muted">Por seguridad la sesión se cierra a los 15 minutos y hay que iniciar sesión de nuevo.</p>
+            </div>
+            <span className="ps-sec__tag">
+              <ShieldOutlinedIcon /> Activa
+            </span>
+          </li>
+        </ul>
+      </Panel>
+    </>
   );
 };
 

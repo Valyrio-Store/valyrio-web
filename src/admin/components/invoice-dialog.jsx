@@ -119,6 +119,25 @@ export default function InvoiceDialog({ facturaId, open, onClose }) {
                     <td data-align="end">{money(it.subtotal_usd)}</td>
                   </tr>
                 ))}
+                {factura.envio && (
+                  <tr>
+                    <td colSpan={3}>
+                      Envío{factura.envio.zona && <span className="muted"> ({factura.envio.zona})</span>}
+                    </td>
+                    <td data-align="end">{money(factura.envio.monto)}</td>
+                  </tr>
+                )}
+                {factura.dedicatoria && (
+                  <tr>
+                    <td colSpan={3}>
+                      Dedicatoria escrita a mano
+                      <div className="adm-cell-sub" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                        “{factura.dedicatoria.mensaje}”
+                      </div>
+                    </td>
+                    <td data-align="end">{money(factura.dedicatoria.monto)}</td>
+                  </tr>
+                )}
               </tbody>
             </table>
             <div className="adm-doc__total">

@@ -12,6 +12,7 @@ function EmailsManager() {
   const [branding, setBranding] = useState(null);
   const [selected, setSelected] = useState("welcome");
   const [error, setError] = useState("");
+  const [device, setDevice] = useState("desktop"); // vista previa de escritorio o móvil; se conserva al cambiar de correo
 
   const load = useCallback(() => {
     Promise.all([getEmailTemplates(), getEmailBranding()])
@@ -28,17 +29,23 @@ function EmailsManager() {
 
   return (
     <>
-      <PageHeader title="Correos" subtitle="Cambia lo que dicen los correos que reciben tus clientes, su logo y los datos de la tienda." />
+      <PageHeader title="Correos" subtitle="Lo que dicen los correos que reciben tus clientes, su logo y los datos de la tienda." />
       {error && <p className="adm-empty" role="alert">{error}</p>}
       {!templates || !branding ? (
-        !error && <span className="adm-skel" style={{ blockSize: 320, display: "block" }} />
+        !error && (
+          <div className="em-layout" aria-busy="true" aria-label="Cargando correos">
+            <span className="adm-skel em-sk-list" />
+            <span className="adm-skel em-sk-stage" />
+            <span className="adm-skel em-sk-side" />
+          </div>
+        )
       ) : (
         <div className="em-layout">
           <EmailList templates={templates} selected={selected} onSelect={setSelected} />
           {selected === "__brand" ? (
             <BrandingEditor branding={branding} onChanged={setBranding} />
           ) : (
-            current && <EmailEditor key={current.key} template={current} branding={branding} onChanged={replace} onBrandingChanged={setBranding} />
+            current && <EmailEditor key={current.key} template={current} branding={branding} device={device} onDevice={setDevice} onChanged={replace} onBrandingChanged={setBranding} />
           )}
         </div>
       )}

@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { previewEmailTemplate, resetEmailTemplate, sendTestEmail, updateEmailBranding, updateEmailTemplate, uploadEmailLogo } from "../../../api/emails";
 import { makeEditable } from "./inline-editing";
-import { Panel } from "../ui";
 
 const FIELDS = [
   { id: "subject", label: "Asunto", hint: "Lo que se ve en la bandeja de entrada.", rows: 1 },
@@ -17,7 +16,7 @@ const FIELDS = [
 const toDraft = (template) => Object.fromEntries(FIELDS.map((f) => [f.id, template.copy[f.id]]));
 
 /** Editor de un correo: textos, variables, vista previa en vivo, prueba y restauración. */
-export default function EmailEditor({ template, branding, onChanged, onBrandingChanged }) {
+export default function EmailEditor({ template, branding, device, onDevice, onChanged, onBrandingChanged }) {
   const [draft, setDraft] = useState(() => toDraft(template));
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
@@ -191,108 +190,125 @@ export default function EmailEditor({ template, branding, onChanged, onBrandingC
   const restoreField = useCallback((id) => setDraft((d) => ({ ...d, [id]: template.defaults[id] })), [template]);
 
   const hiddenFields = FIELDS.filter((f) => ["intro", "message", "closing"].includes(f.id) && draft[f.id].trim() === "");
-  const actions = (
-    <div className="em-actions">
-      <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={busy || dirty.length === 0}>
-        Guardar cambios
-      </button>
-      <button type="button" className="adm-btn" onClick={test} disabled={busy}>
-        Enviarme una prueba
-      </button>
-      <button type="button" className="adm-btn adm-btn--ghost" onClick={restore} disabled={busy || template.customized.length === 0}>
-        Restaurar original
-      </button>
-      {dirty.length > 0 && <span className="em-hint">Tienes cambios sin guardar</span>}
-    </div>
-  );
 
   return (
-    <div className="em-editor">
-      <Panel
-        title={template.name}
-        action={
-          template.canDisable ? (
-            <button type="button" className="adm-btn adm-btn--sm" onClick={toggle} disabled={busy}>
-              {template.enabled ? "Desactivar correo" : "Activar correo"}
-            </button>
+    <>
+      <section className="em-stage" aria-label={`Vista previa: ${template.name}`}>
+        <div className="em-stage__bar">
+          <p className="em-hint">
+            <b>Haz clic en cualquier texto del correo para cambiarlo</b>, o en el logo para subir otro.
+          </p>
+          <div className="adm-seg" role="group" aria-label="Tamaño de la vista previa">
+            <button type="button" aria-pressed={device === "desktop"} onClick={() => onDevice("desktop")}>Escritorio</button>
+            <button type="button" aria-pressed={device === "mobile"} onClick={() => onDevice("mobile")}>Móvil</button>
+          </div>
+        </div>
+        <div className="em-preview" data-device={device}>
+          <input ref={logoInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) uploadLogo(f); }} />
+          {preview ? (
+            /* allow-scripts sin allow-same-origin: el script solo edita textos y no toca la sesión del panel */
+            <iframe ref={frame} title={`Vista previa editable: ${template.name}`} srcDoc={editableHtml} sandbox="allow-scripts" />
+          ) : (
+            <span className="adm-skel" style={{ blockSize: "100%", display: "block" }} />
+          )}
+        </div>
+        <p className="em-hint em-stage__foot">
+          Con datos de ejemplo (Ana, VAL-000123…): los de verdad los pone la tienda al enviarlo. El lema y la nota al pie cambian en todos los correos y se guardan al instante.
+        </p>
+      </section>
+
+      <aside className="em-side" aria-label="Ajustes del correo">
+        <header className="em-side__head">
+          <h2>{template.name}</h2>
+          <p className="em-hint">
+            <b>Cuándo se envía:</b> {template.trigger}
+          </p>
+        </header>
+
+        <div className="em-side__row">
+          <span>Correo activo</span>
+          {template.canDisable ? (
+            <div className="adm-seg" role="group" aria-label="Correo activo">
+              <button type="button" aria-pressed={template.enabled} onClick={() => !template.enabled && toggle()} disabled={busy}>Sí</button>
+              <button type="button" aria-pressed={!template.enabled} onClick={() => template.enabled && toggle()} disabled={busy}>No</button>
+            </div>
           ) : (
             <span className="em-hint">Siempre se envía</span>
-          )
-        }
-      >
-        <p className="em-hint" style={{ margin: "0 0 0.75rem" }}>
-          <b>Cuándo se envía:</b> {template.trigger} {!template.enabled && <b>(Ahora está desactivado.)</b>}
-        </p>
-        {actions}
-      </Panel>
+          )}
+        </div>
 
-      <Panel title="Edita el correo directamente" flush>
-        <div className="em-canvas-tools">
-          <p className="em-hint" style={{ margin: 0 }}>
-            <b>Haz clic en cualquier texto del correo para cambiarlo</b>, o en el logo para subir otro. Lo que escribas se ve al instante.
-          </p>
+        <div className="em-label">
+          <div className="em-label__top">
+            <label htmlFor="em-subject-inline">Asunto</label>
+            {draft.subject !== template.defaults.subject && (
+              <button type="button" className="em-link" onClick={() => restoreField("subject")}>Usar original</button>
+            )}
+          </div>
+          <input
+            id="em-subject-inline"
+            className="adm-input"
+            ref={(el) => (inputs.current.subject = el)}
+            value={draft.subject}
+            onFocus={() => (focused.current = "subject")}
+            onChange={set("subject")}
+          />
+          {preview && <span className="em-hint">Se verá: {preview.subject}</span>}
+          {errors.subject && <span className="em-error" role="alert">{errors.subject}</span>}
+        </div>
+
+        <div className="em-side__block">
+          <p className="em-side__label">Datos automáticos</p>
           <div className="em-vars" aria-label="Variables disponibles">
-            <span className="em-hint">Dato automático (clic para insertarlo donde estás escribiendo):</span>
             {template.variables.map((v) => (
               <button key={v.name} type="button" className="em-var" title={`${v.description}. Ej.: ${v.example}`} onMouseDown={(e) => e.preventDefault()} onClick={() => insertVariable(v.name)}>
                 {`{{${v.name}}}`}
               </button>
             ))}
           </div>
-          <div className="em-label" style={{ margin: 0 }}>
-            <div className="em-label__top">
-              <label htmlFor="em-subject-inline">Asunto</label>
-              {draft.subject !== template.defaults.subject && (
-                <button type="button" className="em-link" onClick={() => restoreField("subject")}>Usar texto original</button>
-              )}
-            </div>
-            <input
-              id="em-subject-inline"
-              className="adm-input"
-              ref={(el) => (inputs.current.subject = el)}
-              value={draft.subject}
-              onFocus={() => (focused.current = "subject")}
-              onChange={set("subject")}
-            />
-            {preview && <span className="em-hint">Se verá: {preview.subject}</span>}
-            {errors.subject && <span className="em-error" role="alert">{errors.subject}</span>}
-          </div>
-          {hiddenFields.length > 0 && (
+          <span className="em-hint">Clic para insertarlo donde estás escribiendo.</span>
+        </div>
+
+        {hiddenFields.length > 0 && (
+          <div className="em-side__block">
+            <p className="em-side__label">Textos opcionales</p>
             <div className="em-vars">
-              <span className="em-hint">Textos vacíos (no se muestran). Agregar:</span>
               {hiddenFields.map((f) => (
                 <button key={f.id} type="button" className="em-var" onClick={() => setDraft((d) => ({ ...d, [f.id]: "Escribe aquí tu texto" }))}>
                   + {f.label}
                 </button>
               ))}
             </div>
-          )}
-          {Object.entries(errors).filter(([id]) => id !== "subject").map(([id, msg]) => (
-            <span key={id} className="em-error" role="alert">{FIELDS.find((f) => f.id === id)?.label ?? id}: {msg}</span>
-          ))}
-          {previewError && <p className="em-error" role="alert" style={{ margin: 0 }}>{previewError}</p>}
-        </div>
-        <div className="em-preview">
-          <input ref={logoInput} type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) uploadLogo(f); }} />
-          {/* allow-scripts sin allow-same-origin: el script solo edita textos y no toca la sesión del panel */}
-          <iframe ref={frame} title={`Vista previa editable: ${template.name}`} srcDoc={editableHtml} sandbox="allow-scripts" />
-        </div>
-        <p className="em-hint" style={{ padding: "0.5rem 0.75rem" }}>
-          Con datos de ejemplo (Ana, VAL-000123…): los de verdad los pone la tienda al enviarlo. El lema y la nota al pie cambian en todos los correos y se guardan al instante.
-        </p>
-      </Panel>
+          </div>
+        )}
 
-      <details className="em-details">
-        <summary>Ver todos los campos en formulario</summary>
-        <Panel title="Textos">
-          <div className="em-form" style={{ padding: 0 }}>
+        {Object.entries(errors).filter(([id]) => id !== "subject").map(([id, msg]) => (
+          <span key={id} className="em-error" role="alert">{FIELDS.find((f) => f.id === id)?.label ?? id}: {msg}</span>
+        ))}
+        {previewError && <p className="em-error" role="alert" style={{ margin: 0 }}>{previewError}</p>}
+
+        <div className="em-side__actions">
+          <button type="button" className="adm-btn adm-btn--primary" onClick={save} disabled={busy || dirty.length === 0}>
+            Guardar cambios
+          </button>
+          <button type="button" className="adm-btn" onClick={test} disabled={busy}>
+            Enviarme una prueba
+          </button>
+          <button type="button" className="adm-btn adm-btn--ghost" onClick={restore} disabled={busy || template.customized.length === 0}>
+            Restaurar original
+          </button>
+          {dirty.length > 0 && <span className="em-hint" role="status">Tienes cambios sin guardar</span>}
+        </div>
+
+        <details className="em-details">
+          <summary>Ver todos los campos en formulario</summary>
+          <div className="em-form" style={{ padding: "0.5rem 0 0" }}>
             {FIELDS.filter((f) => f.id !== "subject").map((f) => (
               <div key={f.id} className="em-label">
                 <div className="em-label__top">
                   <label htmlFor={`em-${f.id}`}>{f.label}</label>
                   {draft[f.id] !== template.defaults[f.id] && (
                     <button type="button" className="em-link" onClick={() => restoreField(f.id)}>
-                      Usar texto original
+                      Usar original
                     </button>
                   )}
                 </div>
@@ -305,8 +321,8 @@ export default function EmailEditor({ template, branding, onChanged, onBrandingC
               </div>
             ))}
           </div>
-        </Panel>
-      </details>
-    </div>
+        </details>
+      </aside>
+    </>
   );
 }

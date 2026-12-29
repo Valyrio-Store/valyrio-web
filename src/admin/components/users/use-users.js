@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
-import { getUsers, updateUserStatus } from "../../../api/users";
+import { getUsers, updateUserRole, updateUserStatus } from "../../../api/users";
 import { getAllOrders } from "../../../api/orders";
 import { fullName, spentByCustomer, userKpis } from "./user-utils";
 
@@ -11,6 +11,7 @@ export function useUsers() {
   const [selected, setSelected] = useState(null);
   const [toggling, setToggling] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [changingRole, setChangingRole] = useState(null); // { user, role }
 
   const load = useCallback(() => {
     getUsers()
@@ -43,5 +44,21 @@ export function useUsers() {
     }
   };
 
-  return { reload: load, users, orders, gasto, kpi, selected, setSelected, toggling, setToggling, busy, confirmToggle };
+  const confirmRole = async () => {
+    const { user, role } = changingRole;
+    setBusy(true);
+    try {
+      const updated = await updateUserRole(user.usuario_fk, role);
+      toast.success(`${fullName(user)} ahora es ${updated.rol === "Admin" ? "administrador" : updated.rol === "Courier" ? "motorizado" : "cliente"}`);
+      setSelected((s) => (s && s.usuario_fk === user.usuario_fk ? { ...s, rol: updated.rol, roleId: updated.roleId } : s));
+      setChangingRole(null);
+      load();
+    } catch (e) {
+      toast.error(e.message || "No se pudo cambiar el rol");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return { changingRole, setChangingRole, confirmRole, reload: load, users, orders, gasto, kpi, selected, setSelected, toggling, setToggling, busy, confirmToggle };
 }

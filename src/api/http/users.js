@@ -34,6 +34,9 @@ export const updateUserStatus = async (estado, userId) => {
   return { message: "Estado actualizado correctamente" };
 };
 
+/** Cambia el rol de una cuenta (solo admin). `role`: "admin" | "customer" | "courier". */
+export const updateUserRole = async (userId, role) => toUser(unwrap(await Api.patch(`/users/${userId}/role`, { role })));
+
 /** Alta de administradores y motorizados (solo admin). `role`: "admin" | "courier". */
 export const createUser = async ({ nombres, apellidos, correo, direccion, telefono, contrasena, role, imagen }) => {
   const body = {

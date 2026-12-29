@@ -19,6 +19,8 @@ const EXACT = {
   "The order was changed by someone else. Reload it and try again": "Alguien más modificó el pedido. Recárgalo e inténtalo de nuevo.",
   "The user is not an active courier": "Ese usuario no es un motorizado activo.",
   "This email cannot be switched off": "Este correo no se puede desactivar.",
+  "You cannot change your own role": "No puedes cambiar tu propio rol.",
+  "This courier still has orders to deliver. Reassign them first": "Este motorizado todavía tiene pedidos por entregar. Reasígnalos primero.",
   "You cannot change your own status": "No puedes cambiar tu propio estado.",
   "Request validation failed": "Revisa los datos ingresados.",
   "Internal server error": "Ocurrió un error en el servidor. Inténtalo de nuevo.",

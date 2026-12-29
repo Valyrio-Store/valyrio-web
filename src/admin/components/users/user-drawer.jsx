@@ -7,12 +7,13 @@ import { amountOf, fromNow } from "../../lib/format";
 import { isPaid } from "../../lib/orders";
 import UserOrdersList from "./user-orders-list";
 import UserStatus from "./user-status";
+import RoleSection from "./role-section";
 import { avatarSrc, fullName, isActive, roleLabel, waLink } from "./user-utils";
 
 const labelStyle = { fontSize: "0.75rem" };
 
 /** Panel lateral con el detalle de un cliente: contacto, compras y órdenes. */
-export default function UserDrawer({ user, orders, onClose, onToggle }) {
+export default function UserDrawer({ user, orders, currentUserId, onClose, onToggle, onChangeRole }) {
   const propias = useMemo(() => (orders ?? []).filter((o) => user && o.cliente === fullName(user)), [orders, user]);
   const gastado = propias.filter(isPaid).reduce((s, o) => s + amountOf(o), 0);
   return (
@@ -66,7 +67,9 @@ export default function UserDrawer({ user, orders, onClose, onToggle }) {
               <dd style={{ margin: 0 }}>{user.direccion || "—"}</dd>
             </dl>
 
-            <h3 style={{ fontSize: "0.875rem", fontWeight: 600, margin: "0 0 0.5rem" }}>Órdenes ({propias.length})</h3>
+            {onChangeRole && <RoleSection key={`${user.usuario_fk}-${user.roleId}`} user={user} isSelf={String(user.usuario_fk) === String(currentUserId)} onContinue={onChangeRole} />}
+
+            <h3 style={{ fontSize: "0.875rem", fontWeight: 600, margin: "1rem 0 0.5rem" }}>Órdenes ({propias.length})</h3>
             <UserOrdersList orders={propias} />
           </div>
           <div style={{ padding: "0.75rem 1rem", borderBlockStart: "1px solid var(--a-border)" }}>

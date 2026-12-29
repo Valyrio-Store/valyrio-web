@@ -23,9 +23,10 @@ const TABS = [
   ["perfil", "Perfil"],
   ["seguridad", "Seguridad"],
   ["preferencias", "Preferencias"],
+  ["tienda", "Tienda"],
 ];
 
-export const ProfileSettings = ({ preferences }) => {
+export const ProfileSettings = ({ preferences, store }) => {
   const [tab, setTab] = useState("perfil");
   const p = useProfileSettings();
   const { formData, editable } = p;
@@ -147,6 +148,10 @@ export const ProfileSettings = ({ preferences }) => {
 
       <div role="tabpanel" hidden={tab !== "preferencias"}>
         {preferences}
+      </div>
+
+      <div role="tabpanel" hidden={tab !== "tienda"}>
+        {store}
       </div>
     </>
   );

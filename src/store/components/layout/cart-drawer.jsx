@@ -9,13 +9,15 @@ import { CartLine } from "../product/cart-line";
 import { CartUpsell } from "../product/cart-upsell";
 import { GiftOptions } from "../product/gift-options";
 import { totalsFor } from "../../lib/cart";
+import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 import drawer from "./drawer.module.css";
 import styles from "./cart-drawer.module.css";
 
 export function CartDrawer() {
-  const { items, total, count, isOpen, close, loading } = useCart();
+  const { items, total, count, isOpen, close, loading, extras } = useCart();
   const dialog = useDialog(isOpen, close);
-  const { grand } = totalsFor(total);
+  const fee = useDedicationFee();
+  const { grand } = totalsFor(total, 0, dedicationCost(extras, fee));
 
   return (
     <dialog {...dialog} className={drawer.drawer} aria-labelledby="cart-title">

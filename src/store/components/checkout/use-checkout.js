@@ -6,6 +6,7 @@ import { capturePaypalOrder, createOrder, createPaypalOrder } from "../../../api
 import { USE_MOCK } from "../../../config/app";
 import { getShippingZones } from "../../../api/shipping";
 import { totalsFor } from "../../lib/cart";
+import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 import { paymentSplit } from "../../lib/custom-order";
 import { DEFAULT_PAYMENT, contactFromProfile, validate } from "./checkout-rules";
 
@@ -13,9 +14,11 @@ import { DEFAULT_PAYMENT, contactFromProfile, validate } from "./checkout-rules"
 export function useCheckout() {
   const { items, total, clear, extras, setExtras } = useCart();
   const [zonas, setZonas] = useState([]);
-  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: extras.message || "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
+  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
   const zona = zonas.find((z) => String(z.id) === String(values.zonaId)) ?? null;
-  const { shipping, grand } = totalsFor(total, zona?.priceNio ?? 0);
+  const fee = useDedicationFee();
+  const dedication = dedicationCost(extras, fee);
+  const { shipping, grand } = totalsFor(total, zona?.priceNio ?? 0, dedication);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(null);
@@ -44,6 +47,11 @@ export function useCheckout() {
   const isValid = () => {
     const errs = validate(values);
     setErrors(errs);
+    // Con la dedicatoria activada el mensaje es obligatorio: se cobra solo si hay texto, y así no se pierde sin querer.
+    if (extras.gift && !extras.message.trim()) {
+      toast.error("Escribe tu dedicatoria o desactívala en el carrito.");
+      return false;
+    }
     const first = Object.keys(errs)[0];
     if (first) document.querySelector(`[name="${first}"]`)?.focus();
     return !first;
@@ -63,7 +71,7 @@ export function useCheckout() {
     if (!USE_MOCK && values.pago === "paypal") return;
     setSubmitting(true);
     try {
-      const orden = await createOrder({ items, cliente: { ...values, zona }, plan: hasEncargo ? values.plan : undefined });
+      const orden = await createOrder({ items, cliente: { ...values, zona }, plan: hasEncargo ? values.plan : undefined, dedicatoria: extras.gift ? extras.message.trim() : undefined });
       await finish(orden);
     } catch (error) {
       toast.error(error.message || "No se pudo crear el pedido");
@@ -75,7 +83,7 @@ export function useCheckout() {
   /** PayPal paso 1: la API arma el cobro desde el carrito (el front no manda montos). */
   const startPaypal = async () => {
     if (!isValid()) throw new Error("Revisa los datos del formulario");
-    return createPaypalOrder({ ...values, zona });
+    return createPaypalOrder({ ...values, zona }, extras.gift ? extras.message.trim() : undefined);
   };
 
   /** PayPal paso 2: la API verifica el pago con PayPal y crea el pedido. */
@@ -90,5 +98,5 @@ export function useCheckout() {
     }
   };
 
-  return { items, total, zonas, zona, shipping, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
+  return { items, total, zonas, zona, shipping, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
 }

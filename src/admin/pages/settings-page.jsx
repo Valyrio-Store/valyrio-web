@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import StoreSettings from "../components/store-settings";
 import ProfileSettings from "../components/profile-settings/profile-settings";
 import { PageHeader, Panel } from "../components/ui";
 import { originFromEvent, setColorPreference, useColorMode } from "../../lib/color-mode";
@@ -50,8 +51,9 @@ function WelcomeReplay() {
 export default function SettingsPage() {
   return (
     <>
-      <PageHeader title="Ajustes" subtitle="Tu perfil, la seguridad de la cuenta y la apariencia del panel." />
+      <PageHeader title="Ajustes" subtitle="Tu perfil, la seguridad de la cuenta, la apariencia del panel y los valores de la tienda." />
       <ProfileSettings
+        store={<StoreSettings />}
         preferences={
           <>
             <Appearance />

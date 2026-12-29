@@ -93,6 +93,22 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
               </div>
             </dl>
 
+            {order.dedicatoria && (
+              <div className="adm-panel" style={{ padding: "0.75rem", display: "grid", gap: "0.4rem" }} role="note">
+                <div className="adm-row" style={{ justifyContent: "space-between" }}>
+                  <b>🎁 Dedicatoria para escribir a mano</b>
+                  <button
+                    type="button"
+                    className="adm-btn adm-btn--sm"
+                    onClick={() => navigator.clipboard?.writeText(order.dedicatoria.message).then(() => toast.success("Dedicatoria copiada"))}
+                  >
+                    Copiar
+                  </button>
+                </div>
+                <p style={{ margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{order.dedicatoria.message}</p>
+              </div>
+            )}
+
             <ul className="adm-list adm-panel">
               {order.ordenItem.map((it) => (
                 <li key={it.orden_item_pk} className="adm-row" style={{ padding: "0.5rem 0.75rem", justifyContent: "space-between" }}>
@@ -103,6 +119,18 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
                   <span className="num">{money(it.subtotal_usd)}</span>
                 </li>
               ))}
+              {order.shipping?.amountNio > 0 && (
+                <li className="adm-row" style={{ padding: "0.5rem 0.75rem", justifyContent: "space-between" }}>
+                  <span>Envío{order.shipping.zone && <span className="muted"> ({order.shipping.zone})</span>}</span>
+                  <span className="num">{money(order.shipping.amountNio)}</span>
+                </li>
+              )}
+              {order.dedicatoria && (
+                <li className="adm-row" style={{ padding: "0.5rem 0.75rem", justifyContent: "space-between" }}>
+                  <span>Dedicatoria</span>
+                  <span className="num">{money(order.dedicatoria.amountNio)}</span>
+                </li>
+              )}
               <li className="adm-row" style={{ padding: "0.5rem 0.75rem", justifyContent: "space-between" }}>
                 <b>Total</b>
                 <b className="num">{money(order.total)}</b>

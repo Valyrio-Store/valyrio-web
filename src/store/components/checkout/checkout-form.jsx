@@ -46,7 +46,7 @@ export function CheckoutForm({ zonas, values, errors, set, onSubmit, submitting,
           <Field label="Zona de entrega" error={errors.zonaId} hint="Solo entregamos en Managua y alrededores. El envío depende de tu barrio." required>
             <ZoneSelect zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
           </Field>
-          <Field label="Dedicatoria (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="La escribimos a mano en la tarjeta de regalo" />
+          <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />
         </div>
       </fieldset>
 

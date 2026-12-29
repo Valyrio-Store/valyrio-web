@@ -10,6 +10,7 @@ import { CartUpsell } from "../components/product/cart-upsell";
 import { GiftOptions } from "../components/product/gift-options";
 import { OrderSummary } from "../components/product/order-summary";
 import { totalsFor } from "../lib/cart";
+import { dedicationCost, useDedicationFee } from "../lib/use-dedication-fee";
 import styles from "./cart-page.module.css";
 
 function CartSkeleton() {
@@ -44,8 +45,9 @@ function CartSkeleton() {
 
 export default function CartPage() {
   useDocumentTitle("Carrito");
-  const { items, total, count, loading } = useCart();
-  const { grand } = totalsFor(total);
+  const { items, total, count, loading, extras } = useCart();
+  const fee = useDedicationFee();
+  const { grand } = totalsFor(total, 0, dedicationCost(extras, fee));
 
   return (
     <div className="container">

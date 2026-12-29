@@ -6,12 +6,15 @@ import styles from "./order-summary.module.css";
 import { totalsFor } from "../../lib/cart";
 import { USE_MOCK } from "../../../config/app";
 import { personalizacionLabel } from "../../lib/custom-order";
+import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 
 const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(import.meta.env.VITE_PAYPAL_CLIENT_ID ? ["PayPal"] : [])];
 
 export function OrderSummary({ items, total, children, showItems = false, shipping = 0, zoneName, title = "Resumen del pedido", split }) {
   const { extras } = useCart();
-  const { grand } = totalsFor(total, shipping);
+  const fee = useDedicationFee();
+  const dedication = dedicationCost(extras, fee);
+  const { grand } = totalsFor(total, shipping, dedication);
   const titleId = useId();
   return (
     <aside className={styles.box} aria-labelledby={titleId}>
@@ -37,8 +40,8 @@ export function OrderSummary({ items, total, children, showItems = false, shippi
       <dl className={styles.rows}>
         <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
         <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>Según tu zona</span>}</dd></div>
-        {extras.gift && (
-          <div><dt>Empaque de regalo</dt><dd className={styles.free}>Gratis</dd></div>
+        {dedication > 0 && (
+          <div><dt>Dedicatoria</dt><dd><Price value={dedication} /></dd></div>
         )}
         <div className={styles.total}><dt>Total</dt><dd><Price value={grand} /></dd></div>
         {split?.saldo > 0 && (

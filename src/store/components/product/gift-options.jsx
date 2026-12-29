@@ -1,5 +1,7 @@
 import { useId } from "react";
 import { useCart } from "../../context/cart-context";
+import { useDedicationFee } from "../../lib/use-dedication-fee";
+import { Price } from "../ui/price";
 import styles from "./gift-options.module.css";
 
 const MAX = 160;
@@ -8,12 +10,15 @@ const MAX = 160;
 export function GiftOptions({ compact = false }) {
   const { extras, setExtras } = useCart();
   const id = useId();
+  const fee = useDedicationFee();
   return (
     <div className={`${styles.box} ${compact ? styles.compact : ""} ${extras.gift ? styles.on : ""}`}>
       <label className={styles.toggle} htmlFor={`${id}-gift`}>
         <span className={styles.text}>
-          <strong>Es para regalo</strong>
-          <small>Estuche, bolsa y tarjeta con tu dedicatoria. Sin costo.</small>
+          <strong>Agregar dedicatoria</strong>
+          <small>
+            Tarjeta escrita a mano con tu mensaje, para cualquier compra. {fee > 0 ? <>+<Price value={fee} /> al total.</> : "Sin costo."}
+          </small>
         </span>
         <input
           id={`${id}-gift`}
@@ -26,7 +31,7 @@ export function GiftOptions({ compact = false }) {
       </label>
       {extras.gift && (
         <div className={styles.message}>
-          <label htmlFor={`${id}-msg`}>Dedicatoria (la escribimos a mano)</label>
+          <label htmlFor={`${id}-msg`}>Tu mensaje (lo escribimos a mano)</label>
           <textarea
             id={`${id}-msg`}
             rows={compact ? 2 : 3}

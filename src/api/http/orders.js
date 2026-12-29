@@ -17,6 +17,8 @@ export const toOrder = (o) => ({
   delivery: o.delivery ?? { address: o.deliveryAddress ?? null, phone: null, notes: null },
   courier: o.courier ?? null,
   customer: o.customer ?? null,
+  shipping: o.shipping ?? null,
+  dedicatoria: o.dedication ?? null, // { message, amountNio } o null
   refundPending: Boolean(o.refundPending),
   tipo: "tienda",
   factura: o.invoiceId ? { factura_pk: o.invoiceId } : null,
@@ -48,6 +50,7 @@ const toRow = (o) => ({
   metodoPago: o.paymentMethod,
   motorizado: o.courier ?? null,
   direccion: o.deliveryAddress ?? null,
+  dedicatoria: Boolean(o.hasDedication),
 });
 
 const PAGE = 100;
@@ -103,15 +106,16 @@ const deliveryFrom = ({ direccion, zona, telefono, notas }) => ({
 });
 
 /** Pedido para coordinar el pago por WhatsApp. Devuelve el pedido y el link con el mensaje listo. */
-export const createOrder = async ({ cliente }) => {
+export const createOrder = async ({ cliente, dedicatoria }) => {
   const { order, whatsappUrl } = unwrap(
-    await Api.post("/orders", { paymentMethod: "whatsapp", delivery: deliveryFrom(cliente) })
+    await Api.post("/orders", { paymentMethod: "whatsapp", delivery: deliveryFrom(cliente), ...(dedicatoria ? { dedication: dedicatoria } : {}) })
   );
   return { ...toOrder(order), whatsappUrl };
 };
 
 /** Paso 1 de PayPal: la API calcula el monto desde el carrito y crea la orden en PayPal. */
-export const createPaypalOrder = async (cliente) => unwrap(await Api.post("/payments/paypal", { delivery: deliveryFrom(cliente) })).id;
+export const createPaypalOrder = async (cliente, dedicatoria) =>
+  unwrap(await Api.post("/payments/paypal", { delivery: deliveryFrom(cliente), ...(dedicatoria ? { dedication: dedicatoria } : {}) })).id;
 
 /** Paso 2 de PayPal: la API verifica el pago y crea el pedido. */
 export const capturePaypalOrder = async (paypalOrderId) =>

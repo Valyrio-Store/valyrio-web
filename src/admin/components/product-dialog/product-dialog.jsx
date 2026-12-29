@@ -181,7 +181,7 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                     className="adm-input pd-textarea"
                     rows={4}
                     value={form.description}
-                    placeholder="Ej.: Plata esterlina 925, no se oxida. Incluye estuche y tarjeta de dedicatoria."
+                    placeholder="Ej.: Plata esterlina 925, no se oxida. Incluye estuche."
                     {...textProps("desc", "description")}
                   />
                 </FormField>

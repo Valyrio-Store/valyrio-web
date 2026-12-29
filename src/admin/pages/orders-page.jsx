@@ -14,6 +14,11 @@ import { downloadCsv } from "../lib/export";
 import { CountMoney } from "../components/count-up";
 
 const ESTADOS = [["all", "Todos"], ...Object.entries(ORDER_STATUS).map(([id, s]) => [id, s.label])];
+const DEDICATORIA = [
+  ["all", "Todas"],
+  ["si", "Con dedicatoria"],
+  ["no", "Sin dedicatoria"],
+];
 const PERIODOS = [
   ["all", "Todo"],
   ["7", "Últimos 7 días"],
@@ -38,6 +43,7 @@ export default function OrdersPage() {
   const q = get("q", "");
   const estado = get("status", "all");
   const periodo = get("period", "all");
+  const dedicatoria = get("dedication", "all");
   const desde = get("from", "");
   const hasta = get("to", "");
 
@@ -63,10 +69,11 @@ export default function OrdersPage() {
       (o) =>
         (!needle || norm(`${o.codigo} ${o.cliente} ${o.productos}`).includes(needle)) &&
         (estado === "all" || o.estado === estado) &&
+        (dedicatoria === "all" || (dedicatoria === "si") === Boolean(o.dedicatoria)) &&
         (!range[0] || !dayjs(o.fecha).isBefore(range[0])) &&
         (!range[1] || !dayjs(o.fecha).isAfter(range[1]))
     );
-  }, [orders, q, estado, periodo, desde, hasta]);
+  }, [orders, q, estado, dedicatoria, periodo, desde, hasta]);
 
   const resumen = useMemo(() => {
     const pagadas = rows.filter(isPaid);
@@ -104,6 +111,9 @@ export default function OrdersPage() {
         <>
           <div className="mono adm-cell-main">{o.codigo}</div>
           <div className="adm-cell-sub">{PAYMENT_METHOD[o.metodoPago] ?? ""}</div>
+          {o.dedicatoria && (
+            <span className="adm-tag" title="Este pedido lleva tarjeta de dedicatoria: hay que escribirla a mano">🎁 Dedicatoria</span>
+          )}
         </>
       ),
     },
@@ -179,6 +189,7 @@ export default function OrdersPage() {
         filters={
           <>
             <FilterSelect label="Estado" value={estado} onChange={(v) => set("status", v, "all")} options={ESTADOS} />
+            <FilterSelect label="Dedicatoria" value={dedicatoria} onChange={(v) => set("dedication", v, "all")} options={DEDICATORIA} />
             <FilterSelect label="Periodo" value={periodo} onChange={(v) => set("period", v, "all")} options={PERIODOS} />
             {periodo === "range" && (
               <>

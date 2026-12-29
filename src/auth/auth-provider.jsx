@@ -3,6 +3,18 @@ import { AuthContext } from "./auth-context";
 import { authReducer } from "./auth-reducer";
 import { AUTH_ENABLED, USE_MOCK } from "../config/app";
 import { getProfile } from "../api/profile";
+import { onSessionExpired } from "../api/http/base-api";
+import { toast } from "sonner";
+
+/** Lee `exp` (segundos) del JWT sin verificar la firma: solo sirve para programar el cierre en pantalla. */
+const tokenExpiry = (token) => {
+  try {
+    const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    return typeof payload.exp === "number" ? payload.exp * 1000 : null;
+  } catch {
+    return null; // token de demo u otro formato: no hay vencimiento que vigilar
+  }
+};
 
 export const AuthProvider = ({ children }) => {
   const initialState = () => {
@@ -44,6 +56,31 @@ export const AuthProvider = ({ children }) => {
       alive = false;
     };
   }, [verified]);
+
+  const clearSession = () => {
+    dispatch({ type: "Logout" });
+    ["token", "user", "cart", "rol", "hasVisitedDashboard"].forEach((k) => localStorage.removeItem(k));
+  };
+
+  // Sesión vencida: la API respondió 401 o el reloj llegó al `exp` del token.
+  // Las rutas privadas redirigen solas a /login; en la tienda pública el usuario queda como invitado.
+  useEffect(() => {
+    if (USE_MOCK || !AUTH_ENABLED) return;
+    const expire = () => {
+      if (!localStorage.getItem("token")) return;
+      clearSession();
+      toast.info("Tu sesión venció. Inicia sesión de nuevo para continuar.", { id: "session-expired" });
+    };
+    const off = onSessionExpired(expire);
+    const exp = state.token ? tokenExpiry(state.token) : null;
+    // setTimeout no admite retrasos > 2^31 ms; con 15 min sobra, pero se limita por seguridad.
+    const timer = exp ? setTimeout(expire, Math.min(Math.max(exp - Date.now(), 0), 2_000_000_000)) : null;
+    return () => {
+      off();
+      if (timer) clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.token]);
 
   const loginUser = (token, userId, rol) => {
     dispatch({

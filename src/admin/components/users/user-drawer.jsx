@@ -7,7 +7,7 @@ import { amountOf, fromNow } from "../../lib/format";
 import { isPaid } from "../../lib/orders";
 import UserOrdersList from "./user-orders-list";
 import UserStatus from "./user-status";
-import RoleSection from "./role-section";
+import RoleSelect from "./role-section";
 import { avatarSrc, fullName, isActive, roleLabel, waLink } from "./user-utils";
 
 const labelStyle = { fontSize: "0.75rem" };
@@ -33,7 +33,7 @@ export default function UserDrawer({ user, orders, currentUserId, onClose, onTog
                 <div style={{ fontSize: "1.0625rem", fontWeight: 600 }}>{fullName(user)}</div>
                 <div className="muted">{user.correo}</div>
                 <div className="adm-row" style={{ gap: "0.75rem", marginBlockStart: 2 }}>
-                  <span className="muted">{roleLabel(user)}</span>
+                  {onChangeRole ? <RoleSelect user={user} isSelf={String(user.usuario_fk) === String(currentUserId)} onChange={onChangeRole} /> : <span className="muted">{roleLabel(user)}</span>}
                   <UserStatus user={user} />
                 </div>
               </div>
@@ -67,9 +67,7 @@ export default function UserDrawer({ user, orders, currentUserId, onClose, onTog
               <dd style={{ margin: 0 }}>{user.direccion || "—"}</dd>
             </dl>
 
-            {onChangeRole && <RoleSection key={`${user.usuario_fk}-${user.roleId}`} user={user} isSelf={String(user.usuario_fk) === String(currentUserId)} onContinue={onChangeRole} />}
-
-            <h3 style={{ fontSize: "0.875rem", fontWeight: 600, margin: "1rem 0 0.5rem" }}>Órdenes ({propias.length})</h3>
+            <h3 style={{ fontSize: "0.875rem", fontWeight: 600, margin: "0 0 0.5rem" }}>Órdenes ({propias.length})</h3>
             <UserOrdersList orders={propias} />
           </div>
           <div style={{ padding: "0.75rem 1rem", borderBlockStart: "1px solid var(--a-border)" }}>

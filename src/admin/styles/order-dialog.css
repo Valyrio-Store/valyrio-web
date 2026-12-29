@@ -62,7 +62,6 @@
   border-block-start: 1px solid var(--a-border);
   background: var(--a-subtle);
 }
-.od-note { max-inline-size: 280px; }
 .od-spacer { flex: 1; }
 /* Avance */
 .od-steps { display: flex; margin: 0; padding: 0; list-style: none; }
@@ -108,5 +107,4 @@
   .od-step span { display: none; }
   .od-step[data-current] span { display: block; position: absolute; inset-block-start: 30px; white-space: nowrap; }
   .od-progress { padding-block-end: 1.5rem; }
-  .od-note { max-inline-size: none; flex-basis: 100%; }
 }

@@ -82,6 +82,18 @@ export const AuthProvider = ({ children }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.token]);
 
+  // Otra pestaña inició o cerró sesión: el token es compartido, así que esta pestaña se recarga
+  // para mostrar siempre al mismo usuario que usa la API (evita pantalla de un rol con el token de otro).
+  useEffect(() => {
+    if (USE_MOCK || !AUTH_ENABLED) return;
+    const onStorage = (e) => {
+      if (e.storageArea !== localStorage) return;
+      if ((e.key === "token" || e.key === null) && e.newValue !== e.oldValue) window.location.reload();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+
   const loginUser = (token, userId, rol) => {
     dispatch({
       type: "Login",

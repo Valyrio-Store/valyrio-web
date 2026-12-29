@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 import PhotoCameraOutlinedIcon from "@mui/icons-material/PhotoCameraOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
@@ -19,7 +19,14 @@ function Field({ label, error, children }) {
 }
 
 /** Perfil del administrador: foto, datos personales, contacto y seguridad. */
-export const ProfileSettings = () => {
+const TABS = [
+  ["perfil", "Perfil"],
+  ["seguridad", "Seguridad"],
+  ["preferencias", "Preferencias"],
+];
+
+export const ProfileSettings = ({ preferences }) => {
+  const [tab, setTab] = useState("perfil");
   const p = useProfileSettings();
   const { formData, editable } = p;
   const avatarId = useId();
@@ -27,6 +34,37 @@ export const ProfileSettings = () => {
 
   return (
     <>
+      <header className="ps-hero">
+        <div className="ps-avatar">
+          <label className="ps-avatar__pic" htmlFor={avatarId} title="Cambiar foto">
+            {src ? <img src={src} alt="" /> : <span aria-hidden="true">{formData.nombres?.[0]?.toUpperCase() || "?"}</span>}
+            <span className="ps-avatar__cam">
+              <PhotoCameraOutlinedIcon />
+            </span>
+          </label>
+          <input id={avatarId} ref={p.fileInputRef} type="file" accept="image/*" className="sr-only" onChange={p.handleImageChange} />
+        </div>
+        <div className="ps-hero__who">
+          <h2>{`${formData.nombres} ${formData.apellidos}`.trim() || "Mi cuenta"}</h2>
+          <p>{formData.correo}</p>
+          <span className="ps-badge">{formData.rol || "—"}</span>
+        </div>
+        {p.selectedFile && (
+          <button type="button" className="adm-btn adm-btn--primary adm-btn--sm" onClick={p.uploadImage} disabled={p.saving}>
+            {p.saving ? "Guardando…" : "Guardar foto"}
+          </button>
+        )}
+      </header>
+
+      <div className="ps-tabs" role="tablist" aria-label="Secciones de ajustes">
+        {TABS.map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id} className="ps-tab" onClick={() => setTab(id)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" hidden={tab !== "perfil"}>
       <Panel
         title="Información personal"
         action={
@@ -45,29 +83,11 @@ export const ProfileSettings = () => {
         aria-busy={p.loading || undefined}
       >
         {p.loading ? (
-          <div className="ps-grid" aria-label="Cargando perfil">
-            <span className="adm-skel" style={{ blockSize: 120, inlineSize: 120, borderRadius: "50%" }} />
-            <span className="adm-skel" style={{ blockSize: 160 }} />
+          <div aria-label="Cargando perfil">
+            <span className="adm-skel" style={{ blockSize: 200 }} />
           </div>
         ) : (
-          <form className="ps-grid" onSubmit={p.save} noValidate>
-            <div className="ps-avatar">
-              <label className="ps-avatar__pic" htmlFor={avatarId} title="Cambiar foto">
-                {src ? <img src={src} alt="" /> : <span aria-hidden="true">{formData.nombres?.[0]?.toUpperCase() || "?"}</span>}
-                <span className="ps-avatar__cam">
-                  <PhotoCameraOutlinedIcon />
-                </span>
-              </label>
-              <input id={avatarId} ref={p.fileInputRef} type="file" accept="image/*" className="sr-only" onChange={p.handleImageChange} />
-              {p.selectedFile ? (
-                <button type="button" className="adm-btn adm-btn--primary adm-btn--sm" onClick={p.uploadImage} disabled={p.saving}>
-                  Guardar foto
-                </button>
-              ) : (
-                <span className="faint">JPG, PNG o WebP</span>
-              )}
-            </div>
-
+          <form className="ps-form" onSubmit={p.save} noValidate>
             <div className="ps-fields">
               <Field label="Nombres" error={p.errors.nombres}>
                 <input className="adm-input" value={formData.nombres} onChange={p.setField("nombres")} disabled={!editable} autoComplete="given-name" />
@@ -92,7 +112,10 @@ export const ProfileSettings = () => {
         )}
       </Panel>
 
-      <Panel title="Seguridad" style={{ marginBlockEnd: "1.25rem" }}>
+      </div>
+
+      <div role="tabpanel" hidden={tab !== "seguridad"}>
+      <Panel title="Seguridad">
         <ul className="ps-sec">
           <li>
             <span className="ps-sec__icon">
@@ -120,6 +143,11 @@ export const ProfileSettings = () => {
           </li>
         </ul>
       </Panel>
+      </div>
+
+      <div role="tabpanel" hidden={tab !== "preferencias"}>
+        {preferences}
+      </div>
     </>
   );
 };

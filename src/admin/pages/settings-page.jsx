@@ -51,9 +51,14 @@ export default function SettingsPage() {
   return (
     <>
       <PageHeader title="Ajustes" subtitle="Tu perfil, la seguridad de la cuenta y la apariencia del panel." />
-      <ProfileSettings />
-      <Appearance />
-      <WelcomeReplay />
+      <ProfileSettings
+        preferences={
+          <>
+            <Appearance />
+            <WelcomeReplay />
+          </>
+        }
+      />
     </>
   );
 }

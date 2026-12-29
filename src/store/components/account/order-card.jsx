@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { toast } from "sonner";
+import { getInvoiceById } from "../../../api/invoice";
+import { downloadInvoicePdf } from "../../lib/invoice-pdf";
 import { Price } from "../ui/price";
 import { Icon } from "../ui/icon";
 import { Button } from "../ui/button";
@@ -10,9 +14,21 @@ import styles from "./account.module.css";
 
 /** Un pedido: fecha y total, estado con su nota, seguimiento, productos y acción. */
 export function OrderCard({ order: o, busy, onBuyAgain }) {
+  const [downloading, setDownloading] = useState(false);
+  const invoiceId = o.factura?.factura_pk ?? null;
   const stage = orderStage(o);
   const steps = STEPS;
   const units = o.ordenItem.reduce((s, i) => s + i.cantidad, 0);
+  const downloadInvoice = async () => {
+    setDownloading(true);
+    try {
+      await downloadInvoicePdf(await getInvoiceById(invoiceId));
+    } catch {
+      toast.error("No pudimos descargar la factura. Inténtalo de nuevo.");
+    } finally {
+      setDownloading(false);
+    }
+  };
   const delivered = o.status === "delivered";
   return (
     <li className={styles.order}>
@@ -41,6 +57,11 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
             <Button onClick={() => onBuyAgain(o)} disabled={busy}>
               {busy ? "Agregando…" : "Volver a comprar"}
             </Button>
+            {invoiceId && (
+              <Button variant="secondary" onClick={downloadInvoice} disabled={downloading}>
+                {downloading ? "Descargando…" : "Descargar factura"}
+              </Button>
+            )}
           </div>
         </div>
       ) : (
@@ -63,6 +84,11 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
           <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero saber de mi pedido ${o.orderId}`)} target="_blank" rel="noreferrer noopener">
             Preguntar por WhatsApp
           </a>
+        )}
+        {invoiceId && o.status !== "delivered" && (
+          <button type="button" className={styles.textBtn} onClick={downloadInvoice} disabled={downloading}>
+            {downloading ? "Descargando…" : "Descargar factura"}
+          </button>
         )}
         {o.status === "pending_payment" && o.paymentMethod === "whatsapp" && (
           <a className={styles.textBtn} href={whatsappLink(`¡Hola! Quiero pagar mi pedido ${o.orderId}`)} target="_blank" rel="noreferrer noopener">

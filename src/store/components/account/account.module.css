@@ -420,6 +420,45 @@
   font-size: var(--fs-sm);
 }
 
+/* Pedido entregado: tarjeta de cierre en lugar del seguimiento */
+.arrived {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-lg);
+  background: var(--c-paper-2, transparent);
+}
+.arrivedHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+.arrivedHead p {
+  color: var(--c-gray-700);
+  font-size: var(--fs-sm);
+}
+.arrivedTitle {
+  font-size: var(--fs-xl, 1.5rem);
+  letter-spacing: -0.01em;
+}
+.arrivedCheck {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: var(--c-accent);
+  color: var(--c-ink);
+}
+.arrivedFoot {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--c-line);
+}
+
 /* ---------- Datos ---------- */
 .form {
   display: grid;

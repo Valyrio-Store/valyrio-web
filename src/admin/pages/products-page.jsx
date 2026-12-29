@@ -22,6 +22,12 @@ const ESTADOS = [
   ["encargo", "Por encargo"],
 ];
 
+const FAVORITOS = [
+  ["todos", "Todos"],
+  ["si", "Solo favoritos"],
+  ["no", "No favoritos"],
+];
+
 function margin(p) {
   const price = Number(p.price) || 0;
   const cost = Number(p.precioFabricacion) || 0;
@@ -33,6 +39,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState(null);
   const [categoria, setCategoria] = useState("todas");
   const [estado, setEstado] = useState("todos");
+  const [favorito, setFavorito] = useState("todos");
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
@@ -49,9 +56,12 @@ export default function ProductsPage() {
   const rows = useMemo(
     () =>
       (products ?? []).filter(
-        (p) => (categoria === "todas" || p.categoria === categoria) && (estado === "todos" || stockState(p).id === estado)
+        (p) =>
+          (categoria === "todas" || p.categoria === categoria) &&
+          (estado === "todos" || stockState(p).id === estado) &&
+          (favorito === "todos" || (favorito === "si") === Boolean(p.destacado))
       ),
-    [products, categoria, estado]
+    [products, categoria, estado, favorito]
   );
 
   const kpi = useMemo(() => {
@@ -91,7 +101,7 @@ export default function ProductsPage() {
         <div className="adm-row">
           <img className="adm-thumb" src={p.path} alt="" loading="lazy" />
           <div style={{ minInlineSize: 0 }}>
-            <div className="adm-cell-main">{p.name}</div>
+            <div className="adm-cell-main">{p.destacado && <span title="Favorito" aria-label="Favorito" style={{ color: "var(--adm-accent, #b8912f)", marginInlineEnd: 6 }}>★</span>}{p.name}</div>
             <div className="adm-cell-sub">{CATEGORY_LABELS[p.categoria] ?? "Sin categoría"}</div>
           </div>
         </div>
@@ -190,6 +200,7 @@ export default function ProductsPage() {
               options={[["todas", "Todas"], ...categorias.map((c) => [c, CATEGORY_LABELS[c] ?? c])]}
             />
             <FilterSelect label="Estado" value={estado} onChange={setEstado} options={ESTADOS} />
+            <FilterSelect label="Favoritos" value={favorito} onChange={setFavorito} options={FAVORITOS} />
           </>
         }
         toolbarEnd={

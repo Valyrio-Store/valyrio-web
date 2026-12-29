@@ -1,4 +1,5 @@
 import axios from "axios";
+import { translateApiMessage } from "./error-messages";
 
 const BASE_URL = import.meta.env.VITE_API_URL;
 
@@ -33,7 +34,7 @@ Api.interceptors.response.use(
       expiredListeners.forEach((fn) => fn());
     }
     const body = error.response?.data?.error;
-    const normalized = new Error(body?.message || error.message || "Error de conexión con el servidor");
+    const normalized = new Error(translateApiMessage(body?.message) || error.message || "Error de conexión con el servidor");
     normalized.status = error.response?.status;
     normalized.code = body?.code;
     normalized.details = body?.details;

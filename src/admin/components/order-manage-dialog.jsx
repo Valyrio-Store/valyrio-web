@@ -43,7 +43,6 @@ function Progress({ status }) {
 export default function OrderManageDialog({ orderId, open, onClose, onChanged }) {
   const [order, setOrder] = useState(null);
   const [couriers, setCouriers] = useState([]);
-  const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(() => getOrderDetail(orderId).then(setOrder).catch((e) => toast.error(e.message)), [orderId]);
@@ -51,7 +50,6 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
   useEffect(() => {
     if (!open || !orderId) return;
     setOrder(null);
-    setNote("");
     load();
     getUsers({ role: "courier", status: "active" })
       .then((r) => setCouriers(r.usuarios ?? []))
@@ -62,7 +60,6 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
     setBusy(true);
     try {
       setOrder(await fn());
-      setNote("");
       toast.success(okMessage);
       onChanged?.();
     } catch (e) {
@@ -72,7 +69,7 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
     }
   };
 
-  const change = (status) => run(() => updateOrderStatus(order.orden_pk, status, note.trim() || undefined), `Pedido ${statusOf(status).label.toLowerCase()}`);
+  const change = (status) => run(() => updateOrderStatus(order.orden_pk, status), `Pedido ${statusOf(status).label.toLowerCase()}`);
   const setCourier = (e) =>
     run(() => assignCourier(order.orden_pk, e.target.value ? Number(e.target.value) : null), e.target.value ? "Motorizado asignado" : "Motorizado quitado");
 
@@ -198,9 +195,6 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
           </div>
 
           <footer className="od-foot">
-            {order.nextStatuses.length > 0 && (
-              <input className="adm-input od-note" aria-label="Nota para el cliente (opcional, la ve en el historial)" placeholder="Nota para el cliente (opcional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} />
-            )}
             <span className="od-spacer" />
             {[...order.nextStatuses].sort((x) => (x === "cancelled" ? -1 : 1)).map((s) => (
               <button key={s} type="button" disabled={busy} className={`adm-btn${s === "cancelled" ? " adm-btn--danger" : " adm-btn--primary"}`} onClick={() => change(s)}>

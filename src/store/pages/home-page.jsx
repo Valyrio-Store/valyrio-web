@@ -25,6 +25,8 @@ export default function HomePage() {
       <Marquee />
       <CollectionsIndex categories={categories} loading={loading} />
       <ProductShelf id="featured-title" eyebrow="Selección de la casa" title="Los favoritos" link="/shop" linkLabel="Ver toda la tienda" products={featured} loading={loading} />
+      {/* Los encargos aún no existen en la API real: sin camisetas, la sección no se muestra. */}
+      {(loading || jerseys.length > 0) && (
       <ProductShelf
         id="jerseys-title"
         eyebrow="Por encargo"
@@ -35,6 +37,7 @@ export default function HomePage() {
         products={jerseys}
         loading={loading}
       />
+      )}
       <GiftSection photoA={giftA} photoB={giftB} />
       <NewArrivalsRail products={newest} />
       <HowToBuy />

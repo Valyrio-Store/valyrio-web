@@ -12,8 +12,9 @@ import { DEFAULT_PAYMENT, contactFromProfile, validate } from "./checkout-rules"
 
 /** Formulario de checkout: valores (prellenados con el perfil), validación, montos y creación del pedido. */
 export function useCheckout() {
-  const { items, total, clear, extras, setExtras } = useCart();
+  const { items, total, clear, extras, setExtras, loading: cartLoading } = useCart();
   const [zonas, setZonas] = useState([]);
+  const [zonasLoading, setZonasLoading] = useState(true);
   const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
   const zona = zonas.find((z) => String(z.id) === String(values.zonaId)) ?? null;
   const fee = useDedicationFee();
@@ -28,7 +29,8 @@ export function useCheckout() {
   useEffect(() => {
     getShippingZones()
       .then(setZonas)
-      .catch(() => toast.error("No se pudieron cargar las zonas de entrega"));
+      .catch(() => toast.error("No se pudieron cargar las zonas de entrega"))
+      .finally(() => setZonasLoading(false));
   }, []);
 
   // Prellenar con el perfil del cliente
@@ -47,7 +49,7 @@ export function useCheckout() {
   const isValid = () => {
     const errs = validate(values);
     setErrors(errs);
-    // Con la dedicatoria activada el mensaje es obligatorio: se cobra solo si hay texto, y así no se pierde sin querer.
+    // Con la dedicatoria activada el mensaje es obligatorio: el cargo ya aparece en el total, así que no se puede pagar sin texto.
     if (extras.gift && !extras.message.trim()) {
       toast.error("Escribe tu dedicatoria o desactívala en el carrito.");
       return false;
@@ -98,5 +100,5 @@ export function useCheckout() {
     }
   };
 
-  return { items, total, zonas, zona, shipping, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
+  return { items, total, cartLoading, zonas, zonasLoading, zona, shipping, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
 }

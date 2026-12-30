@@ -34,4 +34,5 @@ export const forgetDedicationFee = () => {
 };
 
 /** Lo que cuesta la dedicatoria del carrito: solo si hay texto escrito. */
-export const dedicationCost = (extras, fee) => (extras?.gift && extras.message?.trim() ? fee : 0);
+/** El cargo aparece en cuanto se activa la dedicatoria; el checkout exige el texto antes de pagar. */
+export const dedicationCost = (extras, fee) => (extras?.gift ? fee : 0);

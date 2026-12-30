@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Icon } from "../ui/icon";
+import { Skeleton } from "../ui/skeleton";
 import { GiftOptions } from "../product/gift-options";
 import { deliveryWindow, formatWindow } from "../../lib/custom-order";
 import { RadioCards } from "./radio-cards";
@@ -28,7 +29,7 @@ function ZoneSelect({ zonas, value, onChange, invalid }) {
 }
 
 /** Formulario en tres pasos: contacto, entrega y pago. */
-export function CheckoutForm({ zonas, values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
+export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
   return (
     <form onSubmit={onSubmit} noValidate className={styles.form} aria-describedby="checkout-note">
       <fieldset>
@@ -45,7 +46,11 @@ export function CheckoutForm({ zonas, values, errors, set, onSubmit, submitting,
         <Field label="Dirección" name="direccion" autoComplete="street-address" value={values.direccion} onChange={set("direccion")} error={errors.direccion} hint="Barrio, calle y referencias" required />
         <div className={styles.grid2}>
           <Field label="Zona de entrega" error={errors.zonaId} hint="Solo entregamos en Managua y alrededores. El envío depende de tu barrio." required>
-            <ZoneSelect zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+            {zonasLoading ? (
+              <Skeleton height={44} radius="var(--radius)" />
+            ) : (
+              <ZoneSelect zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+            )}
           </Field>
           <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />
         </div>

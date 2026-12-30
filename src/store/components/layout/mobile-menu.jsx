@@ -23,6 +23,15 @@ export function MobileMenu({ open, onClose }) {
         </button>
       </div>
       <nav className={drawer.body} aria-label="Menú móvil">
+        {staff && (
+          <NavLink to={staff.to} onClick={onClose} className={styles.staffCard}>
+            <span>
+              <small>Tu equipo</small>
+              {staff.label}
+            </span>
+            <Icon name="arrowRight" size={20} />
+          </NavLink>
+        )}
         <ul role="list" className={styles.list}>
           {NAV_LINKS.map((l, i) => (
             <li key={l.to} style={{ "--i": i }}>
@@ -48,7 +57,6 @@ export function MobileMenu({ open, onClose }) {
         <ul role="list" className={styles.secondary}>
           <li><NavLink to="/account" onClick={onClose}>Mi cuenta</NavLink></li>
           <li><NavLink to="/login" onClick={onClose}>Iniciar sesión</NavLink></li>
-          {staff && <li><NavLink to={staff.to} onClick={onClose}>{staff.label}</NavLink></li>}
         </ul>
       </nav>
       <div className={drawer.foot}>

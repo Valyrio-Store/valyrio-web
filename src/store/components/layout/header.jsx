@@ -114,7 +114,7 @@ export function Header() {
 
           <div className={styles.actions}>
             {staff && (
-              <NavLink to={staff.to} className={`${styles.staffLink} ${styles.hideSm}`}>
+              <NavLink to={staff.to} className={styles.staffLink}>
                 {staff.label}
               </NavLink>
             )}

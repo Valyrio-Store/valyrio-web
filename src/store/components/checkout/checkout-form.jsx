@@ -14,7 +14,7 @@ import styles from "./checkout.module.css";
 
 
 /** Formulario en tres pasos: contacto, entrega y pago. */
-export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
+export function CheckoutForm({ zonas, zonasLoading = false, cargoError = "", values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
   return (
     <form onSubmit={onSubmit} noValidate className={styles.form} aria-describedby="checkout-note">
       <fieldset>
@@ -34,7 +34,10 @@ export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set,
             {zonasLoading ? (
               <Skeleton height={44} radius="var(--radius)" />
             ) : (
-              <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+              <>
+                <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+                {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
+              </>
             )}
           </Field>
           <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />

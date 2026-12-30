@@ -44,7 +44,7 @@ function CheckoutSkeleton() {
 /** Checkout: formulario + resumen; al pagar muestra la confirmación. */
 export default function CheckoutPage() {
   useDocumentTitle("Checkout");
-  const { items, total, cartLoading, zonas, zonasLoading, zona, shipping, quoting, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal } = useCheckout();
+  const { items, total, cartLoading, zonas, zonasLoading, zona, shipping, quoting, cargoError, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal } = useCheckout();
 
   if (cartLoading && !order) return <CheckoutSkeleton />;
   if (order) return <OrderSuccess order={order} email={values.correo} />;
@@ -66,7 +66,7 @@ export default function CheckoutPage() {
         <h1>Checkout</h1>
       </header>
       <div className={styles.layout}>
-        <CheckoutForm zonas={zonas} zonasLoading={zonasLoading} values={values} errors={errors} set={set} onSubmit={submit} submitting={submitting} hasEncargo={hasEncargo} payToday={split.hoy} startPaypal={startPaypal} approvePaypal={approvePaypal} />
+        <CheckoutForm zonas={zonas} zonasLoading={zonasLoading} cargoError={cargoError} values={values} errors={errors} set={set} onSubmit={submit} submitting={submitting} hasEncargo={hasEncargo} payToday={split.hoy} startPaypal={startPaypal} approvePaypal={approvePaypal} />
         <OrderSummary items={items} total={total} shipping={shipping} quoting={quoting} zoneName={zona?.name} showItems split={split} />
       </div>
     </div>

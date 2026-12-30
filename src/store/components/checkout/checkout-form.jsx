@@ -39,6 +39,7 @@ export function CheckoutForm({ zonas, zonasLoading = false, cargoError = "", val
               <>
                 <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
                 {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
+                {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
               </>
             )}
           </Field>

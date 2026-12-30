@@ -15,7 +15,9 @@ export function useCheckout() {
   const { items, total, clear, extras, setExtras, loading: cartLoading } = useCart();
   const [zonas, setZonas] = useState([]);
   const [zonasLoading, setZonasLoading] = useState(true);
-  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: "", pago: DEFAULT_PAYMENT, plan: "anticipo" });
+  const [values, setValues] = useState({ nombre: "", correo: "", telefono: "", direccion: "", zonaId: "", notas: "", pago: DEFAULT_PAYMENT, plan: "anticipo", departamento: "managua" });
+  // Managua is delivered by our own couriers; any other department ships by Cargo Trans.
+  const zonasDepto = zonas.filter((z) => (values.departamento === "managua" ? z.carrier !== "cargo_trans" : z.carrier === "cargo_trans"));
   const zona = zonas.find((z) => String(z.id) === String(values.zonaId)) ?? null;
   const fee = useDedicationFee();
   const dedication = dedicationCost(extras, fee);
@@ -131,5 +133,5 @@ export function useCheckout() {
     }
   };
 
-  return { items, total, cartLoading, zonas, zonasLoading, zona, shipping, quoting, cargoError, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
+  return { items, total, cartLoading, zonas, zonasDepto, zonasLoading, zona, shipping, quoting, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
 }

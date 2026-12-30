@@ -31,7 +31,9 @@ export const validate = (v) => {
   const phone = phoneError(v.telefono, { required: true });
   if (phone) e.telefono = phone;
   if (!v.direccion.trim()) e.direccion = "Necesitamos la dirección de entrega.";
-  if (!v.zonaId) e.zonaId = "Elige la zona donde vives.";
+  // The zone list only appears after a department is chosen, so the department is asked first.
+  if (!v.departamento) e.departamento = "Elige si el envío es en Managua u otro departamento.";
+  else if (!v.zonaId) e.zonaId = "Elige la zona donde vives.";
   return e;
 };
 

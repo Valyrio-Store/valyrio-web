@@ -44,6 +44,7 @@ export function CheckoutForm({ zonas, zonasLoading = false, cargoError = "", val
             set("zonaId")({ target: { value: "" } });
           }}
         />
+        {errors.departamento && <p role="alert" className={styles.zoneNote}>{errors.departamento}</p>}
         <div className={styles.grid2}>
           {values.departamento && (
             <Field label="Zona de entrega" error={errors.zonaId} hint={values.departamento === "managua" ? "Escribe tu barrio o zona. El envío depende de dónde vivas." : "Escribe la ciudad o municipio de destino."} required>

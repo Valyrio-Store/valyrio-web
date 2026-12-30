@@ -6,7 +6,7 @@ const toSession = ({ token, userId, roleId, cartId }) => ({ token, userId, rol: 
 export const login = async (correo, contrasena) =>
   toSession(unwrap(await Api.post("/auth/login", { email: correo, password: contrasena })));
 
-export const register = async (nombres, apellidos, correo, direccion, contrasena) =>
+export const register = async (nombres, apellidos, correo, direccion, contrasena, telefono) =>
   toSession(
     unwrap(
       await Api.post("/auth/register", {
@@ -14,6 +14,7 @@ export const register = async (nombres, apellidos, correo, direccion, contrasena
         lastName: apellidos,
         email: correo,
         address: direccion,
+        phone: telefono,
         password: contrasena,
       })
     )

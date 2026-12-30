@@ -7,7 +7,6 @@ import { Price } from "../ui/price";
 import { Skeleton } from "../ui/skeleton";
 import { CartLine } from "../product/cart-line";
 import { CartUpsell } from "../product/cart-upsell";
-import { GiftOptions } from "../product/gift-options";
 import { totalsFor } from "../../lib/cart";
 import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 import drawer from "./drawer.module.css";
@@ -56,7 +55,6 @@ export function CartDrawer() {
                 <CartLine key={item.carritoItem_Id} item={item} onNavigate={close} />
               ))}
             </ul>
-            <GiftOptions compact />
             <CartUpsell limit={2} onNavigate={close} />
           </div>
           <div className={`${drawer.foot} ${styles.foot}`}>

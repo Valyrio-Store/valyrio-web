@@ -1,6 +1,7 @@
 import { Button } from "../ui/button";
 import { Field } from "../ui/field";
 import { Icon } from "../ui/icon";
+import { GiftOptions } from "../product/gift-options";
 import { deliveryWindow, formatWindow } from "../../lib/custom-order";
 import { RadioCards } from "./radio-cards";
 import { PAYMENT, PLANES } from "./checkout-rules";
@@ -61,6 +62,11 @@ export function CheckoutForm({ zonas, values, errors, set, onSubmit, submitting,
           </div>
         )}
         <RadioCards name="pago" options={PAYMENT} value={values.pago} onChange={set("pago")} />
+      </fieldset>
+
+      <fieldset>
+        <legend>Dedicatoria</legend>
+        <GiftOptions />
       </fieldset>
 
       {!USE_MOCK && values.pago === "paypal" ? (

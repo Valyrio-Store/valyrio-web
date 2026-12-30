@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Dialog, DialogContent } from "@mui/material";
+import { Dialog } from "@mui/material";
 import { toast } from "sonner";
 import { createUser } from "../../../api/users";
 import { defaultAvatar } from "../../../lib/default-avatar";
@@ -80,57 +80,70 @@ export default function CreateUserDialog({ open, onClose, onCreated }) {
   };
 
   const isAdminRole = values.role === "admin";
-  const roleCard = (role, title, text) => (
-    <button type="button" className={styles.roleCard} aria-pressed={values.role === role} onClick={() => setValues((v) => ({ ...v, role }))}>
-      <img src={defaultAvatar(role === "admin" ? 1 : 3)} alt="" />
-      <b>{title}</b>
-      <span>{text}</span>
+  const roleLabel = isAdminRole ? "Administrador" : "Motorizado";
+  const fullName = `${values.nombres} ${values.apellidos}`.trim();
+  const roleOption = (role, title) => (
+    <button type="button" aria-pressed={values.role === role} onClick={() => setValues((v) => ({ ...v, role }))}>
+      {title}
     </button>
   );
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="xs" fullWidth aria-label="Nueva cuenta" PaperProps={{ className: styles.paper, sx: { borderRadius: "20px" } }}>
-      <form onSubmit={submit} noValidate>
-        <DialogContent className={`adm-portal ${styles.form}`} sx={{ p: 3.5 }}>
+    <Dialog open={open} onClose={onClose} maxWidth={false} aria-label="Nueva cuenta" PaperProps={{ className: styles.paper, sx: { borderRadius: "20px" } }}>
+      <form onSubmit={submit} noValidate className={styles.layout}>
+        <aside className={styles.preview} aria-label="Vista previa de la cuenta">
+          <div className={styles.avatarWrap}>
+            <img src={preview || defaultAvatar(isAdminRole ? 1 : 3)} alt="" />
+            <input ref={input} type="file" accept={PHOTO_TYPES.join(",")} hidden onChange={pickPhoto} />
+            <button type="button" className={styles.cam} onClick={() => input.current?.click()} aria-label={values.imagen ? "Cambiar foto" : "Elegir foto"}>
+              <PhotoCameraIcon />
+            </button>
+          </div>
+          <div className={styles.pvText}>
+            <b className={fullName ? undefined : styles.placeholder}>{fullName || "Nombre y apellido"}</b>
+            <span className={values.correo ? undefined : styles.placeholder}>{values.correo || "correo@ejemplo.com"}</span>
+          </div>
+          <span className={styles.badge}>{roleLabel}</span>
+          <p className={styles.avatarNote}>
+            {values.imagen ? (
+              <>
+                {values.imagen.name} · <button type="button" className={styles.linkBtn} onClick={() => setValues((v) => ({ ...v, imagen: null }))}>Quitar</button>
+              </>
+            ) : (
+              "La foto es opcional; sin ella se usa una genérica."
+            )}
+          </p>
+        </aside>
+
+        <div className={styles.main}>
           <div className={styles.head}>
-            <span className={styles.eyebrow}>Equipo Valyrio</span>
             <h2>Nueva cuenta</h2>
             <p>Suma a alguien al equipo de la tienda.</p>
           </div>
-
-          <div className={styles.avatarBox}>
-            <div className={styles.avatarWrap}>
-              <img src={preview || defaultAvatar(isAdminRole ? 1 : 3)} alt="" />
-              <input ref={input} type="file" accept={PHOTO_TYPES.join(",")} hidden onChange={pickPhoto} />
-              <button type="button" className={styles.cam} onClick={() => input.current?.click()} aria-label={values.imagen ? "Cambiar foto" : "Elegir foto"}>
-                <PhotoCameraIcon />
-              </button>
+          <div className={styles.body}>
+            <div className={styles.roleField}>
+              <span id="role-label">Rol</span>
+              <div className={styles.seg} role="group" aria-labelledby="role-label">
+                {roleOption("courier", "Motorizado")}
+                {roleOption("admin", "Administrador")}
+              </div>
+              <small className={styles.hint}>{isAdminRole ? "Gestiona catálogo, pedidos y usuarios." : "Entrega pedidos y actualiza su estado."}</small>
             </div>
-            <p className={styles.avatarNote}>
-              {values.imagen ? values.imagen.name : "Foto opcional; sin ella se usa una genérica."}
-              {values.imagen && <> · <button type="button" className={styles.linkBtn} onClick={() => setValues((v) => ({ ...v, imagen: null }))}>Quitar</button></>}
-            </p>
-          </div>
 
-          <div className={styles.roles} role="group" aria-label="Rol">
-            {roleCard("courier", "Motorizado", "Entrega pedidos y actualiza su estado.")}
-            {roleCard("admin", "Administrador", "Gestiona catálogo, pedidos y usuarios.")}
+            <div className={styles.grid}>
+              <Field label="Nombres" error={errors.nombres}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.nombres} onChange={set("nombres")} onBlur={blur("nombres")} aria-invalid={Boolean(errors.nombres)} /></Field>
+              <Field label="Apellidos" error={errors.apellidos}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.apellidos} onChange={set("apellidos")} onBlur={blur("apellidos")} aria-invalid={Boolean(errors.apellidos)} /></Field>
+              <Field label="Correo" error={errors.correo} full><input className="adm-input" type="email" autoComplete="off" maxLength={LIMITS.email} value={values.correo} onChange={set("correo")} onBlur={blur("correo")} aria-invalid={Boolean(errors.correo)} /></Field>
+              <Field label="Teléfono (opcional)" error={errors.telefono}><input className="adm-input" type="tel" inputMode="tel" autoComplete="off" placeholder="8888 1234" maxLength={LIMITS.phone} value={values.telefono} onChange={set("telefono")} onBlur={blur("telefono")} aria-invalid={Boolean(errors.telefono)} /></Field>
+              <Field label="Contraseña temporal" error={errors.contrasena} hint={PASSWORD_HINT}>
+                <input className="adm-input" type="password" autoComplete="new-password" maxLength={LIMITS.passwordMax} value={values.contrasena} onChange={set("contrasena")} onBlur={blur("contrasena")} aria-invalid={Boolean(errors.contrasena)} />
+              </Field>
+            </div>
           </div>
-
-          <div className={styles.grid}>
-            <Field label="Nombres" error={errors.nombres}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.nombres} onChange={set("nombres")} onBlur={blur("nombres")} aria-invalid={Boolean(errors.nombres)} /></Field>
-            <Field label="Apellidos" error={errors.apellidos}><input className="adm-input" autoComplete="off" maxLength={LIMITS.name} value={values.apellidos} onChange={set("apellidos")} onBlur={blur("apellidos")} aria-invalid={Boolean(errors.apellidos)} /></Field>
-            <Field label="Correo" error={errors.correo}><input className="adm-input" type="email" autoComplete="off" maxLength={LIMITS.email} value={values.correo} onChange={set("correo")} onBlur={blur("correo")} aria-invalid={Boolean(errors.correo)} /></Field>
-            <Field label="Teléfono (opcional)" error={errors.telefono}><input className="adm-input" type="tel" inputMode="tel" autoComplete="off" placeholder="8888 1234" maxLength={LIMITS.phone} value={values.telefono} onChange={set("telefono")} onBlur={blur("telefono")} aria-invalid={Boolean(errors.telefono)} /></Field>
-            <Field label="Contraseña temporal" error={errors.contrasena} hint={PASSWORD_HINT} full>
-              <input className="adm-input" type="password" autoComplete="new-password" maxLength={LIMITS.passwordMax} value={values.contrasena} onChange={set("contrasena")} onBlur={blur("contrasena")} aria-invalid={Boolean(errors.contrasena)} />
-            </Field>
-          </div>
-
           <div className={`adm-portal ${styles.actions}`}>
             <button type="button" className="adm-btn" onClick={onClose}>Cancelar</button>
             <button type="submit" className="adm-btn adm-btn--primary" disabled={busy}>{busy ? "Creando…" : "Crear cuenta"}</button>
           </div>
-        </DialogContent>
+        </div>
       </form>
     </Dialog>
   );

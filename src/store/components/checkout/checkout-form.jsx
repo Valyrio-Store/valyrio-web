@@ -31,30 +31,32 @@ export function CheckoutForm({ zonas, zonasLoading = false, cargoError = "", val
       <fieldset>
         <legend><span>2</span> Entrega</legend>
         <Field label="Dirección" name="direccion" autoComplete="street-address" value={values.direccion} onChange={set("direccion")} error={errors.direccion} hint="Barrio, calle y referencias" required />
+        <RadioCards
+          name="departamento"
+          label="Departamento"
+          options={[
+            { id: "managua", label: "Managua", hint: "Entrega con nuestro motorizado." },
+            { id: "otro", label: "Otro departamento", hint: "Envío por Cargo Trans, según el peso." },
+          ]}
+          value={values.departamento}
+          onChange={(e) => {
+            set("departamento")(e);
+            set("zonaId")({ target: { value: "" } });
+          }}
+        />
         <div className={styles.grid2}>
-          <Field label="Zona de entrega" error={errors.zonaId} hint="Elige el departamento y luego tu zona. En Managua el envío depende de tu barrio." required>
-            {zonasLoading ? (
-              <Skeleton height={44} radius="var(--radius)" />
-            ) : (
-              <>
-                <RadioCards
-                  name="departamento"
-                  label="Departamento"
-                  options={[
-                    { id: "managua", label: "Managua", hint: "Entrega con nuestro motorizado." },
-                    { id: "otro", label: "Otro departamento", hint: "Envío por Cargo Trans, según el peso." },
-                  ]}
-                  value={values.departamento}
-                  onChange={(e) => {
-                    set("departamento")(e);
-                    set("zonaId")({ target: { value: "" } });
-                  }}
-                />
-                <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
-                {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
-              </>
-            )}
-          </Field>
+          {values.departamento && (
+            <Field label="Zona de entrega" error={errors.zonaId} hint={values.departamento === "managua" ? "Escribe tu barrio o zona. El envío depende de dónde vivas." : "Escribe la ciudad o municipio de destino."} required>
+              {zonasLoading ? (
+                <Skeleton height={44} radius="var(--radius)" />
+              ) : (
+                <>
+                  <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+                  {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
+                </>
+              )}
+            </Field>
+          )}
           <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />
         </div>
       </fieldset>

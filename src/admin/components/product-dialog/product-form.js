@@ -16,7 +16,7 @@ export const SUGGESTED = {
   billeteras: ["Negro", "Café"],
 };
 
-export const EMPTY = { name: "", categoria: "joyeria", destacado: false, description: "", price: "", cost: "", variants: [], main: null, second: null };
+export const EMPTY = { name: "", categoria: "joyeria", destacado: false, description: "", price: "", cost: "", weight: "", variants: [], main: null, second: null };
 
 /** Huella del formulario para saber si hay cambios sin guardar. */
 export const snap = (f) => JSON.stringify({ ...f, main: f.main instanceof File ? `${f.main.name}:${f.main.size}` : f.main, second: f.second instanceof File ? `${f.second.name}:${f.second.size}` : f.second });
@@ -34,6 +34,9 @@ export function validate(f) {
   const cost = Number(f.cost);
   if (f.cost !== "" && (cost < 0 || Number.isNaN(cost))) e.cost = "El costo no puede ser negativo.";
   else if (f.cost !== "" && price > 0 && cost >= price) e.cost = "El costo es igual o mayor que el precio: venderías sin ganancia.";
+  const weight = Number(f.weight);
+  if (f.weight === "" || !(weight > 0)) e.weight = "Indica el peso de una unidad en kilos, por ejemplo 0.25. Lo usamos para calcular el envío a Cargo Trans.";
+  else if (weight > 999) e.weight = "El peso es demasiado alto.";
   if (!f.variants.length) e.variants = "Agrega al menos una variante (aunque sea «Única»).";
   else {
     const names = f.variants.map((v) => v.name.trim().toLowerCase());
@@ -59,6 +62,7 @@ export const toForm = (p) => ({
   description: p.description ?? "",
   price: p.price != null ? String(p.price) : "",
   cost: Number(p.precioFabricacion) ? String(p.precioFabricacion) : "",
+  weight: Number(p.pesoKg) > 0 ? String(p.pesoKg) : "",
   variants: (p.tallas ?? []).map((t, i) => ({ key: t.id ?? i, id: t.id, name: t.name ?? t.nombre ?? "", stock: Number(t.stock ?? t.cantidad ?? 0) })),
   main: p.path || null,
   second: p.hoverPath || null,

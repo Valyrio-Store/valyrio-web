@@ -38,6 +38,7 @@ const AdminProducts = lazy(() => import("../admin/pages/products-page"));
 const AdminUsers = lazy(() => import("../admin/pages/users-page"));
 const AdminEmails = lazy(() => import("../admin/pages/emails-page"));
 const AdminSettings = lazy(() => import("../admin/pages/settings-page"));
+const AdminShipping = lazy(() => import("../admin/pages/shipping-page"));
 
 const Fallback = () => <div role="status" aria-label="Cargando" style={{ minHeight: "100vh" }} />;
 
@@ -72,6 +73,7 @@ export default function AppRouter() {
           <Route path="products" element={<AdminProducts />} />
           <Route path="users" element={<AdminUsers />} />
           <Route path="emails" element={<AdminEmails />} />
+          <Route path="shipping" element={<AdminShipping />} />
           <Route path="settings" element={<AdminSettings />} />
           <Route path="*" element={<Navigate to="/admin" replace />} />
         </Route>

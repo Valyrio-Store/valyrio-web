@@ -1,0 +1,35 @@
+/* Tarifas de Cargo Trans: una tarjeta por ruta, con sus bandas de peso y sus destinos. */
+.sh-page { display: grid; gap: 1.25rem; }
+.sh-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+.sh-toolbar p { margin: 0; max-width: 62ch; font-size: 0.875rem; }
+.sh-search { width: min(320px, 100%); }
+.sh-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); align-items: start; }
+.sh-sk { height: 360px; border-radius: var(--a-radius-lg); }
+.sh-card {
+  display: grid; gap: 1rem; padding: 1.25rem;
+  background: var(--a-surface); border: 1px solid var(--a-border); border-radius: var(--a-radius-lg);
+  box-shadow: var(--a-shadow);
+}
+.sh-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.sh-card-head h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--a-text); }
+.sh-code { font-family: var(--a-mono); font-size: 0.75rem; color: var(--a-text-); }
+.sh-count {
+  font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: var(--a-subtle); color: var(--a-text-); white-space: nowrap;
+}
+.sh-bands { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.sh-bands th, .sh-bands td { padding: 0.5rem 0.25rem; border-bottom: 1px solid var(--a-border); text-align: left; }
+.sh-bands th { font-size: 0.75rem; font-weight: 600; color: var(--a-text-); text-transform: uppercase; letter-spacing: 0.04em; }
+.sh-bands tbody tr:last-child td { border-bottom: 0; }
+.sh-num { text-align: right !important; font-family: var(--a-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sh-extra td { color: var(--a-text-); font-style: italic; }
+.sh-extra td:last-child { color: var(--a-brand, var(--a-text)); font-style: normal; font-weight: 600; }
+.sh-dest { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.sh-chip {
+  font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 6px;
+  background: var(--a-subtle); color: var(--a-text); border: 1px solid var(--a-border);
+}
+.sh-more {
+  justify-self: start; border: 0; background: none; padding: 0; cursor: pointer;
+  font-size: 0.85rem; font-weight: 600; color: var(--a-brand, var(--a-primary)); text-decoration: underline; text-underline-offset: 3px;
+}

@@ -70,6 +70,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
     const tallas = toTallas(form.variants);
     const price = Number(form.price);
     const cost = Number(form.cost) || 0;
+    const weight = Number(form.weight);
     const estado = status.total > 0 ? "Disponible" : "Agotado";
     try {
       if (editing) {
@@ -78,6 +79,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
           description: form.description.trim(),
           price,
           precioFabricacion: cost,
+          pesoKg: weight,
           categoria: form.categoria,
           destacado: form.destacado,
           tallas,
@@ -91,6 +93,7 @@ export function useProductForm({ open, product, onSaved, onDone }) {
           categoria: form.categoria,
           destacado: form.destacado,
           precioFabricacion: cost,
+          pesoKg: weight,
         });
         toast.success(`«${form.name.trim()}» agregado al catálogo`);
       }

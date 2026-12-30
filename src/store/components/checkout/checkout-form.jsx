@@ -20,7 +20,7 @@ function ZoneSelect({ zonas, value, onChange, invalid }) {
       {groups.map((g) => (
         <optgroup key={g} label={g}>
           {zonas.filter((z) => z.group === g).map((z) => (
-            <option key={z.id} value={z.id}>{z.name} · {formatPrice(z.priceNio)}</option>
+            <option key={z.id} value={z.id}>{z.name} · {z.carrier === "cargo_trans" ? "según peso" : formatPrice(z.priceNio)}</option>
           ))}
         </optgroup>
       ))}

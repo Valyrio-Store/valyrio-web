@@ -10,7 +10,7 @@ import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 
 const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(import.meta.env.VITE_PAYPAL_CLIENT_ID ? ["PayPal"] : [])];
 
-export function OrderSummary({ items, total, children, showItems = false, shipping = 0, zoneName, title = "Resumen del pedido", split }) {
+export function OrderSummary({ items, total, children, showItems = false, shipping = 0, quoting = false, zoneName, title = "Resumen del pedido", split }) {
   const { extras } = useCart();
   const fee = useDedicationFee();
   const dedication = dedicationCost(extras, fee);
@@ -39,7 +39,7 @@ export function OrderSummary({ items, total, children, showItems = false, shippi
 
       <dl className={styles.rows}>
         <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
-        <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>Según tu zona</span>}</dd></div>
+        <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>{quoting ? "Calculando…" : "Según tu zona"}</span>}</dd></div>
         {dedication > 0 && (
           <div><dt>Dedicatoria</dt><dd><Price value={dedication} /></dd></div>
         )}

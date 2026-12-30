@@ -4,7 +4,7 @@ import { getProfile } from "../../../api/profile";
 import { toast } from "sonner";
 import { capturePaypalOrder, createOrder, createPaypalOrder } from "../../../api/orders";
 import { USE_MOCK } from "../../../config/app";
-import { getShippingZones } from "../../../api/shipping";
+import { getShippingQuote, getShippingZones } from "../../../api/shipping";
 import { totalsFor } from "../../lib/cart";
 import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
 import { paymentSplit } from "../../lib/custom-order";
@@ -19,12 +19,36 @@ export function useCheckout() {
   const zona = zonas.find((z) => String(z.id) === String(values.zonaId)) ?? null;
   const fee = useDedicationFee();
   const dedication = dedicationCost(extras, fee);
-  const { shipping, grand } = totalsFor(total, zona?.priceNio ?? 0, dedication);
+  // Cargo Trans no tiene precio fijo: el envío depende del peso del carrito y se cotiza en la API.
+  const isCargo = zona?.carrier === "cargo_trans";
+  const [cargoQuote, setCargoQuote] = useState(null);
+  const [quoting, setQuoting] = useState(false);
+  const zoneFee = isCargo ? (cargoQuote?.amountNio ?? 0) : (zona?.priceNio ?? 0);
+  const { shipping, grand } = totalsFor(total, zoneFee, dedication);
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [order, setOrder] = useState(null);
   const hasEncargo = items.some((i) => i.encargo);
   const split = paymentSplit(items, grand, hasEncargo ? values.plan : "completo");
+
+  // Se vuelve a cotizar al cambiar de zona o al cambiar las cantidades del carrito (el peso cambia).
+  useEffect(() => {
+    if (!isCargo) {
+      setCargoQuote(null);
+      setQuoting(false);
+      return undefined;
+    }
+    let alive = true;
+    setQuoting(true);
+    setCargoQuote(null);
+    getShippingQuote(zona.id)
+      .then((quote) => alive && setCargoQuote(quote.shipping))
+      .catch((error) => alive && toast.error(error.message || "No se pudo calcular el envío a esa zona"))
+      .finally(() => alive && setQuoting(false));
+    return () => {
+      alive = false;
+    };
+  }, [isCargo, zona?.id, total]);
 
   useEffect(() => {
     getShippingZones()
@@ -69,6 +93,10 @@ export function useCheckout() {
   const submit = async (e) => {
     e.preventDefault();
     if (!isValid()) return;
+    if (isCargo && (quoting || !cargoQuote)) {
+      toast.error("Estamos calculando el envío a tu zona. Intenta de nuevo en un momento.");
+      return;
+    }
     // Con PayPal el cobro lo hacen los botones de PayPal, no este submit.
     if (!USE_MOCK && values.pago === "paypal") return;
     setSubmitting(true);
@@ -85,6 +113,7 @@ export function useCheckout() {
   /** PayPal paso 1: la API arma el cobro desde el carrito (el front no manda montos). */
   const startPaypal = async () => {
     if (!isValid()) throw new Error("Revisa los datos del formulario");
+    if (isCargo && (quoting || !cargoQuote)) throw new Error("Estamos calculando el envío a tu zona. Intenta de nuevo en un momento.");
     return createPaypalOrder({ ...values, zona }, extras.gift ? extras.message.trim() : undefined);
   };
 
@@ -100,5 +129,5 @@ export function useCheckout() {
     }
   };
 
-  return { items, total, cartLoading, zonas, zonasLoading, zona, shipping, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
+  return { items, total, cartLoading, zonas, zonasLoading, zona, shipping, quoting, dedication, values, errors, set, submit, submitting, order, hasEncargo, split, startPaypal, approvePaypal };
 }

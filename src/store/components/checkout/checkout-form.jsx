@@ -6,7 +6,8 @@ import { GiftOptions } from "../product/gift-options";
 import { deliveryWindow, formatWindow } from "../../lib/custom-order";
 import { RadioCards } from "./radio-cards";
 import { ZoneCombobox } from "./zone-combobox";
-import { PAYMENT, PLANES } from "./checkout-rules";
+import { PLANES, paymentOptions } from "./checkout-rules";
+import { usePaypalEnabled } from "../../lib/use-paypal-enabled";
 import { PaypalButtons } from "./paypal-buttons";
 import { USE_MOCK } from "../../../config/app";
 import { formatPrice } from "../../lib/format";
@@ -14,7 +15,8 @@ import styles from "./checkout.module.css";
 
 
 /** Formulario en tres pasos: contacto, entrega y pago. */
-export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
+export function CheckoutForm({ zonas, zonasLoading = false, cargoError = "", values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
+  const paypalEnabled = usePaypalEnabled();
   return (
     <form onSubmit={onSubmit} noValidate className={styles.form} aria-describedby="checkout-note">
       <fieldset>
@@ -35,20 +37,9 @@ export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set,
               <Skeleton height={44} radius="var(--radius)" />
             ) : (
               <>
-                <RadioCards
-                  name="departamento"
-                  label="Departamento"
-                  options={[
-                    { id: "managua", label: "Managua", hint: "Entrega con nuestro motorizado." },
-                    { id: "otro", label: "Otro departamento", hint: "Envío por Cargo Trans, según el peso." },
-                  ]}
-                  value={values.departamento}
-                  onChange={(e) => {
-                    set("departamento")(e);
-                    set("zonaId")({ target: { value: "" } });
-                  }}
-                />
                 <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+                {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
+                {cargoError && <p role="alert" className={styles.zoneNote}>{cargoError}</p>}
               </>
             )}
           </Field>
@@ -66,7 +57,7 @@ export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set,
             <RadioCards name="plan" options={PLANES} value={values.plan} onChange={set("plan")} label="Forma de pago del encargo" />
           </div>
         )}
-        <RadioCards name="pago" options={PAYMENT} value={values.pago} onChange={set("pago")} />
+        <RadioCards name="pago" options={paymentOptions(paypalEnabled)} value={values.pago} onChange={set("pago")} />
       </fieldset>
 
       <fieldset>

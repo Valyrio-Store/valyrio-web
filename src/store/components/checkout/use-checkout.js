@@ -25,6 +25,7 @@ export function useCheckout() {
   const isCargo = zona?.carrier === "cargo_trans";
   const [cargoQuote, setCargoQuote] = useState(null);
   const [quoting, setQuoting] = useState(false);
+  const [cargoError, setCargoError] = useState("");
   const zoneFee = isCargo ? (cargoQuote?.amountNio ?? 0) : (zona?.priceNio ?? 0);
   const { shipping, grand } = totalsFor(total, zoneFee, dedication);
   const [errors, setErrors] = useState({});
@@ -43,9 +44,10 @@ export function useCheckout() {
     let alive = true;
     setQuoting(true);
     setCargoQuote(null);
+    setCargoError("");
     getShippingQuote(zona.id)
       .then((quote) => alive && setCargoQuote(quote.shipping))
-      .catch((error) => alive && toast.error(error.message || "No se pudo calcular el envío a esa zona"))
+      .catch((error) => alive && setCargoError(error.message || "No se pudo calcular el envío a esa zona"))
       .finally(() => alive && setQuoting(false));
     return () => {
       alive = false;
@@ -96,7 +98,7 @@ export function useCheckout() {
     e.preventDefault();
     if (!isValid()) return;
     if (isCargo && (quoting || !cargoQuote)) {
-      toast.error("Estamos calculando el envío a tu zona. Intenta de nuevo en un momento.");
+      toast.error(cargoError || "Estamos calculando el envío a tu zona. Intenta de nuevo en un momento.");
       return;
     }
     // Con PayPal el cobro lo hacen los botones de PayPal, no este submit.

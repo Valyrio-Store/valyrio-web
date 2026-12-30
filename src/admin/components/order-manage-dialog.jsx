@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Dialog } from "@mui/material";
 import { toast } from "sonner";
+import { timelineNote } from "../lib/timeline-note";
 import { assignCourier, getOrderDetail, updateOrderStatus } from "../../api/orders";
 import { getUsers } from "../../api/users";
 import { OrderStatus } from "./ui";
@@ -161,7 +162,7 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
                   {order.timeline.map((t, i) => (
                     <li key={i}>
                       <b>{statusOf(t.status).label}</b> <span className="muted">· {fmtDate(t.createdAt, "DD MMM, HH:mm")}{t.actor && <> · {t.actor}</>}</span>
-                      {t.note && <div className="muted">{t.note}</div>}
+                      {t.note && <div className="muted">{timelineNote(t.note)}</div>}
                     </li>
                   ))}
                 </ol>

@@ -23,6 +23,7 @@ const toProduct = (p) => ({
   description: p.description,
   price: Number(p.price),
   precioFabricacion: Number(p.manufacturingCost ?? 0),
+  pesoKg: Number(p.weightKg ?? 0),
   estado: ESTADO[p.status] ?? p.status,
   path: p.images?.[0] ?? "",
   hoverPath: p.images?.[1] ?? "",
@@ -64,6 +65,7 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
   form.append("featured", String(Boolean(extra.destacado)));
   form.append("price", String(precioVenta));
   form.append("manufacturingCost", String(extra.precioFabricacion ?? 0));
+  form.append("weightKg", String(extra.pesoKg ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
   form.append("sizes", sizesPayload(tallas));
   appendFiles(form, images);
@@ -72,7 +74,7 @@ export const createProduct = async (nombre, descripcion, precioVenta, estado, ta
 };
 
 export const updateProduct = async (id, updatedData) => {
-  const { name, description, categoria, destacado, price, precioFabricacion, tallas, path, hoverPath, estado } = updatedData;
+  const { name, description, categoria, destacado, price, precioFabricacion, pesoKg, tallas, path, hoverPath, estado } = updatedData;
   const images = [path, hoverPath].filter(Boolean);
   const form = new FormData();
   form.append("name", name);
@@ -81,6 +83,7 @@ export const updateProduct = async (id, updatedData) => {
   form.append("featured", String(Boolean(destacado)));
   form.append("price", String(price));
   form.append("manufacturingCost", String(precioFabricacion ?? 0));
+  form.append("weightKg", String(pesoKg ?? 0));
   if (ESTADO_API[estado]) form.append("status", ESTADO_API[estado]);
   form.append("sizes", sizesPayload(tallas));
   form.append("keepImages", JSON.stringify(images.filter((img) => typeof img === "string")));

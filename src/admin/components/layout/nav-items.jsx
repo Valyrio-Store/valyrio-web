@@ -5,6 +5,7 @@ import Inventory2OutlinedIcon from "@mui/icons-material/Inventory2Outlined";
 import PeopleAltOutlinedIcon from "@mui/icons-material/PeopleAltOutlined";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import SettingsOutlinedIcon from "@mui/icons-material/SettingsOutlined";
+import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
 
 import { USE_MOCK } from "../../../config/app";
 
@@ -20,6 +21,8 @@ export const NAV = [
     ],
   },
   { group: "Catálogo", items: [{ to: "/admin/products", label: "Productos", icon: <Inventory2OutlinedIcon />, badge: "stock" }] },
+  // Las tarifas de Cargo Trans solo existen en la API real.
+  ...(USE_MOCK ? [] : [{ group: "Logística", items: [{ to: "/admin/shipping", label: "Envíos", icon: <LocalShippingOutlinedIcon /> }] }]),
   // Los correos se editan en la API real; en modo mock no existen.
   ...(USE_MOCK ? [] : [{ group: "Comunicación", items: [{ to: "/admin/emails", label: "Correos", icon: <MailOutlineIcon /> }] }]),
   {

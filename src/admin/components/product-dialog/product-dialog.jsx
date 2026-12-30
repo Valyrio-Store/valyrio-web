@@ -199,6 +199,16 @@ export default function ProductDialog({ open, product, onClose, onSaved }) {
                   </FormField>
                 </div>
                 <MarginMeter price={form.price} cost={form.cost} />
+                <FormField id={id("weight")} label="Peso de una unidad (kg)" error={show("weight")} hint="Con el peso del pedido calculamos el envío a Cargo Trans (ej.: 0.25 para un anillo).">
+                  <input
+                    id={id("weight")}
+                    className="adm-input"
+                    inputMode="decimal"
+                    value={form.weight}
+                    placeholder="0.00"
+                    {...textProps("weight")}
+                  />
+                </FormField>
               </FormSection>
               </div>
 

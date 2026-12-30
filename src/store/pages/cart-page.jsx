@@ -7,7 +7,6 @@ import { Price } from "../components/ui/price";
 import { Skeleton } from "../components/ui/skeleton";
 import { CartLine } from "../components/product/cart-line";
 import { CartUpsell } from "../components/product/cart-upsell";
-import { GiftOptions } from "../components/product/gift-options";
 import { OrderSummary } from "../components/product/order-summary";
 import { totalsFor } from "../lib/cart";
 import { dedicationCost, useDedicationFee } from "../lib/use-dedication-fee";
@@ -77,7 +76,6 @@ export default function CartPage() {
                 ))}
               </ul>
             </section>
-            <GiftOptions />
             <CartUpsell layout="row" limit={4} />
             <Button to="/shop" variant="ghost" className={styles.back}>
               <Icon name="arrowLeft" size={18} /> Seguir comprando

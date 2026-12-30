@@ -10,7 +10,7 @@ export function ProductPerks({ product, encargo }) {
   return (
     <ul role="list" className={styles.perks}>
       <li>Entrega en Managua y alrededores, el costo depende de tu zona</li>
-      {encargo ? <li>Anticipo del {ENCARGO.anticipo * 100}% y el resto al recibir</li> : <li>Dedicatoria escrita a mano en tarjeta {fee > 0 ? `(+${formatPrice(fee)})` : "sin costo"}, la agregas en el carrito</li>}
+      {encargo ? <li>Anticipo del {ENCARGO.anticipo * 100}% y el resto al recibir</li> : <li>Dedicatoria escrita a mano en tarjeta {fee > 0 ? `(+${formatPrice(fee)})` : "sin costo"}, la agregas al pagar</li>}
       <li>
         <a className="link-underline" href={whatsappLink(`¡Hola! Me interesa: ${product.name}`)} target="_blank" rel="noreferrer noopener">
           Pregúntanos por WhatsApp

@@ -1,4 +1,7 @@
+import { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { AuthContext } from "../../../auth/auth-context";
+import { staffLink } from "../../../auth/staff-link";
 import { useDialog } from "../../hooks/use-dialog";
 import { Icon } from "../ui/icon";
 import { ColorModeSelector } from "../ui/color-mode-toggle";
@@ -9,6 +12,8 @@ import styles from "./mobile-menu.module.css";
 
 export function MobileMenu({ open, onClose }) {
   const dialog = useDialog(open, onClose);
+  const { isAuthenticated, rol } = useContext(AuthContext);
+  const staff = isAuthenticated ? staffLink(rol) : null;
   return (
     <dialog {...dialog} className={`${drawer.drawer} ${drawer.left}`} aria-label="Menú">
       <div className={drawer.head}>
@@ -43,7 +48,7 @@ export function MobileMenu({ open, onClose }) {
         <ul role="list" className={styles.secondary}>
           <li><NavLink to="/account" onClick={onClose}>Mi cuenta</NavLink></li>
           <li><NavLink to="/login" onClick={onClose}>Iniciar sesión</NavLink></li>
-          <li><NavLink to="/admin" onClick={onClose}>Portal admin</NavLink></li>
+          {staff && <li><NavLink to={staff.to} onClick={onClose}>{staff.label}</NavLink></li>}
         </ul>
       </nav>
       <div className={drawer.foot}>

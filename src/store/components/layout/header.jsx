@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { AuthContext } from "../../../auth/auth-context";
+import { staffLink } from "../../../auth/staff-link";
 import { useCart } from "../../context/cart-context";
 import { useProducts } from "../../hooks/use-catalog";
 import { Icon } from "../ui/icon";
@@ -14,6 +17,8 @@ import styles from "./header.module.css";
 export function Header() {
   const { pathname } = useLocation();
   const { count, open } = useCart();
+  const { isAuthenticated, rol } = useContext(AuthContext);
+  const staff = isAuthenticated ? staffLink(rol) : null;
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -108,6 +113,11 @@ export function Header() {
           </nav>
 
           <div className={styles.actions}>
+            {staff && (
+              <NavLink to={staff.to} className={`${styles.staffLink} ${styles.hideSm}`}>
+                {staff.label}
+              </NavLink>
+            )}
             <ColorModeToggle className={`${styles.iconBtn} ${styles.hideSm}`} />
             <button className={styles.iconBtn} onClick={() => setSearchOpen(true)} aria-label="Buscar productos">
               <Icon name="search" />

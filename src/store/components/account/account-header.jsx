@@ -58,7 +58,7 @@ function AvatarPicker({ profile, onChanged }) {
 }
 
 /** Tarjeta de perfil: foto, saludo, correo y acciones (o su skeleton mientras carga, o el error si falla). */
-export function AccountHeader({ profile, error, onRetry, onLogout, onPhotoChanged, isAdmin = false }) {
+export function AccountHeader({ profile, error, onRetry, onLogout, onPhotoChanged, isAdmin = false, isCourier = false }) {
   return (
     <header className={styles.head}>
       {profile ? (
@@ -72,6 +72,11 @@ export function AccountHeader({ profile, error, onRetry, onLogout, onPhotoChange
               {isAdmin && (
                 <Button to="/admin" variant="secondary" size="sm">
                   Panel de administración
+                </Button>
+              )}
+              {isCourier && (
+                <Button to="/courier" variant="secondary" size="sm">
+                  Mis entregas
                 </Button>
               )}
               <Button variant="secondary" size="sm" onClick={onLogout}>

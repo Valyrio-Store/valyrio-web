@@ -6,6 +6,7 @@ import { getMyDeliveries, updateOrderStatus } from "../api/orders";
 import { useAsync } from "../store/hooks/use-async";
 import { useDocumentTitle } from "../store/hooks/use-document-title";
 import { Button } from "../store/components/ui/button";
+import { ConfirmDialog } from "../store/components/ui/confirm-dialog";
 import { EmptyState } from "../store/components/ui/empty-state";
 import { Price } from "../store/components/ui/price";
 import { formatDate } from "../store/lib/format";
@@ -25,11 +26,11 @@ export default function CourierPage() {
   const { logoutUser } = useContext(AuthContext);
   const [tab, setTab] = useState("pending");
   const [busy, setBusy] = useState(null);
+  const [confirming, setConfirming] = useState(null);
   const deliveries = useAsync(() => getMyDeliveries(tab === "delivered" ? "delivered" : undefined), [tab]);
   const list = deliveries.data ?? [];
 
   const move = async (order, status) => {
-    if (status === "delivered" && !window.confirm(`¿Confirmas que entregaste el pedido ${order.orderId}?`)) return;
     setBusy(order.orden_pk);
     try {
       await updateOrderStatus(order.orden_pk, status);
@@ -39,6 +40,7 @@ export default function CourierPage() {
       toast.error(e.message || "No se pudo actualizar el pedido");
     } finally {
       setBusy(null);
+      setConfirming(null);
     }
   };
 
@@ -100,7 +102,7 @@ export default function CourierPage() {
                     <Button size="sm" variant="secondary" loading={busy === o.orden_pk} onClick={() => move(o, "out_for_delivery")}>Salir a entregar</Button>
                   )}
                   {o.nextStatuses.includes("delivered") && (
-                    <Button size="sm" loading={busy === o.orden_pk} onClick={() => move(o, "delivered")}>Marcar entregado</Button>
+                    <Button size="sm" onClick={() => setConfirming(o)}>Marcar entregado</Button>
                   )}
                 </span>
               </div>
@@ -108,6 +110,17 @@ export default function CourierPage() {
           ))}
         </ul>
       )}
+
+      <ConfirmDialog
+        open={Boolean(confirming)}
+        title="¿Marcar como entregado?"
+        confirmLabel="Sí, entregado"
+        busy={busy !== null && busy === confirming?.orden_pk}
+        onClose={() => setConfirming(null)}
+        onConfirm={() => move(confirming, "delivered")}
+      >
+        {confirming && `Confirma que entregaste el pedido ${confirming.orderId} a ${confirming.customer?.name ?? "el cliente"}. El cliente recibirá el aviso de entrega.`}
+      </ConfirmDialog>
     </div>
   );
 }

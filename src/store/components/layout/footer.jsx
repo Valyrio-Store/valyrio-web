@@ -33,7 +33,6 @@ const COLUMNS = [
     title: "Marca",
     links: [
       { to: "/about", label: "Nosotros" },
-      { to: "/admin", label: "Portal admin" },
     ],
   },
 ];

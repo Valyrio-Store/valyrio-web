@@ -1,0 +1,27 @@
+.dialog {
+  width: min(420px, calc(100vw - 2rem));
+  margin: auto;
+  padding: var(--space-6);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--c-white);
+  color: var(--c-ink);
+  box-shadow: var(--shadow-lg);
+}
+.dialog[open] {
+  display: grid;
+  gap: var(--space-3);
+  animation: rise 280ms var(--ease-out);
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+}
+.dialog h2 { font-size: var(--fs-lg); }
+.dialog p { color: var(--c-gray-700); font-size: var(--fs-sm); line-height: 1.5; }
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}

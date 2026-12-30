@@ -148,3 +148,9 @@
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
+
+.zoneNote {
+  margin: 0.5rem 0 0;
+  font-size: var(--fs-sm);
+  color: var(--c-danger, #b42318);
+}

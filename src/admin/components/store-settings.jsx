@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { getStoreSettings, updateStoreSettings } from "../../api/settings";
 import { forgetDedicationFee } from "../../store/lib/use-dedication-fee";
+import { forgetPaypalEnabled } from "../../store/lib/use-paypal-enabled";
 import { Panel } from "./ui";
 
 /** Valores de la tienda que se pueden cambiar sin tocar código: hoy, lo que cuesta la dedicatoria. */
@@ -10,12 +11,14 @@ export default function StoreSettings() {
   const [fee, setFee] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [paypal, setPaypal] = useState(null);
 
   useEffect(() => {
     getStoreSettings()
       .then((s) => {
         setSaved(s.dedicationFeeNio);
         setFee(String(s.dedicationFeeNio));
+        setPaypal(s.paypalEnabled);
       })
       .catch((e) => toast.error(e.message || "No se pudieron cargar los ajustes de la tienda"));
   }, []);
@@ -41,7 +44,28 @@ export default function StoreSettings() {
     }
   };
 
+  const togglePaypal = async (next) => {
+    setPaypal(next);
+    try {
+      const saved = await updateStoreSettings({ paypalEnabled: next });
+      setPaypal(saved.paypalEnabled);
+      forgetPaypalEnabled();
+      toast.success(saved.paypalEnabled ? "PayPal activado en la tienda." : "PayPal desactivado en la tienda.");
+    } catch (err) {
+      setPaypal(!next);
+      toast.error(err.message || "No se pudo guardar");
+    }
+  };
+
   return (
+    <>
+    <Panel title="Pagos">
+      <label style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
+        <input type="checkbox" checked={paypal === true} disabled={paypal === null} onChange={(e) => togglePaypal(e.target.checked)} />
+        <span>Aceptar pagos con PayPal</span>
+      </label>
+      <p className="muted" style={{ margin: "0.5rem 0 0" }}>Si está desactivado, el cliente solo ve el pago por WhatsApp y la API rechaza nuevos pagos con PayPal.</p>
+    </Panel>
     <Panel title="Tarjeta de dedicatoria">
       <form onSubmit={save} noValidate style={{ display: "grid", gap: "0.9rem", maxInlineSize: 420 }}>
         <p className="muted" style={{ margin: 0 }}>
@@ -69,5 +93,6 @@ export default function StoreSettings() {
         </div>
       </form>
     </Panel>
+    </>
   );
 }

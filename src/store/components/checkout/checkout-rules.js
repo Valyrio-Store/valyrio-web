@@ -2,8 +2,6 @@ import { ENCARGO } from "../../lib/custom-order";
 import { emailError, phoneError } from "../../../lib/validators";
 import { USE_MOCK } from "../../../config/app";
 
-const PAYPAL_ENABLED = Boolean(import.meta.env.VITE_PAYPAL_CLIENT_ID);
-
 const MOCK_PAYMENT = [
   { id: "paypal", label: "PayPal", hint: "Serás redirigido para pagar de forma segura." },
   { id: "tarjeta", label: "Tarjeta de crédito o débito", hint: "Visa, Mastercard, AmEx." },
@@ -11,13 +9,14 @@ const MOCK_PAYMENT = [
   { id: "contraentrega", label: "Efectivo contra entrega", hint: "Solo Managua. Pagas al recibir." },
 ];
 
-const REAL_PAYMENT = [
-  { id: "whatsapp", label: "Pagar por WhatsApp", hint: "Te escribimos para coordinar transferencia o efectivo. Reservamos tus productos." },
-  ...(PAYPAL_ENABLED ? [{ id: "paypal", label: "PayPal o tarjeta", hint: "Pago seguro en línea; el pedido se confirma al instante." }] : []),
-];
+const WHATSAPP_PAYMENT = { id: "whatsapp", label: "Pagar por WhatsApp", hint: "Te escribimos para coordinar transferencia o efectivo. Reservamos tus productos." };
+const PAYPAL_PAYMENT = { id: "paypal", label: "PayPal o tarjeta", hint: "Pago seguro en línea; el pedido se confirma al instante." };
 
-export const PAYMENT = USE_MOCK ? MOCK_PAYMENT : REAL_PAYMENT;
-export const DEFAULT_PAYMENT = PAYMENT[0].id;
+/** Payment options for the checkout. PayPal appears only when the admin has it switched on. */
+export const paymentOptions = (paypalEnabled) =>
+  USE_MOCK ? MOCK_PAYMENT : paypalEnabled ? [WHATSAPP_PAYMENT, PAYPAL_PAYMENT] : [WHATSAPP_PAYMENT];
+
+export const DEFAULT_PAYMENT = USE_MOCK ? MOCK_PAYMENT[0].id : WHATSAPP_PAYMENT.id;
 
 export const PLANES = [
   { id: "anticipo", label: `Anticipo del ${ENCARGO.anticipo * 100}%`, hint: "Pagas la mitad del encargo hoy y el resto cuando lo recibas." },

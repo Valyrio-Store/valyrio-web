@@ -1,15 +1,14 @@
-import { useContext, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import { AuthContext } from "../auth/auth-context";
 import { getMyDeliveries, updateOrderStatus } from "../api/orders";
-import { getProfile } from "../api/profile";
 import { useAsync } from "../store/hooks/use-async";
 import { useDocumentTitle } from "../store/hooks/use-document-title";
 import { Button } from "../store/components/ui/button";
 import { ConfirmDialog } from "../store/components/ui/confirm-dialog";
 import { EmptyState } from "../store/components/ui/empty-state";
 import { Icon } from "../store/components/ui/icon";
+import { Skeleton } from "../store/components/ui/skeleton";
 import { Price } from "../store/components/ui/price";
 import { formatDate } from "../store/lib/format";
 import styles from "./courier.module.css";
@@ -28,17 +27,13 @@ const STATUS_LABEL = { out_for_delivery: "En camino", delivered: "Entregado" };
 /** Vista del motorizado: sus números, y por cada pedido dirección, contacto, mapa y los pasos que puede hacer. */
 export default function CourierPage() {
   useDocumentTitle("Mis entregas");
-  const navigate = useNavigate();
-  const { logoutUser } = useContext(AuthContext);
   const [tab, setTab] = useState("pending");
   const [busy, setBusy] = useState(null);
   const [confirming, setConfirming] = useState(null);
-  const profile = useAsync(getProfile, []);
   const pending = useAsync(() => getMyDeliveries(), []);
   const done = useAsync(() => getMyDeliveries("delivered"), []);
   const current = tab === "pending" ? pending : done;
   const list = current.data ?? [];
-  const firstName = profile.data?.persona?.nombres?.split(" ")[0];
 
   const stats = useMemo(() => {
     const dates = (done.data ?? []).map(deliveredAt).filter(Boolean).map((d) => new Date(d));
@@ -78,9 +73,9 @@ export default function CourierPage() {
       <header className={styles.head}>
         <div>
           <p className="eyebrow">Motorizado</p>
-          <h1>{firstName ? `Hola, ${firstName}` : "Mis entregas"}</h1>
+          <h1>Mis entregas</h1>
         </div>
-        <Button variant="ghost" size="sm" onClick={() => { logoutUser(); navigate("/login"); }}>Cerrar sesión</Button>
+        <Link to="/account" className={styles.profileLink}>Mi perfil</Link>
       </header>
 
       <div className={styles.kpis} aria-label="Resumen">
@@ -98,7 +93,24 @@ export default function CourierPage() {
       </div>
 
       {current.loading ? (
-        <p role="status">Cargando…</p>
+        <ul role="list" className={styles.list} aria-busy="true" aria-label="Cargando entregas">
+          {[0, 1].map((i) => (
+            <li key={i} className={styles.card}>
+              <div className={styles.row}>
+                <Skeleton width={120} height={18} />
+                <Skeleton width={76} height={22} radius="var(--radius-pill)" />
+              </div>
+              <Skeleton width="60%" height={14} />
+              <Skeleton width="90%" height={16} />
+              <div className={styles.contact}>
+                <Skeleton height={44} radius="var(--radius)" />
+                <Skeleton height={44} radius="var(--radius)" />
+                <Skeleton height={44} radius="var(--radius)" />
+              </div>
+              <Skeleton width="100%" height={48} radius="var(--radius-pill)" />
+            </li>
+          ))}
+        </ul>
       ) : current.error ? (
         <p role="alert">{current.error.message}</p>
       ) : list.length === 0 ? (

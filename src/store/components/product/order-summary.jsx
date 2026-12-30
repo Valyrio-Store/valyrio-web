@@ -7,11 +7,13 @@ import { totalsFor } from "../../lib/cart";
 import { USE_MOCK } from "../../../config/app";
 import { personalizacionLabel } from "../../lib/custom-order";
 import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
+import { usePaypalEnabled } from "../../lib/use-paypal-enabled";
 
-const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(import.meta.env.VITE_PAYPAL_CLIENT_ID ? ["PayPal"] : [])];
 
 export function OrderSummary({ items, total, children, showItems = false, shipping = 0, quoting = false, zoneName, title = "Resumen del pedido", split }) {
   const { extras } = useCart();
+  const paypalEnabled = usePaypalEnabled();
+  const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(paypalEnabled ? ["PayPal"] : [])];
   const fee = useDedicationFee();
   const dedication = dedicationCost(extras, fee);
   const { grand } = totalsFor(total, shipping, dedication);

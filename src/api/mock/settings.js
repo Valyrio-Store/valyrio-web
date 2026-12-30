@@ -1,4 +1,4 @@
-let settings = { dedicationFeeNio: 20 };
+let settings = { dedicationFeeNio: 20, paypalEnabled: true };
 
 /** Ajustes de ejemplo para el modo demostración (se pierden al recargar). */
 export const getStoreSettings = async () => ({ ...settings });

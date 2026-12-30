@@ -5,28 +5,13 @@ import { Skeleton } from "../ui/skeleton";
 import { GiftOptions } from "../product/gift-options";
 import { deliveryWindow, formatWindow } from "../../lib/custom-order";
 import { RadioCards } from "./radio-cards";
+import { ZoneCombobox } from "./zone-combobox";
 import { PAYMENT, PLANES } from "./checkout-rules";
 import { PaypalButtons } from "./paypal-buttons";
 import { USE_MOCK } from "../../../config/app";
 import { formatPrice } from "../../lib/format";
-import fieldStyles from "../ui/field.module.css";
 import styles from "./checkout.module.css";
 
-function ZoneSelect({ zonas, value, onChange, invalid }) {
-  const groups = [...new Set(zonas.map((z) => z.group))];
-  return (
-    <select name="zonaId" className={fieldStyles.control} aria-label="Zona de entrega" value={value} onChange={onChange} aria-invalid={invalid || undefined} required>
-      <option value="">Elige tu barrio o zona</option>
-      {groups.map((g) => (
-        <optgroup key={g} label={g}>
-          {zonas.filter((z) => z.group === g).map((z) => (
-            <option key={z.id} value={z.id}>{z.name} · {z.carrier === "cargo_trans" ? "según peso" : formatPrice(z.priceNio)}</option>
-          ))}
-        </optgroup>
-      ))}
-    </select>
-  );
-}
 
 /** Formulario en tres pasos: contacto, entrega y pago. */
 export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set, onSubmit, submitting, hasEncargo, payToday, startPaypal, approvePaypal }) {
@@ -49,7 +34,7 @@ export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set,
             {zonasLoading ? (
               <Skeleton height={44} radius="var(--radius)" />
             ) : (
-              <ZoneSelect zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+              <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
             )}
           </Field>
           <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />

@@ -34,7 +34,22 @@ export function CheckoutForm({ zonas, zonasLoading = false, values, errors, set,
             {zonasLoading ? (
               <Skeleton height={44} radius="var(--radius)" />
             ) : (
-              <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+              <>
+                <RadioCards
+                  name="departamento"
+                  label="Departamento"
+                  options={[
+                    { id: "managua", label: "Managua", hint: "Entrega con nuestro motorizado." },
+                    { id: "otro", label: "Otro departamento", hint: "Envío por Cargo Trans, según el peso." },
+                  ]}
+                  value={values.departamento}
+                  onChange={(e) => {
+                    set("departamento")(e);
+                    set("zonaId")({ target: { value: "" } });
+                  }}
+                />
+                <ZoneCombobox zonas={zonas} value={values.zonaId} onChange={set("zonaId")} invalid={Boolean(errors.zonaId)} />
+              </>
             )}
           </Field>
           <Field label="Notas de entrega (opcional)" name="notas" value={values.notas} onChange={set("notas")} hint="Referencias para el repartidor, horario, etc." />

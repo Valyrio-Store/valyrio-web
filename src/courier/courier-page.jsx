@@ -1,13 +1,15 @@
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { AuthContext } from "../auth/auth-context";
 import { getMyDeliveries, updateOrderStatus } from "../api/orders";
+import { getProfile } from "../api/profile";
 import { useAsync } from "../store/hooks/use-async";
 import { useDocumentTitle } from "../store/hooks/use-document-title";
 import { Button } from "../store/components/ui/button";
 import { ConfirmDialog } from "../store/components/ui/confirm-dialog";
 import { EmptyState } from "../store/components/ui/empty-state";
+import { Icon } from "../store/components/ui/icon";
 import { Price } from "../store/components/ui/price";
 import { formatDate } from "../store/lib/format";
 import styles from "./courier.module.css";
@@ -18,8 +20,12 @@ const TABS = [
 ];
 
 const digits = (t) => String(t ?? "").replace(/\D/g, "");
+/** Google Maps abre la app en el celular. La dirección es texto libre del cliente, así que puede no ubicarse exacta. */
+const mapsUrl = (address) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address}, Nicaragua`)}`;
+const deliveredAt = (o) => o.timeline?.findLast?.((t) => t.status === "delivered")?.createdAt;
+const STATUS_LABEL = { out_for_delivery: "En camino", delivered: "Entregado" };
 
-/** Vista del motorizado: sus pedidos asignados, con dirección, teléfono y los dos pasos que puede hacer. */
+/** Vista del motorizado: sus números, y por cada pedido dirección, contacto, mapa y los pasos que puede hacer. */
 export default function CourierPage() {
   useDocumentTitle("Mis entregas");
   const navigate = useNavigate();
@@ -27,15 +33,31 @@ export default function CourierPage() {
   const [tab, setTab] = useState("pending");
   const [busy, setBusy] = useState(null);
   const [confirming, setConfirming] = useState(null);
-  const deliveries = useAsync(() => getMyDeliveries(tab === "delivered" ? "delivered" : undefined), [tab]);
-  const list = deliveries.data ?? [];
+  const profile = useAsync(getProfile, []);
+  const pending = useAsync(() => getMyDeliveries(), []);
+  const done = useAsync(() => getMyDeliveries("delivered"), []);
+  const current = tab === "pending" ? pending : done;
+  const list = current.data ?? [];
+  const firstName = profile.data?.persona?.nombres?.split(" ")[0];
+
+  const stats = useMemo(() => {
+    const dates = (done.data ?? []).map(deliveredAt).filter(Boolean).map((d) => new Date(d));
+    const startOfDay = new Date();
+    startOfDay.setHours(0, 0, 0, 0);
+    const weekAgo = Date.now() - 7 * 24 * 3600 * 1000;
+    return {
+      pending: pending.data?.length,
+      today: dates.filter((d) => d >= startOfDay).length,
+      week: dates.filter((d) => d.getTime() >= weekAgo).length,
+    };
+  }, [pending.data, done.data]);
 
   const move = async (order, status) => {
     setBusy(order.orden_pk);
     try {
       await updateOrderStatus(order.orden_pk, status);
       toast.success(status === "delivered" ? "Pedido entregado" : "Pedido en camino");
-      await deliveries.reload();
+      await Promise.all([pending.reload(), done.reload()]);
     } catch (e) {
       toast.error(e.message || "No se pudo actualizar el pedido");
     } finally {
@@ -44,15 +66,28 @@ export default function CourierPage() {
     }
   };
 
+  const kpi = (value, label) => (
+    <div className={styles.kpi}>
+      <b>{value ?? "–"}</b>
+      <span>{label}</span>
+    </div>
+  );
+
   return (
     <div className={`container ${styles.page}`}>
       <header className={styles.head}>
         <div>
           <p className="eyebrow">Motorizado</p>
-          <h1>Mis entregas</h1>
+          <h1>{firstName ? `Hola, ${firstName}` : "Mis entregas"}</h1>
         </div>
-        <Button variant="ghost" onClick={() => { logoutUser(); navigate("/login"); }}>Cerrar sesión</Button>
+        <Button variant="ghost" size="sm" onClick={() => { logoutUser(); navigate("/login"); }}>Cerrar sesión</Button>
       </header>
+
+      <div className={styles.kpis} aria-label="Resumen">
+        {kpi(stats.pending, "Por entregar")}
+        {kpi(done.data ? stats.today : undefined, "Entregadas hoy")}
+        {kpi(done.data ? stats.week : undefined, "Últimos 7 días")}
+      </div>
 
       <div role="tablist" className={styles.tabs}>
         {TABS.map((t) => (
@@ -62,52 +97,71 @@ export default function CourierPage() {
         ))}
       </div>
 
-      {deliveries.loading ? (
+      {current.loading ? (
         <p role="status">Cargando…</p>
-      ) : deliveries.error ? (
-        <p role="alert">{deliveries.error.message}</p>
+      ) : current.error ? (
+        <p role="alert">{current.error.message}</p>
       ) : list.length === 0 ? (
         <EmptyState icon="package" title={tab === "pending" ? "No tienes entregas pendientes" : "Aún no has entregado pedidos"} />
       ) : (
         <ul role="list" className={styles.list}>
-          {list.map((o) => (
-            <li key={o.orden_pk} className={styles.card}>
-              <div className={styles.row}>
-                <strong>{o.orderId}</strong>
-                <span className={styles.tag}>{o.status === "out_for_delivery" ? "En camino" : o.status === "delivered" ? "Entregado" : "Por salir"}</span>
-              </div>
-              <p className={styles.muted}>{formatDate(o.createdAt)} · {o.customer?.name}</p>
-              <p><b>Dirección:</b> {o.delivery.address || "—"}</p>
-              {o.delivery.notes && <p><b>Nota:</b> {o.delivery.notes}</p>}
-              {o.delivery.phone && (
-                <p className={styles.contact}>
-                  <a href={`tel:${o.delivery.phone}`}>Llamar {o.delivery.phone}</a>
-                  <a href={`https://wa.me/${digits(o.delivery.phone).replace(/^(?!505)/, "505")}`} target="_blank" rel="noreferrer noopener">WhatsApp</a>
+          {list.map((o) => {
+            const address = o.delivery.address;
+            const phone = o.delivery.phone;
+            return (
+              <li key={o.orden_pk} className={styles.card}>
+                <div className={styles.row}>
+                  <strong>{o.orderId}</strong>
+                  <span className={styles.tag} data-done={o.status === "delivered" || undefined}>{STATUS_LABEL[o.status] ?? "Por salir"}</span>
+                </div>
+                <p className={styles.muted}>{formatDate(o.createdAt)} · {o.customer?.name}</p>
+
+                <p className={styles.address}>
+                  <Icon name="pin" size={18} />
+                  <span>{address || "Sin dirección"}</span>
                 </p>
-              )}
-              <ul role="list" className={styles.items}>
-                {o.ordenItem.map((it) => (
-                  <li key={it.orden_item_pk}>
-                    {it.cantidad} × {it.producto.nombre}{it.talla ? ` (${it.talla.nombre})` : ""}
-                  </li>
-                ))}
-              </ul>
-              <div className={styles.row}>
-                <span className={styles.muted}>
-                  {o.paymentMethod === "whatsapp" && o.status !== "delivered" ? "Cobrar al entregar si no está pagado: " : "Total: "}
-                  <Price value={o.total} />
-                </span>
-                <span className={styles.actions}>
-                  {o.nextStatuses.includes("out_for_delivery") && (
-                    <Button size="sm" variant="secondary" loading={busy === o.orden_pk} onClick={() => move(o, "out_for_delivery")}>Salir a entregar</Button>
-                  )}
-                  {o.nextStatuses.includes("delivered") && (
-                    <Button size="sm" onClick={() => setConfirming(o)}>Marcar entregado</Button>
-                  )}
-                </span>
-              </div>
-            </li>
-          ))}
+                {o.delivery.notes && <p className={styles.note}><b>Nota:</b> {o.delivery.notes}</p>}
+
+                {o.status !== "delivered" && (
+                  <div className={styles.contact}>
+                    {phone && <a href={`tel:${phone}`}>Llamar</a>}
+                    {phone && (
+                      <a className={styles.wa} href={`https://wa.me/${digits(phone).replace(/^(?!505)/, "505")}`} target="_blank" rel="noreferrer noopener">
+                        WhatsApp
+                      </a>
+                    )}
+                    {address && (
+                      <a href={mapsUrl(address)} target="_blank" rel="noreferrer noopener">
+                        Mapa
+                      </a>
+                    )}
+                  </div>
+                )}
+
+                <ul role="list" className={styles.items}>
+                  {o.ordenItem.map((it) => (
+                    <li key={it.orden_item_pk}>
+                      {it.cantidad} × {it.producto.nombre}{it.talla ? ` (${it.talla.nombre})` : ""}
+                    </li>
+                  ))}
+                </ul>
+
+                <div className={styles.row}>
+                  <span className={styles.muted}>
+                    {o.paymentMethod === "whatsapp" && o.status !== "delivered" ? "Cobrar al entregar" : "Total"}
+                  </span>
+                  <strong className={styles.amount}><Price value={o.total} /></strong>
+                </div>
+
+                {o.nextStatuses.includes("out_for_delivery") && (
+                  <Button variant="secondary" full loading={busy === o.orden_pk} onClick={() => move(o, "out_for_delivery")}>Salir a entregar</Button>
+                )}
+                {o.nextStatuses.includes("delivered") && (
+                  <Button full onClick={() => setConfirming(o)}>Marcar entregado</Button>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
 

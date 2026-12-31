@@ -67,7 +67,7 @@ export default function CheckoutPage() {
       </header>
       <div className={styles.layout}>
         <CheckoutForm zonas={zonasDepto} zonasLoading={zonasLoading} cargoError={cargoError} values={values} errors={errors} set={set} onSubmit={submit} submitting={submitting} hasEncargo={hasEncargo} payToday={split.hoy} startPaypal={startPaypal} approvePaypal={approvePaypal} />
-        <OrderSummary items={items} total={total} shipping={shipping} quoting={quoting} zoneName={zona?.name} showItems split={split} />
+        <OrderSummary items={items} total={total} shipping={shipping} quoting={quoting} zoneName={zona?.name} showItems split={split} payingWithPaypal={values.pago === "paypal"} />
       </div>
     </div>
   );

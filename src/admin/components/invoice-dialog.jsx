@@ -123,6 +123,12 @@ export default function InvoiceDialog({ facturaId, open, onClose }) {
               <span>Total a pagar</span>
               <b>{money(factura.total)}</b>
             </div>
+            {factura.totalUsd != null && (
+              <div className="inv__total">
+                <span>Cobrado en PayPal (US$) · tasa C$ {factura.tasaCambio} por US$ 1</span>
+                <b>US$ {factura.totalUsd.toFixed(2)}</b>
+              </div>
+            )}
             <footer className="inv__foot">
               <div>Gracias por tu compra</div>
               <small>

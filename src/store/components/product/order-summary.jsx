@@ -7,16 +7,20 @@ import { totalsFor } from "../../lib/cart";
 import { USE_MOCK } from "../../../config/app";
 import { personalizacionLabel } from "../../lib/custom-order";
 import { dedicationCost, useDedicationFee } from "../../lib/use-dedication-fee";
-import { usePaypalEnabled } from "../../lib/use-paypal-enabled";
+import { useExchangeRate, usePaypalEnabled } from "../../lib/use-paypal-enabled";
+import { paypalTotalUsd } from "../../lib/paypal-total";
+import { formatUsdTotal } from "../../lib/format";
 
 
-export function OrderSummary({ items, total, children, showItems = false, shipping = 0, quoting = false, zoneName, title = "Resumen del pedido", split }) {
+export function OrderSummary({ items, total, children, showItems = false, shipping = 0, quoting = false, zoneName, title = "Resumen del pedido", split, payingWithPaypal = false }) {
   const { extras } = useCart();
   const paypalEnabled = usePaypalEnabled();
   const PAYMENTS = USE_MOCK ? ["Tarjeta", "PayPal", "Transferencia", "Contra entrega"] : ["WhatsApp", ...(paypalEnabled ? ["PayPal"] : [])];
   const fee = useDedicationFee();
   const dedication = dedicationCost(extras, fee);
   const { grand } = totalsFor(total, shipping, dedication);
+  const rate = useExchangeRate();
+  const totalUsd = payingWithPaypal && rate ? paypalTotalUsd({ items, shipping, dedication, rate }) : null;
   const titleId = useId();
   return (
     <aside className={styles.box} aria-labelledby={titleId}>
@@ -46,6 +50,12 @@ export function OrderSummary({ items, total, children, showItems = false, shippi
           <div><dt>Dedicatoria</dt><dd><Price value={dedication} /></dd></div>
         )}
         <div className={styles.total}><dt>Total</dt><dd><Price value={grand} /></dd></div>
+        {totalUsd != null && (
+          <div>
+            <dt>Se cobra en PayPal{!zoneName && <small> · sin envío aún</small>}</dt>
+            <dd>{formatUsdTotal(totalUsd, rate)}</dd>
+          </div>
+        )}
         {split?.saldo > 0 && (
           <>
             <div><dt>Pagas hoy (anticipo)</dt><dd><Price value={split.hoy} /></dd></div>

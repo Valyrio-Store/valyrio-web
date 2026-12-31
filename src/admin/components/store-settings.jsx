@@ -12,6 +12,9 @@ export default function StoreSettings() {
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [paypal, setPaypal] = useState(null);
+  const [rate, setRate] = useState("");
+  const [savedRate, setSavedRate] = useState(null);
+  const [savingRate, setSavingRate] = useState(false);
 
   useEffect(() => {
     getStoreSettings()
@@ -19,6 +22,8 @@ export default function StoreSettings() {
         setSaved(s.dedicationFeeNio);
         setFee(String(s.dedicationFeeNio));
         setPaypal(s.paypalEnabled);
+        setSavedRate(s.exchangeRateNio);
+        setRate(String(s.exchangeRateNio));
       })
       .catch((e) => toast.error(e.message || "No se pudieron cargar los ajustes de la tienda"));
   }, []);
@@ -44,6 +49,25 @@ export default function StoreSettings() {
     }
   };
 
+  const rateValue = Number(rate);
+  const rateInvalid = rate.trim() === "" || !Number.isFinite(rateValue) || rateValue <= 0 || rateValue > 1000;
+
+  const saveRate = async (e) => {
+    e.preventDefault();
+    if (rateInvalid) return toast.error("Escribe una tasa mayor que 0, por ejemplo 37.");
+    setSavingRate(true);
+    try {
+      const next = await updateStoreSettings({ exchangeRateNio: rateValue });
+      setSavedRate(next.exchangeRateNio);
+      setRate(String(next.exchangeRateNio));
+      toast.success("Tasa guardada. Aplica a los pagos con PayPal nuevos.");
+    } catch (err) {
+      toast.error(err.message || "No se pudo guardar la tasa");
+    } finally {
+      setSavingRate(false);
+    }
+  };
+
   const togglePaypal = async (next) => {
     setPaypal(next);
     try {
@@ -59,6 +83,22 @@ export default function StoreSettings() {
 
   return (
     <>
+    <Panel title="Tasa de cambio">
+      <form onSubmit={saveRate} noValidate style={{ display: "grid", gap: "0.9rem", maxInlineSize: 420 }}>
+        <p className="muted" style={{ margin: 0 }}>
+          Córdobas por cada US$ 1. Se usa para cobrar en dólares con PayPal y se muestra en el pedido y en el correo. Cámbiala cuando cambie el dólar.
+        </p>
+        <label className="ps-field">
+          <span>Tasa (C$ por US$ 1)</span>
+          <input className="adm-input" inputMode="decimal" value={rate} disabled={savedRate === null} onChange={(e) => setRate(e.target.value)} />
+        </label>
+        <div>
+          <button type="submit" className="adm-btn adm-btn--primary" disabled={savingRate || savedRate === null || rate === String(savedRate) || rateInvalid}>
+            {savingRate ? "Guardando…" : "Guardar tasa"}
+          </button>
+        </div>
+      </form>
+    </Panel>
     <Panel title="Pagos">
       <label style={{ display: "flex", gap: "0.6rem", alignItems: "center" }}>
         <input type="checkbox" checked={paypal === true} disabled={paypal === null} onChange={(e) => togglePaypal(e.target.checked)} />

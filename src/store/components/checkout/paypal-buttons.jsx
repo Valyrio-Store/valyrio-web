@@ -12,7 +12,7 @@ export function PaypalButtons({ createOrder, onApprove, disabled }) {
     <div style={{ borderRadius: 16, overflow: "hidden", padding: 10, background: "#1c1a17", border: "1px solid #3a342c" }}>
       <PayPalScriptProvider options={{ clientId: CLIENT_ID, currency: "USD", intent: "capture" }}>
         <PayPalButtons
-          style={{ layout: "vertical", shape: "pill", color: "gold", label: "pay", height: 48 }}
+          style={{ layout: "vertical", shape: "pill", color: "black", label: "pay", height: 48, tagline: false }}
           disabled={disabled}
           createOrder={createOrder}
           onApprove={onApprove}

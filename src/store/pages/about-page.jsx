@@ -21,7 +21,6 @@ const FAQ = [
     items: [
       ["¿Puedo comprar desde la web?", "Sí. Agrega tus productos al carrito y finaliza la compra. También puedes escribirnos por WhatsApp y te tomamos el pedido."],
       ["¿Tienen tienda física?", `Sí, estamos en ${BRAND.store}, ${BRAND.city}. Puedes pasar a probarte lentes y anillos antes de comprar.`],
-      ["¿Hacen apartados?", "Sí, apartamos cualquier pieza por 3 días con el 30% del valor."],
     ],
   },
   {
@@ -36,8 +35,8 @@ const FAQ = [
     id: "shipping",
     title: "Envíos y cambios",
     items: [
-      ["¿Cuánto tarda mi pedido?", "En Managua entregamos en 24 h. Aún no enviamos a otros departamentos."],
-      ["¿Cuánto cuesta el envío?", "Depende del barrio donde vivas en Managua y alrededores. Eliges tu zona al pagar y ves el costo antes de confirmar. Por ahora no hacemos envíos a otros departamentos."],
+      ["¿Cuánto tarda mi pedido?", "En Managua entregamos en 24 h."],
+      ["¿Cuánto cuesta el envío?", "Depende del barrio donde vivas en Managua y alrededores. Eliges tu zona al pagar y ves el costo antes de confirmar."],
       ["¿Puedo hacer un cambio?", "Sí, tienes 7 días para cambiar tu producto siempre que esté sin uso y en su empaque original."],
     ],
   },

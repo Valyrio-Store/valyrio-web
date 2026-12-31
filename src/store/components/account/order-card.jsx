@@ -5,7 +5,7 @@ import { downloadInvoicePdf } from "../../lib/invoice-pdf";
 import { Price } from "../ui/price";
 import { Icon } from "../ui/icon";
 import { Button } from "../ui/button";
-import { formatDate } from "../../lib/format";
+import { formatDate, formatUsdTotal } from "../../lib/format";
 import { whatsappLink } from "../../../config/app";
 import { OrderTracker } from "./order-tracker";
 import { OrderItems } from "./order-items";
@@ -40,6 +40,7 @@ export function OrderCard({ order: o, busy, onBuyAgain }) {
                   </p>
         <Price value={o.total} className={styles.total} />
       </div>
+      {o.totalUsd != null && <p className={styles.meta}>Pagado con PayPal: {formatUsdTotal(o.totalUsd, o.tasaCambio)}</p>}
 
       {delivered ? (
         <div className={styles.arrived}>

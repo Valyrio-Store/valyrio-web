@@ -86,3 +86,7 @@ export const ORDER_STATUS = {
   delivered: { label: "Entregado", tone: "success" },
   cancelled: { label: "Cancelado", tone: "danger" },
 };
+
+/** "US$ 58.64 · tasa C$ 37 por US$ 1": la segunda línea del total en pedidos pagados con PayPal. */
+export const formatUsdTotal = (totalUsd, exchangeRate) =>
+  `US$ ${Number(totalUsd).toFixed(2)}${exchangeRate ? ` · tasa C$ ${exchangeRate} por US$ 1` : ""}`;

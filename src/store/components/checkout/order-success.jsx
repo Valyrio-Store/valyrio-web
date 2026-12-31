@@ -1,6 +1,6 @@
 import { Button } from "../ui/button";
 import { Icon } from "../ui/icon";
-import { formatPrice } from "../../lib/format";
+import { formatPrice, formatUsdTotal } from "../../lib/format";
 import { formatWindow } from "../../lib/custom-order";
 import styles from "./checkout.module.css";
 
@@ -21,6 +21,7 @@ export function OrderSuccess({ order, email }) {
         ) : (
           <p className="text-muted">
             Te enviamos la confirmación a <strong>{email}</strong>. Pagaste <strong>{formatPrice(order.total)}</strong>
+            {order.totalUsd != null && <> ({formatUsdTotal(order.totalUsd, order.tasaCambio)})</>}
             {order.saldo > 0 && <> y pagarás <strong>{formatPrice(order.saldo)}</strong> al recibir tu encargo</>}.
           </p>
         )}

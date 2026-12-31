@@ -12,6 +12,8 @@ export const getInvoiceById = async (id) => {
     direccion: f.address,
     metodoPago: f.paymentMethod === "whatsapp" ? "WhatsApp" : f.paymentMethod === "paypal" ? "PayPal" : f.paymentMethod,
     total: Number(f.total),
+    totalUsd: f.totalUsd == null ? null : Number(f.totalUsd),
+    tasaCambio: f.exchangeRate == null ? null : Number(f.exchangeRate),
     envio: f.shipping?.amount > 0 ? { zona: f.shipping.zone, monto: Number(f.shipping.amount) } : null,
     dedicatoria: f.dedication ? { mensaje: f.dedication.message, monto: Number(f.dedication.amount) } : null,
     orden_fk: { orderId: `#${f.orderId}`, estado: "confirmed", payerEmail: "" },

@@ -41,7 +41,7 @@ export function OrderSummary({ items, total, children, showItems = false, shippi
 
       <dl className={styles.rows}>
         <div><dt>Subtotal</dt><dd><Price value={total} /></dd></div>
-        <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>{quoting ? "Calculando…" : "Según tu zona"}</span>}</dd></div>
+        <div><dt>Envío{zoneName && <small> · {zoneName}</small>}</dt><dd>{shipping > 0 ? <Price value={shipping} /> : <span className={styles.free}>{quoting ? "Calculando…" : zoneName ? "Gratis" : "Según tu zona"}</span>}</dd></div>
         {dedication > 0 && (
           <div><dt>Dedicatoria</dt><dd><Price value={dedication} /></dd></div>
         )}

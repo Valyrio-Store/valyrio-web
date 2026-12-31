@@ -87,6 +87,19 @@
   color: var(--c-ink);
   font-weight: 700;
 }
+.rows .usd {
+  font-size: var(--fs-xs);
+}
+.usd dt,
+.usd dd {
+  color: var(--c-gray-500);
+}
+.usd dd {
+  text-align: right;
+}
+.usd small {
+  display: block;
+}
 .free {
   color: var(--c-success);
   font-weight: 600;

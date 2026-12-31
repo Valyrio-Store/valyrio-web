@@ -51,9 +51,12 @@ export function OrderSummary({ items, total, children, showItems = false, shippi
         )}
         <div className={styles.total}><dt>Total</dt><dd><Price value={grand} /></dd></div>
         {totalUsd != null && (
-          <div>
-            <dt>Se cobra en PayPal{!zoneName && <small> · sin envío aún</small>}</dt>
-            <dd>{formatUsdTotal(totalUsd, rate)}</dd>
+          <div className={styles.usd}>
+            <dt>Se cobra en PayPal{!zoneName && " · sin envío aún"}</dt>
+            <dd>
+              {formatUsdTotal(totalUsd)}
+              <small>Tasa C$ {rate} por US$ 1</small>
+            </dd>
           </div>
         )}
         {split?.saldo > 0 && (

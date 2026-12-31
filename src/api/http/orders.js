@@ -9,6 +9,9 @@ export const toOrder = (o) => ({
   // La tienda trabaja en córdobas; `totalNio` es el monto canónico aunque se haya cobrado en dólares.
   total: Number(o.totalNio ?? o.total),
   moneda: "NIO",
+  // Solo PayPal: lo cobrado en dólares y la tasa usada.
+  totalUsd: o.paymentMethod === "paypal" ? Number(o.total) : null,
+  tasaCambio: o.paymentMethod === "paypal" && o.exchangeRate ? Number(o.exchangeRate) : null,
   estado: o.status,
   status: o.status,
   nextStatuses: o.nextStatuses ?? [],

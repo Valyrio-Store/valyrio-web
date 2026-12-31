@@ -1,5 +1,5 @@
 import { BRAND } from "../../config/app";
-import { formatDate, formatPrice } from "./format";
+import { formatDate, formatPrice, formatUsdTotal } from "./format";
 
 const GOLD = [155, 116, 38];
 const INK = [26, 24, 20];
@@ -127,6 +127,11 @@ export async function downloadInvoicePdf(f) {
   doc.setFont("times", "normal").setFontSize(28);
   color(GOLD);
   doc.text(formatPrice(f.total), right, y + 40, { align: "right" });
+  if (f.totalUsd != null) {
+    doc.setFont("helvetica", "normal").setFontSize(9);
+    color(GRAY);
+    doc.text(`Cobrado en PayPal: ${formatUsdTotal(f.totalUsd, f.tasaCambio)}`, right, y + 56, { align: "right" });
+  }
   rule(y + 64, RULE);
 
   // Pie (en la última página)

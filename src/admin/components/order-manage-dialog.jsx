@@ -6,6 +6,7 @@ import { assignCourier, getOrderDetail, updateOrderStatus } from "../../api/orde
 import { getUsers } from "../../api/users";
 import { OrderStatus } from "./ui";
 import { fmtDate, money } from "../lib/format";
+import { formatUsdTotal } from "../../store/lib/format";
 import { ORDER_FLOW, PAYMENT_METHOD, statusOf } from "../lib/orders";
 import "../styles/order-dialog.css";
 
@@ -137,6 +138,12 @@ export default function OrderManageDialog({ orderId, open, onClose, onChanged })
                     <b>Total</b>
                     <b className="num">{money(order.total)}</b>
                   </li>
+                  {order.totalUsd != null && (
+                    <li>
+                      <span className="muted">Cobrado en PayPal</span>
+                      <span className="num muted">{formatUsdTotal(order.totalUsd, order.tasaCambio)}</span>
+                    </li>
+                  )}
                 </ul>
               </section>
 

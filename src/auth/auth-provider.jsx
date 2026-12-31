@@ -7,6 +7,9 @@ import { onSessionExpired } from "../api/http/base-api";
 import { toast } from "sonner";
 
 /** Lee `exp` (segundos) del JWT sin verificar la firma: solo sirve para programar el cierre en pantalla. */
+/** Minutes without interaction before the session is closed. */
+const IDLE_MS = 15 * 60 * 1000;
+
 const tokenExpiry = (token) => {
   try {
     const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
@@ -78,6 +81,29 @@ export const AuthProvider = ({ children }) => {
     return () => {
       off();
       if (timer) clearTimeout(timer);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state.token]);
+
+  // Inactividad: si no hay clics, teclas, scroll ni toques durante IDLE_MS, se cierra la sesión.
+  // Cada interacción reinicia el reloj, así que una persona activa no se desconecta.
+  useEffect(() => {
+    if (USE_MOCK || !AUTH_ENABLED || !state.token) return;
+    const expire = () => {
+      if (!localStorage.getItem("token")) return;
+      clearSession();
+      toast.info("Cerramos tu sesión por inactividad. Inicia sesión de nuevo para continuar.", { id: "session-expired" });
+    };
+    let timer = setTimeout(expire, IDLE_MS);
+    const reset = () => {
+      clearTimeout(timer);
+      timer = setTimeout(expire, IDLE_MS);
+    };
+    const events = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"];
+    events.forEach((name) => window.addEventListener(name, reset, { passive: true }));
+    return () => {
+      clearTimeout(timer);
+      events.forEach((name) => window.removeEventListener(name, reset));
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.token]);
